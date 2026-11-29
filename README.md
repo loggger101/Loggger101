@@ -9,7 +9,7 @@
   <a href="https://www.kaggle.com/loggger"><img src="docs/links/kaggle.svg" height="36" alt="Kaggle: loggger"></a>
 </p>
 
-I'm an Astronomy & Astrophysics student at Florida Tech, double majoring in Planetary Science. Most of the work here is about asteroids. I built a catalog of about 1.58 million of them and a pipeline that estimates whether mining one would make money, then used the catalog for a [paper](https://github.com/loggger101/asteroid-belt-gradient) on whether the belt's S/C composition gradient shows where its asteroids formed. Corrected for two biases, the switch from S-types to C-types turns out too gradual for a snow line they formed behind, which points to carbonaceous asteroids carried in from beyond Jupiter. I've also mapped landforms across Mars from orbital imagery, trained two image classifiers and written an orbit simulator.
+I'm an Astronomy & Astrophysics student at Florida Tech, double majoring in Planetary Science. Most of the work here is about asteroids. I built a catalog of about 1.58 million of them and a pipeline that estimates whether mining one would make money, then used the catalog for a [paper](https://github.com/loggger101/asteroid-belt-gradient) on whether the belt's S/C composition gradient shows where its asteroids formed. Corrected for two biases, the switch from S-types to C-types turns out too gradual for a snow line they formed behind, which points to carbonaceous asteroids carried in from beyond Jupiter. I've also mapped landforms across Mars from orbital imagery, trained two image classifiers and written an orbit simulator that follows the Sentinel-1 radar satellites against ESA's precise orbits.
 
 Outside of school I'm CTO of [AspireCURES](https://www.aspirecures.com), a company that matches patients with rare brain diseases to research, and VP of Database Management at [Sisters Hope Foundation](https://www.sistershopefoundation.org), a rare-disease nonprofit. I run the websites and patient databases for both.
 
@@ -146,12 +146,12 @@ How each model's mistakes fall on held-out data (each links to the full size):
   </tr>
 </table>
 
-Four of the scenes it draws for its own README (each links to the full size):
+Two figures from its Sentinel-1 study and two of the scenes it draws for its own README (each links to the full size):
 
 <p align="center">
-  <a href="https://github.com/loggger101/Satellite-Space-Flight/blob/main/docs/images/hohmann.png"><picture><source media="(max-width: 600px)" srcset="docs/figures/sim-hohmann-compact.webp"><img src="docs/figures/sim-hohmann.webp" width="48.5%" alt="Satellite-Space-Flight: half-way up a Hohmann transfer to GEO"></picture></a>
+  <a href="https://github.com/loggger101/Satellite-Space-Flight/blob/main/docs/analysis/sentinel1/track_phasing.png"><picture><source media="(max-width: 600px)" srcset="docs/figures/sim-s1-phasing-compact.webp"><img src="docs/figures/sim-s1-phasing.webp" width="48.5%" alt="Satellite-Space-Flight's Sentinel-1 study, July 2025 to May 2026: how far each satellite's equator crossings land from its usual track, mostly under 50 m, and Sentinel-1C flying between 175.9 and 176.7 degrees behind 1A"></picture></a>
+  <a href="https://github.com/loggger101/Satellite-Space-Flight/blob/main/docs/analysis/sentinel1/accuracy.png"><picture><source media="(max-width: 600px)" srcset="docs/figures/sim-s1-accuracy-compact.webp"><img src="docs/figures/sim-s1-accuracy.webp" width="48.5%" alt="Satellite-Space-Flight's Sentinel-1 accuracy arcs: the along-track error one and three days after a one-day fit to ESA's precise orbits, mostly 3 to 100 m, and the radial and cross-track error a day on, mostly under 10 m"></picture></a>
   <a href="https://github.com/loggger101/Satellite-Space-Flight/blob/main/docs/images/starlink.png"><picture><source media="(max-width: 600px)" srcset="docs/figures/sim-starlink-compact.webp"><img src="docs/figures/sim-starlink.webp" width="48.5%" alt="Satellite-Space-Flight: 1,584 Starlink satellites in one shell"></picture></a>
-  <a href="https://github.com/loggger101/Satellite-Space-Flight/blob/main/docs/images/molniya_ecef_map.png"><picture><source media="(max-width: 600px)" srcset="docs/figures/sim-molniya-compact.webp"><img src="docs/figures/sim-molniya.webp" width="48.5%" alt="Satellite-Space-Flight: Molniya and Tundra ground tracks in the Earth-fixed frame"></picture></a>
   <a href="https://github.com/loggger101/Satellite-Space-Flight/blob/main/docs/images/launch_ascent.png"><picture><source media="(max-width: 600px)" srcset="docs/figures/sim-launch-compact.webp"><img src="docs/figures/sim-launch.webp" width="48.5%" alt="Satellite-Space-Flight: following a Falcon 9 through its second-stage burn"></picture></a>
 </p>
 
