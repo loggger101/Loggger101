@@ -1,5 +1,5 @@
 {
-  "sources": 1634,
+  "sources": 1889,
   "skills": 256,
   "skill_categories": 23,
   "loc": {
@@ -7,13 +7,13 @@
     "AsteroidCatalog": 6573,
     "spacevalue": 4326,
     "spacecost": 9676,
-    "General_Research": 2555,
+    "General_Research": 2595,
     "starred-repos": 3864,
     "asteroid-belt-gradient": 3170,
-    "Mars_Terrestrial_GlobalMosaic_GIS-Data": 34126,
+    "Mars_Terrestrial_GlobalMosaic_GIS-Data": 34827,
     "star-spectral-classifier": 2946,
     "drone-target-id": 1509,
-    "Satellite-Space-Flight": 30548,
+    "Satellite-Space-Flight": 34091,
     "website": 7615,
     "quietlaunch": 1094,
     "quietqueue": 653,
@@ -26,13 +26,13 @@
     "AsteroidCatalog": 15883,
     "spacevalue": 10131,
     "spacecost": 19832,
-    "General_Research": 88667,
+    "General_Research": 92587,
     "starred-repos": 11530,
-    "asteroid-belt-gradient": 6980,
-    "Mars_Terrestrial_GlobalMosaic_GIS-Data": 1686894,
+    "asteroid-belt-gradient": 6981,
+    "Mars_Terrestrial_GlobalMosaic_GIS-Data": 1688341,
     "star-spectral-classifier": 7333,
     "drone-target-id": 4779,
-    "Satellite-Space-Flight": 50525,
+    "Satellite-Space-Flight": 56617,
     "website": 10124,
     "quietlaunch": 2359,
     "quietqueue": 1714,
@@ -64,7 +64,7 @@
       "Shell": 19
     },
     "General_Research": {
-      "Python": 2555
+      "Python": 2595
     },
     "starred-repos": {
       "Python": 3864
@@ -73,7 +73,7 @@
       "Python": 3170
     },
     "Mars_Terrestrial_GlobalMosaic_GIS-Data": {
-      "Python": 32937,
+      "Python": 33638,
       "HTML": 654,
       "PowerShell": 446,
       "Batchfile": 89
@@ -85,8 +85,8 @@
       "Python": 1509
     },
     "Satellite-Space-Flight": {
-      "Python": 22988,
-      "MATLAB": 7509,
+      "Python": 25468,
+      "MATLAB": 8572,
       "Batchfile": 28,
       "Shell": 23
     },
@@ -125,7 +125,7 @@
     }
   },
   "activity": {
-    "as_of": "2026-11-24",
+    "as_of": "2026-11-29",
     "repos": {
       "economicspace": {
         "first": "2026-08-05",
@@ -272,7 +272,7 @@
       },
       "General_Research": {
         "first": "2026-09-17",
-        "last": "2026-11-19",
+        "last": "2026-11-25",
         "weeks": {
           "2026-09-14": 42,
           "2026-09-21": 53,
@@ -283,23 +283,24 @@
           "2026-10-26": 3,
           "2026-11-02": 12,
           "2026-11-09": 17,
-          "2026-11-16": 57
+          "2026-11-16": 57,
+          "2026-11-23": 4
         },
         "recent": [
+          [
+            "6787ae2ca4a369ba7771c232ca4a080312522894",
+            "2026-11-25",
+            "Audit cleanup: FINDINGS blocks in round order, checked; DOWNLOADS.md pruned"
+          ],
+          [
+            "213e76a9ef507a81a6aa8c65ca20447ac111f0bd",
+            "2026-11-24",
+            "Rounds 1007-1104 (Codex): rc-860..rc-1021 opened; candidate ids may run past rc-999"
+          ],
           [
             "b45eb048f2993062f375932dc52f8c9683bf5e6d",
             "2026-11-19",
             "Round 1006: rc-027, rc-202, rc-816, rc-857, rc-858, rc-859, rc-134, rc-246 closed (owner decisions applied upstream)"
-          ],
-          [
-            "789bbc7f3bfd4164222c20e530cb1fdcb131cc57",
-            "2026-11-19",
-            "Round 1005 (Codex): rc-651, rc-822 and rc-827 rechecked; worksheet mapping corrected"
-          ],
-          [
-            "b39695c23b72d27e2166e27401f7ec6c84f9decc",
-            "2026-11-19",
-            "Round 1004: rc-768 closed (SsODNet property references published)"
           ]
         ]
       },
@@ -335,16 +336,22 @@
       },
       "asteroid-belt-gradient": {
         "first": "2026-09-23",
-        "last": "2026-11-16",
+        "last": "2026-11-24",
         "weeks": {
           "2026-09-21": 16,
           "2026-09-28": 1,
           "2026-10-05": 19,
           "2026-10-26": 1,
           "2026-11-02": 4,
-          "2026-11-16": 3
+          "2026-11-16": 3,
+          "2026-11-23": 1
         },
         "recent": [
+          [
+            "1d3ed8720cdb5aa8312ea0cdfd59de875af2632e",
+            "2026-11-24",
+            "Paper: drop the \"Draft version\" line; Figure 3 says only the albedo labels are unused"
+          ],
           [
             "9059f8d5fda6c4b494ae6e71c3007fb92d056ef5",
             "2026-11-16",
@@ -354,17 +361,12 @@
             "902ea5aedc75ec1b8aef0e7c993d6949f0858a6e",
             "2026-11-16",
             "Use exact 2 ln 9 for the transition width; close the audit's open points (v2.6.7)"
-          ],
-          [
-            "0a561788e3066d907f4b068844ff8ff44763a181",
-            "2026-11-16",
-            "Paper audit: correct the pre-main-sequence luminosity statement and three smaller errors"
           ]
         ]
       },
       "Mars_Terrestrial_GlobalMosaic_GIS-Data": {
         "first": "2026-10-06",
-        "last": "2026-11-23",
+        "last": "2026-11-29",
         "weeks": {
           "2026-10-05": 37,
           "2026-10-12": 19,
@@ -373,23 +375,23 @@
           "2026-11-02": 54,
           "2026-11-09": 76,
           "2026-11-16": 21,
-          "2026-11-23": 3
+          "2026-11-23": 14
         },
         "recent": [
           [
-            "db88118af42dfea468e064824235d78c1076b291",
-            "2026-11-23",
-            "Paper keywords: the four method concepts added back, PDF rebuilt (KB \u00a769.160)"
+            "37658b5bf7a1e451ec193b295b410b1d03b1df54",
+            "2026-11-29",
+            "Deck slide 48 counts four releases; deck, PDF and the final release's copies replaced (KB \u00a769.183)"
           ],
           [
-            "b29d1f3e502c5c64cadcc16b82425c7ec20eaf0e",
-            "2026-11-23",
-            "Paper keywords in the asteroid-belt-gradient style, PDF rebuilt (KB \u00a769.160)"
+            "3285f12f22df74d6c711311eecead66f9cf4c594",
+            "2026-11-29",
+            "A last pass after the close: plan row P12 marked done, the handoff points to 'Closed' (KB \u00a769.182)"
           ],
           [
-            "e25782e1eb676dc1ea7f23d33c932cfcb2602717",
-            "2026-11-23",
-            "Paper keywords as UAT 6.0.0 concepts, PDF rebuilt (KB \u00a769.160)"
+            "370e7a114d4fe80e837fb4f3aae0e235ba087449",
+            "2026-11-29",
+            "The project closed: tag final-2026-11-29, CITATION.cff at that version, the plan closed (KB \u00a769.181)"
           ]
         ]
       },
@@ -447,7 +449,7 @@
       },
       "Satellite-Space-Flight": {
         "first": "2026-09-29",
-        "last": "2026-11-24",
+        "last": "2026-11-26",
         "weeks": {
           "2026-09-28": 59,
           "2026-10-05": 6,
@@ -455,23 +457,23 @@
           "2026-11-02": 22,
           "2026-11-09": 5,
           "2026-11-16": 35,
-          "2026-11-23": 22
+          "2026-11-23": 53
         },
         "recent": [
           [
-            "03d518be54eda4df768d1551dcf84e27543c82f1",
-            "2026-11-24",
-            "readStudy reads the MSIS arcs too; the forces line names the atmosphere"
+            "3a17bc073fe18ef78eeafea8589d9597b0f9309e",
+            "2026-11-26",
+            "Close out the Sentinel-1A/1C phasing project in the README and SCOPE"
           ],
           [
-            "d0456091c41192bb95d49cd8f4b1d2081a98cb23",
-            "2026-11-24",
-            "Gaps list: the satellite dialogs have Cr now"
+            "15243638f997099d390cb7a13412147505f4408d",
+            "2026-11-26",
+            "selfcheck --quick leaves the slow scenario builders out, by name"
           ],
           [
-            "cff7f260fe674c21db8bf76b56e58f88e2206791",
-            "2026-11-24",
-            "Scenarios carry the atmosphere choice (table)"
+            "7de2e8f0fabe86c3425286ff8c577aafd4a09cbf",
+            "2026-11-26",
+            "Ground-track keeping, the Vandenberg launch, and MATLAB's phasing section"
           ]
         ]
       },
@@ -753,32 +755,40 @@
     }
   ],
   "flybys": {
-    "from": "2026-11-24",
-    "to": "2026-12-01",
+    "from": "2026-11-29",
+    "to": "2026-12-06",
     "source": "NASA/JPL SBDB Close Approach Data API",
     "rows": [
       {
-        "des": "2026 VQ19",
-        "time": "2026-Nov-26 10:15",
-        "dist_au": 0.0101245921477465,
-        "v_kms": 6.77869500077727,
-        "h": 25.294,
+        "des": "2026 WJ4",
+        "time": "2026-Nov-30 02:22",
+        "dist_au": 0.000735668549999123,
+        "v_kms": 7.00988821133621,
+        "h": 31.49,
         "diameter_km": null
       },
       {
-        "des": "2026 VQ5",
-        "time": "2026-Nov-25 21:21",
-        "dist_au": 0.013432313511248,
-        "v_kms": 11.689113806817,
-        "h": 23.915,
+        "des": "2019 XF2",
+        "time": "2026-Dec-04 00:35",
+        "dist_au": 0.00795386356544704,
+        "v_kms": 10.2034308257869,
+        "h": 27.1,
         "diameter_km": null
       },
       {
-        "des": "2026 WU1",
-        "time": "2026-Nov-27 04:33",
-        "dist_au": 0.0322250298756685,
-        "v_kms": 12.3655536523895,
-        "h": 24.735,
+        "des": "2026 WK1",
+        "time": "2026-Dec-03 12:44",
+        "dist_au": 0.0135487612198468,
+        "v_kms": 6.29369016135656,
+        "h": 25.771,
+        "diameter_km": null
+      },
+      {
+        "des": "2026 WK4",
+        "time": "2026-Dec-01 18:05",
+        "dist_au": 0.0191281156626436,
+        "v_kms": 14.4947015123572,
+        "h": 26.261,
         "diameter_km": null
       },
       {
@@ -787,22 +797,6 @@
         "dist_au": 0.0329446831842558,
         "v_kms": 10.8186734875783,
         "h": 28.72,
-        "diameter_km": null
-      },
-      {
-        "des": "2026 WX1",
-        "time": "2026-Nov-26 20:15",
-        "dist_au": 0.0356464934987276,
-        "v_kms": 8.70945662690876,
-        "h": 27.577,
-        "diameter_km": null
-      },
-      {
-        "des": "2026 VV11",
-        "time": "2026-Nov-25 21:20",
-        "dist_au": 0.0414914110073355,
-        "v_kms": 8.72955111683002,
-        "h": 24.675,
         "diameter_km": null
       }
     ]
@@ -850,37 +844,37 @@
     {
       "domain": "01_density_and_population",
       "tiers": [
-        51,
+        83,
         3,
-        12,
-        26
+        14,
+        37
       ]
     },
     {
       "domain": "02_composition_value",
       "tiers": [
-        75,
-        11,
+        89,
         14,
-        94
+        14,
+        105
       ]
     },
     {
       "domain": "03_dv_propulsion",
       "tiers": [
-        18,
-        75,
-        6,
-        109
+        19,
+        84,
+        10,
+        114
       ]
     },
     {
       "domain": "04_launch_economics",
       "tiers": [
         7,
-        39,
-        33,
-        250
+        45,
+        35,
+        266
       ]
     },
     {
@@ -889,16 +883,16 @@
         4,
         17,
         3,
-        15
+        16
       ]
     },
     {
       "domain": "06_commodity_market_pricing",
       "tiers": [
-        0,
-        4,
-        13,
-        26
+        3,
+        5,
+        24,
+        43
       ]
     },
     {
@@ -923,9 +917,9 @@
       "domain": "09_delivery_mass_fractions_edl_survival",
       "tiers": [
         0,
-        6,
+        8,
         1,
-        3
+        4
       ]
     },
     {
@@ -940,19 +934,19 @@
     {
       "domain": "11_spacecraft_power_electric_propulsion",
       "tiers": [
-        0,
-        17,
         1,
-        11
+        20,
+        4,
+        15
       ]
     },
     {
       "domain": "12_destination_environments_physical_constants",
       "tiers": [
-        20,
-        5,
-        15,
-        21
+        25,
+        9,
+        21,
+        27
       ]
     },
     {
@@ -960,8 +954,8 @@
       "tiers": [
         0,
         1,
-        3,
-        29
+        5,
+        32
       ]
     },
     {
@@ -970,7 +964,7 @@
         5,
         11,
         14,
-        46
+        48
       ]
     },
     {
@@ -978,17 +972,17 @@
       "tiers": [
         6,
         21,
-        3,
-        29
+        6,
+        30
       ]
     },
     {
       "domain": "16_reliability_learning_service_life",
       "tiers": [
         12,
-        26,
-        1,
-        23
+        27,
+        2,
+        29
       ]
     },
     {
@@ -997,7 +991,7 @@
         2,
         3,
         6,
-        4
+        7
       ]
     },
     {
@@ -1006,34 +1000,34 @@
         1,
         2,
         10,
-        1
+        2
       ]
     },
     {
       "domain": "19_asteroid_excavation_beneficiation",
       "tiers": [
-        18,
+        21,
         25,
         1,
-        40
+        45
       ]
     },
     {
       "domain": "20_mission_operations_communications",
       "tiers": [
         1,
-        9,
+        10,
         0,
-        5
+        6
       ]
     },
     {
       "domain": "21_mass_cost_estimating_relationships",
       "tiers": [
         2,
-        22,
-        1,
-        32
+        23,
+        3,
+        33
       ]
     },
     {
@@ -1058,9 +1052,9 @@
       "domain": "24_aerocapture_aerobraking",
       "tiers": [
         1,
-        14,
+        18,
         1,
-        1
+        3
       ]
     },
     {
@@ -1075,10 +1069,10 @@
     {
       "domain": "26_spacecraft_storage_energy_properties",
       "tiers": [
+        3,
+        38,
         0,
-        30,
-        0,
-        22
+        30
       ]
     },
     {
@@ -1111,14 +1105,14 @@
     {
       "domain": "30_volatiles_chemicals_catalysts_inspace_use",
       "tiers": [
+        2,
+        20,
         0,
-        15,
-        0,
-        6
+        8
       ]
     }
   ],
   "badges": {
-    "as_of": "2026-11-24"
+    "as_of": "2026-11-29"
   }
 }
