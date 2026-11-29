@@ -244,6 +244,7 @@ def save(frames, path, compact, fps=None):
 
 
 SIM = GH / "Satellite Space Flight/docs/images"
+S1 = GH / "Satellite Space Flight/docs/analysis/sentinel1"   # the Sentinel-1 study's figures
 BELT = GH / "asteroid-belt-gradient/figures"
 STAR = GH / "star-spectral-classifier/results"
 DRONE = GH / "drone-target-id/results"
@@ -266,6 +267,13 @@ def shrunk(path, box, width=1600, gamma=1.0):
     return img
 
 
+def filled(img):
+    """img scaled up, keeping its shape, until it fills IW x IH one way; fit() only shrinks,
+    so a figure smaller than the card would otherwise sit small in the middle."""
+    s = min(IW / img.width, IH / img.height)
+    return img.resize((round(img.width * s), round(img.height * s)), Image.LANCZOS) if s > 1 else img
+
+
 # The figure grids inside the Deep learning, Simulation and Planetary science sections, drawn as cards
 # into docs/figures beside docs/gallery. Same shape as CARDS, but the title names the
 # figure, not the repo. The simulator's scenes are the ones its own make_screenshots.py
@@ -277,12 +285,14 @@ FIGURES = {
                        "Letter and subclass", "A0 to M9 on held-out stars: errors stay near the diagonal"),
     "dl-drone-matrix": (lambda: fit(dark(Image.open(DRONE / "final_confusion_fine.png").crop((0, 34, 800, 600)))),
                         "Eleven fine classes", "27,362 held-out targets, true against predicted"),
-    "sim-hohmann": (lambda: cover(Image.open(SIM / "hohmann.png")),
-                    "Hohmann transfer", "Half-way up a transfer to GEO"),
+    # The Sentinel-1 study's figures, darkened like the paper's: the whole phasing figure,
+    # and the accuracy figure's top two panels (the third is the drag scale the fits needed).
+    "sim-s1-phasing": (lambda: fit(dark(filled(Image.open(S1 / "track_phasing.png")))),
+                       "Sentinel-1 phasing", "1C held 176° behind 1A on its tracks, Jul 2025 to May 2026"),
+    "sim-s1-accuracy": (lambda: fit(dark(filled(Image.open(S1 / "accuracy.png").crop((0, 0, 990, 640))))),
+                        "Sentinel-1 accuracy", "Error one and three days after a fit to ESA's orbits"),
     "sim-starlink": (lambda: cover(Image.open(SIM / "starlink.png")),
                      "Starlink shell", "1,584 satellites in one shell"),
-    "sim-molniya": (lambda: cover(Image.open(SIM / "molniya_ecef_map.png")),
-                    "Molniya and Tundra", "Ground tracks in the Earth-fixed frame"),
     "sim-launch": (lambda: cover(Image.open(SIM / "launch_ascent.png")),
                    "Launch", "Following a Falcon 9 through its second-stage burn"),
     "belt-fraction": (lambda: fit(dark(Image.open(BELT / "fig1_c_fraction_vs_a.png"))),
