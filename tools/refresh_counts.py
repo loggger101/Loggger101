@@ -1,6 +1,7 @@
 """Refresh the counts that keep growing: research sources, agent skills, the catalog's
 size, where the mining pipeline stands, what the belt paper found, what spacevalue prices
-a kilogram at, and what spacecost says a kilogram to orbit costs.
+a kilogram at, what spacecost says a kilogram to orbit costs, and how the Mars project's
+two landform maps score.
 
 Reads them from the source repos on GitHub, writes tools/counts.json, and rewrites the
 README sentences and alt text that quote them. Run tiles.py and pipeline.py afterwards to
@@ -33,6 +34,11 @@ redraw the tiles and the repo diagram. The weekly workflow
   high ends of its stated range, and how many more operational rockets fly only for someone
   else. launch.py draws it; this also writes that chart's alt text and the sentence above
   it, so run launch.py afterwards.
+- mars: from the Mars project's score files (build/logs/score_metrics_v3_unet.json and
+  _svm.json), how its two lead landform maps score on the held-out polygons its README
+  quotes: overall accuracy and kappa, the score of naming every polygon one class, and
+  each landform's share of the held-out area and F1. landforms.py draws it; this also
+  writes that chart's alt text and the sentence above it, so run landforms.py afterwards.
 
 Stops with an error, changing nothing, if a source can't be read or a README sentence
 it rewrites has gone missing, so a reworded README can't leave a stale number behind.
@@ -51,6 +57,9 @@ from safe_write import all_or_nothing, write
 ROOT = Path(__file__).resolve().parent.parent
 RAW = "https://raw.githubusercontent.com/loggger101"
 MANIFEST = "https://github.com/loggger101/AsteroidCatalog/releases/latest/download/manifest.json"
+# The Mars project's held-out scores for each of its two lead landform maps ("unet", "svm").
+MARS_SCORES = ("Mars_Terrestrial_GlobalMosaic_GIS-Data/main/Mars%20Remote%20Sensing%20Project/build/logs/"
+               "score_metrics_v3_{}.json")
 
 
 def fetch(path):
@@ -78,7 +87,8 @@ def live_counts():
             "economics": destinations(fetch("economicspace/main/README.md")),
             "belt": crossovers(fetch("asteroid-belt-gradient/main/results/summary.json")),
             "value": prices(tag, manifest, tables),
-            "launch": launches(fetch("spacecost/main/reference/launch_vehicles.csv"), fetch("spacecost/main/pyproject.toml"))}
+            "launch": launches(fetch("spacecost/main/reference/launch_vehicles.csv"), fetch("spacecost/main/pyproject.toml")),
+            "mars": landforms(fetch(MARS_SCORES.format("unet")), fetch(MARS_SCORES.format("svm")))}
 
 
 def millions(rows):
@@ -246,6 +256,43 @@ def launches(table, pyproject):
     return {"version": m[1], "rows": rows, "closed": closed, "cheapest_closed": cheapest}
 
 
+def landforms(unet, svm):
+    """The Mars project's two lead landform maps, the U-Net's and the SVM's, scored on the
+    held-out polygons its README quotes: each file's seven-class (v3) map on the second label
+    set's polygons (its key ends _on_v2_labels.json). {polygons, one_class, models: {unet:
+    {accuracy, kappa}, svm: {...}}, classes: [{name, share, unet, svm}]}, a class's share
+    of the held-out area and each map's F1 for it, in the score file's order."""
+    def lead(text, model):
+        try:
+            maps = json.loads(text)["maps"]
+            keys = [k for k in maps if "_v3_" in k and k.endswith("_on_v2_labels.json")]
+        except (ValueError, KeyError, TypeError, AttributeError) as e:
+            sys.exit(f"the Mars project's {model} scores are no longer in the form expected: {e!r}")
+        if len(keys) != 1:
+            sys.exit(f"the Mars project's {model} scores hold {len(keys)} seven-class maps on the held-out polygons, expected 1")
+        return maps[keys[0]]
+
+    u, s = lead(unet, "U-Net"), lead(svm, "SVM")
+    try:
+        if u["polygons"] != s["polygons"] or list(u["per_class"]) != list(s["per_class"]):
+            sys.exit("the Mars project's U-Net and SVM were scored on different polygons or classes")
+        classes = [{"name": name, "share": c["label_share"], "unet": c["f1"], "svm": s["per_class"][name]["f1"]}
+                   for name, c in u["per_class"].items()]
+        same_area = all(abs(c["label_share"] - s["per_class"][name]["label_share"]) < 1e-3 for name, c in u["per_class"].items())
+        data = {"polygons": int(u["polygons"]), "one_class": u["one_class_everywhere"],
+                "models": {name: {"accuracy": m["accuracy"], "kappa": m["kappa"]} for name, m in (("unet", u), ("svm", s))},
+                "classes": classes}
+    except (KeyError, TypeError, AttributeError) as e:
+        sys.exit(f"the Mars project's scores are no longer in the form expected: {e!r}")
+    unit = lambda v: isinstance(v, (int, float)) and 0 <= v <= 1
+    if (len(classes) < 4 or data["polygons"] < 50 or not same_area or not unit(data["one_class"])
+            or not all(unit(c[k]) for c in classes for k in ("share", "unet", "svm"))
+            or abs(sum(c["share"] for c in classes) - 1) > 0.01
+            or not all(unit(m["accuracy"]) and -1 <= m["kappa"] <= 1 for m in data["models"].values())):
+        sys.exit(f"the Mars project's scores don't look right: {data}")
+    return data
+
+
 # Each README pattern must match exactly once.
 README_PATTERNS = [
     (r'alt="\d[\d,]* research sources \(General_Research\)"',
@@ -289,13 +336,14 @@ def main():
         # counts.json also holds loc.py's line counts; keep them.
         data = json.loads(path.read_text(encoding="utf-8")) | counts
         write(path, json.dumps(data, indent=2) + "\n")
-        import breakeven, crossover, launch, sources, value    # read the counts just written
-        for chart in (breakeven, crossover, sources, value, launch):
+        import breakeven, crossover, landforms, launch, sources, value    # read the counts just written
+        for chart in (breakeven, crossover, landforms, sources, value, launch):
             write(readme_path, chart.update_readme(readme_path.read_text(encoding="utf-8")))
-    print(" ".join(f"{k}={v}" for k, v in counts.items() if k not in ("economics", "belt", "research", "value", "launch")))
+    print(" ".join(f"{k}={v}" for k, v in counts.items() if k not in ("economics", "belt", "research", "value", "launch", "mars")))
     print(" ".join(f"{r['dest']}={r['best']}" for r in counts["economics"]))
     print(" ".join(f"{r['sample']}={r['a50']}" for r in counts["belt"]["crossover"]))
     print(counts["value"]["release"], " ".join(f"{r['dest']}={r['prices']['water']}" for r in counts["value"]["rows"]))
+    print("Mars", " ".join(f"{m}={v['accuracy']}" for m, v in counts["mars"]["models"].items()))
     print("spacecost", counts["launch"]["version"], " ".join(f"{r['name']}={r['usd_per_kg']}" for r in counts["launch"]["rows"][:5]))
 
 

@@ -129,6 +129,12 @@ Four maps from the Mars project (each links to its full sheet):
   <a href="https://github.com/loggger101/Mars_Terrestrial_GlobalMosaic_GIS-Data/blob/main/Mars%20Project/Global60/layouts/17c_unet_v3_provinces.png"><picture><source media="(max-width: 600px)" srcset="docs/figures/mars-unet-compact.webp"><img src="docs/figures/mars-unet.webp" width="48.5%" alt="The seven-class U-Net's map of a held-out block, 225–240°E, 15°S–0°, trained on the third label set"></picture></a>
 </p>
 
+**How the maps score.** Each landform's F1 on the 237 held-out polygons, out of 100: how much of it a map finds, balanced against how much of what the map calls it really is. The U-Net (filled) beats the SVM (open) on all seven. The widest gap is apron, 30% of the held-out area, at 93 against 7; the U-Net's weakest, lava tube at 15, covers 0.1% of it.
+
+<p align="center">
+  <picture><source media="(max-width: 600px)" srcset="docs/landforms-compact.svg"><img src="docs/landforms.svg" width="100%" alt="How the Mars project's two landform maps score on 237 held-out polygons: the U-Net 87.6% (kappa 0.84), the SVM 39.1% (kappa 0.29), against 29.5% for naming every polygon one class. F1 out of 100 by landform, U-Net against SVM: Normal Ground 96 against 85 (19% of the area); Apron 93 against 7 (30% of the area); Crater 92 against 29 (21% of the area); Volcanic edifice 78 against 30 (19% of the area); Steep/windy hills 73 against 46 (4% of the area); Fluvial channel 69 against 46 (6% of the area); Lava tube 15 against 0 (0.1% of the area)."></picture>
+</p>
+
 ### <picture><img src="docs/icons/learning.svg" width="24" height="24" align="top" alt=""></picture> Deep learning
 
 <table>
