@@ -17,6 +17,7 @@ Mondays) fetches it again and redraws them.
 | sparklines, the activity panel, the latest commits | `refresh_activity.py`, `sparks.py`, `activity.py` | each repo's commit history | weekly; the two private repos by hand |
 | break-even chart | `refresh_counts.py`, `breakeven.py` | the destinations table in economicspace's README | weekly |
 | crossover chart in Planetary science | `refresh_counts.py`, `crossover.py` | asteroid-belt-gradient's `results/summary.json` | weekly |
+| landform chart in Planetary science | `refresh_counts.py`, `landforms.py` | the Mars project's `score_metrics_v3_unet.json` and `_svm.json` | weekly |
 | sources chart in Space economics | `refresh_counts.py`, `sources.py` | General_Research's `sources.csv`: each source's domain and tier | weekly |
 | value chart in Space economics | `refresh_counts.py`, `value.py` | the price tables in spacevalue's newest `prices-YYYY-MM-DD` release | weekly |
 | launch chart in Space economics | `refresh_counts.py`, `launch.py` | spacecost's `reference/launch_vehicles.csv` | weekly |
@@ -27,7 +28,7 @@ Run from the repo root. Fetch the data first (each writes `counts.json` and the 
 alt text):
 
 ```bash
-python tools/refresh_counts.py         # research sources, agent skills, the catalog's size, economicspace's destinations, the paper's crossover fits, the sources by domain and tier, spacevalue's prices, spacecost's launch prices
+python tools/refresh_counts.py         # research sources, agent skills, the catalog's size, economicspace's destinations, the paper's crossover fits, the sources by domain and tier, spacevalue's prices, spacecost's launch prices, the Mars maps' scores
 python tools/loc.py                    # lines of code and total lines per repo, and by language (--public-only skips the private two)
 python tools/refresh_activity.py       # every commit of mine to each repo, by week, and the latest few (--public-only as above)
 python tools/refresh_flybys.py         # NASA/JPL's close approaches to Earth for the week ahead
@@ -40,6 +41,7 @@ python tools/tiles.py docs/stats       # stat tiles, plus the -compact versions 
 python tools/pipeline.py docs          # the repo diagram, plus -compact
 python tools/breakeven.py docs         # economicspace's cost per dollar earned for each destination, plus -compact
 python tools/crossover.py docs         # where the belt turns from S-types to C-types, raw and corrected, plus -compact
+python tools/landforms.py docs         # how the Mars project's U-Net and SVM score on each landform, plus -compact
 python tools/sources.py docs           # General_Research's sources by domain, split by tier, plus -compact
 python tools/value.py docs             # what a kilogram of water, iron and platinum is worth at each of spacevalue's destinations, plus -compact
 python tools/launch.py docs            # what a kilogram to LEO costs on each rocket any buyer can book, from spacecost, plus -compact
@@ -63,7 +65,7 @@ Before committing, run
 ```bash
 python tools/check.py           # add --links to also check every link in the README, --facts every figure quoted from another repo (both online)
 python tools/test_loc.py        # loc.py's counting rules
-python tools/test_tools.py      # the economicspace, spacevalue and JPL readers, the break-even verdict, the crossover fits and their wording, the sources by domain and tier, the value chart's wording, flyby alt text, shields' error badges, commit subjects, anchors, the panel frame, the all-or-nothing writes
+python tools/test_tools.py      # the economicspace, spacevalue and JPL readers, the break-even verdict, the crossover fits and their wording, the Mars scores and their wording, the sources by domain and tier, the value chart's wording, flyby alt text, shields' error badges, commit subjects, anchors, the panel frame, the all-or-nothing writes
 ```
 
 `check.py` reruns the generators and fails if anything in `docs/` differs from their output,
@@ -86,7 +88,7 @@ OneDrive lock can't leave a file cut off), and if the run stops part way, Ctrl+C
 every file it touched goes back as it was. The weekly workflow commits only `README.md`,
 `docs/` and `counts.json`, and fails rather than commit if anything else changed.
 
-The wide panels (activity, languages, break-even, value, launch, flybys, repo diagram) open with
+The wide panels (activity, languages, break-even, crossover, landforms, sources, value, launch, flybys, repo diagram) open with
 `panel.background` from `panel.py`: the frame, the stars and the reduced-motion rule, which
 stops every class a panel names as animated. Change the frame there. `panel.keep_clear`
 then takes out the stars that would land on a panel's text or marks; the tiles place theirs
@@ -161,6 +163,21 @@ missing or out of range. Whether the corrected turn sits inside or beyond the sn
 whether it is wider than the belt, is read from the numbers, so the chart's subtitle, its alt
 text and the README's "What it found" sentence follow a rerun of the paper. The paper's own
 reading of it ("from beyond Jupiter") is in `FACTS`, checked against `paper/main.tex`.
+
+`landforms.py` draws how the Mars project's two lead landform maps score, one row for each
+of its seven classes: the U-Net, which sees each pixel's surroundings, as a filled blue dot,
+and the support vector machine, held to one pixel's seven bands, as an open gold ring, so
+they read apart without colour. The score is F1 out of 100 on the held-out polygons the
+project's README quotes (237, from its second label set), beside each landform's share of
+that area, since a landform that covers almost none of it is scored on very few pixels.
+`refresh_counts.py` reads the project's `build/logs/score_metrics_v3_unet.json` and
+`_svm.json` into `counts.json` (`"mars"`), taking from each the one seven-class map scored
+on those polygons (its key ends `_on_v2_labels.json`), and stops if there isn't exactly
+one, if the two were scored on different polygons or classes, or if a score is out of
+range. On how many landforms the U-Net leads, where the gap is widest and which landform
+it maps worst are read from the numbers, so the README's sentence above the chart and its
+alt text follow a rescored map. The overall 87.6% and 39.1% the chart heads with are also
+in `FACTS`, checked against the project's README.
 
 `sources.py` draws what the pipeline's numbers rest on: General_Research's registry, one
 bar for each domain, split into its four tiers of authority. T1 to T3 are steps of one blue,
