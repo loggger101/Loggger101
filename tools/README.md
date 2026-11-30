@@ -19,6 +19,7 @@ Mondays) fetches it again and redraws them.
 | crossover chart in Planetary science | `refresh_counts.py`, `crossover.py` | asteroid-belt-gradient's `results/summary.json` | weekly |
 | landform chart in Planetary science | `refresh_counts.py`, `landforms.py` | the Mars project's `score_metrics_v3_unet.json` and `_svm.json` | weekly |
 | sources chart in Space economics | `refresh_counts.py`, `sources.py` | General_Research's `sources.csv`: each source's domain and tier | weekly |
+| surveys chart in Space economics | `refresh_counts.py`, `surveys.py` | the manifest of AsteroidCatalog's latest release | weekly |
 | value chart in Space economics | `refresh_counts.py`, `value.py` | the price tables in spacevalue's newest `prices-YYYY-MM-DD` release | weekly |
 | launch chart in Space economics | `refresh_counts.py`, `launch.py` | spacecost's `reference/launch_vehicles.csv` | weekly |
 | flyby chart | `refresh_flybys.py`, `flybys.py` | NASA/JPL's close-approach API | weekly |
@@ -28,7 +29,7 @@ Run from the repo root. Fetch the data first (each writes `counts.json` and the 
 alt text):
 
 ```bash
-python tools/refresh_counts.py         # research sources, agent skills, the catalog's size, economicspace's destinations, the paper's crossover fits, the sources by domain and tier, spacevalue's prices, spacecost's launch prices, the Mars maps' scores
+python tools/refresh_counts.py         # research sources, agent skills, the catalog's size and surveys, economicspace's destinations, the paper's crossover fits, the sources by domain and tier, the catalog's surveys and their wording, spacevalue's prices, spacecost's launch prices, the Mars maps' scores
 python tools/loc.py                    # lines of code and total lines per repo, and by language (--public-only skips the private two)
 python tools/refresh_activity.py       # every commit of mine to each repo, by week, and the latest few (--public-only as above)
 python tools/refresh_flybys.py         # NASA/JPL's close approaches to Earth for the week ahead
@@ -43,6 +44,7 @@ python tools/breakeven.py docs         # economicspace's cost per dollar earned 
 python tools/crossover.py docs         # where the belt turns from S-types to C-types, raw and corrected, plus -compact
 python tools/landforms.py docs         # how the Mars project's U-Net and SVM score on each landform, plus -compact
 python tools/sources.py docs           # General_Research's sources by domain, split by tier, plus -compact
+python tools/surveys.py docs           # the bodies each survey supplies to the catalog, and its measured diameters, plus -compact
 python tools/value.py docs             # what a kilogram of water, iron and platinum is worth at each of spacevalue's destinations, plus -compact
 python tools/launch.py docs            # what a kilogram to LEO costs on each rocket any buyer can book, from spacecost, plus -compact
 python tools/activity.py docs          # every commit so far as orbits, plus -compact
@@ -88,7 +90,7 @@ OneDrive lock can't leave a file cut off), and if the run stops part way, Ctrl+C
 every file it touched goes back as it was. The weekly workflow commits only `README.md`,
 `docs/` and `counts.json`, and fails rather than commit if anything else changed.
 
-The wide panels (activity, languages, break-even, crossover, landforms, sources, value, launch, flybys, repo diagram) open with
+The wide panels (activity, languages, break-even, crossover, landforms, sources, surveys, value, launch, flybys, repo diagram) open with
 `panel.background` from `panel.py`: the frame, the stars and the reduced-motion rule, which
 stops every class a panel names as animated. Change the frame there. `panel.keep_clear`
 then takes out the stars that would land on a panel's text or marks; the tiles place theirs
@@ -187,6 +189,17 @@ counts `sources.csv` by domain and tier into `counts.json` (`"research"`), stopp
 with no domain or an unknown tier. The README's sentences above it (the total, the share in
 T1 and T2, and what the largest domain leans on) are written from the same counts. A new
 domain gets a name from its folder; `NAMES` in `sources.py` shortens the long ones.
+
+`surveys.py` draws what AsteroidCatalog's latest release is built from: one bar for each
+source survey, across the whole catalog, filled for the bodies it supplies (JPL's SBDB, the
+backbone every row is keyed to, fills it), and below them the share of the catalog with a
+measured diameter, gold, against the rest, hollow, which the catalog estimates from
+brightness and an assumed albedo. Its headline is that share. `refresh_counts.py` reads it
+all from the release's `manifest.json` (the same file the catalog tile's size comes from)
+into `counts.json` (`"catalog"`), and stops if the release tag isn't a `data-` tag, a
+survey supplies more bodies than the catalog holds, or a count is missing. What each survey
+supplies is `SUPPLIES` in `surveys.py`, from the catalog's README; a new survey is drawn
+without one. The README's sentence above the chart and its alt text follow a new release.
 
 `value.py` draws what spacevalue's price tables say a kilogram is worth at each place they
 price it, from Earth's surface out to the surface of Mars, for three things an asteroid

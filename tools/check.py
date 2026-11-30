@@ -61,6 +61,7 @@ GENERATORS = {
     "crossover.py": ".",
     "landforms.py": ".",
     "sources.py": ".",
+    "surveys.py": ".",
     "value.py": ".",
     "launch.py": ".",
     "flybys.py": ".",
@@ -142,6 +143,7 @@ def check_counts(readme):
                          ("crossover", lambda m: m.update_readme(readme)),
                          ("landforms", lambda m: m.update_readme(readme)),
                          ("sources", lambda m: m.update_readme(readme)),
+                         ("surveys", lambda m: m.update_readme(readme)),
                          ("value", lambda m: m.update_readme(readme)),
                          ("launch", lambda m: m.update_readme(readme)),
                          ("flybys", lambda m: m.update_readme(readme)),
@@ -153,7 +155,7 @@ def check_counts(readme):
             continue
         if rewritten != readme:
             rerun = {"activity": "refresh_activity", "languages": "loc", "breakeven": "refresh_counts",
-                     "crossover": "refresh_counts", "landforms": "refresh_counts", "sources": "refresh_counts", "value": "refresh_counts", "launch": "refresh_counts",
+                     "crossover": "refresh_counts", "landforms": "refresh_counts", "sources": "refresh_counts", "surveys": "refresh_counts", "value": "refresh_counts", "launch": "refresh_counts",
                      "flybys": "refresh_flybys", "sparks": "refresh_activity"}.get(name, name)
             problems.append(f"README numbers differ from tools/counts.json (rerun {rerun}.py)")
     for repo, n in counts["loc"].items():

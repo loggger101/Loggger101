@@ -157,6 +157,30 @@ eq("across, one width", (co.where(fits((2.6, 1.2), (2.7, 1.2)), 2.674), co.span(
 eq("README sentence follows", co.finding(co.CORRECTED, co.SNOW) in co.update_readme(profile), True)
 stops("README sentence gone", co.update_readme, profile.replace("Corrected, the turn sits", "Corrected, it sits"))
 
+# What AsteroidCatalog's latest release is built from (refresh_counts.py) and what the
+# chart says of it (surveys.py), so a new release can't leave the old counts in the prose.
+def MANIFEST(**over):
+    return json.dumps({"release_tag": "data-2026-11-13", "rows": 1580325, "measured_diameters": 149718, "rejected_rows": 275,
+                       "sources": {"JPL SBDB": 1580325, "SsODNet": 1563656, "NEOWISE": 143015, "MP3C": 1335052}} | over)
+built = rc.surveys(MANIFEST())
+eq("manifest read", (built["release"], built["rows"], built["sources"][2]), ("data-2026-11-13", 1580325, {"name": "NEOWISE", "bodies": 143015}))
+stops("too few rows", rc.surveys, MANIFEST(rows=900_000, sources={"JPL SBDB": 900_000, "MP3C": 1}))
+stops("a source above the catalog", rc.surveys, MANIFEST(sources={"JPL SBDB": 1580325, "MP3C": 1580326}))
+stops("no sources", rc.surveys, MANIFEST(sources={}))
+stops("not a data release", rc.surveys, MANIFEST(release_tag="v0.13.2"))
+stops("measured count gone", rc.surveys, json.dumps({k: v for k, v in json.loads(MANIFEST()).items() if k != "measured_diameters"}))
+sv = load("surveys")
+eq("catalog sentence", sv.sentence(built),
+   "The bodies each survey supplies to AsteroidCatalog's latest release, data-2026-11-13, out of its 1,580,325 "
+   "asteroids. JPL SBDB knows every one of them; NEOWISE, the fewest, 143,015. Only 149,718 (9.5%) have a measured "
+   "diameter; the rest are estimated from brightness and an assumed albedo.")
+eq("no source knows them all", " JPL SBDB knows 1,500,000 of them; MP3C, the fewest, 2. Only "
+   in sv.sentence(rc.surveys(MANIFEST(sources={"JPL SBDB": 1500000, "MP3C": 2}))), True)
+eq("short counts", [sv.short(n) for n in (1580325, 143015, 999)], ["1.58M", "143k", "999"])
+eq("shares", [sv.pct(n, 1580325) for n in (1580325, 1580324, 149718)], ["100%", ">99.9%", "9.5%"])
+eq("README sentence follows", sv.sentence(sv.CATALOG) in sv.update_readme(profile), True)
+stops("README sentence gone", sv.update_readme, profile.replace("**What the catalog is built from.**", "**What it's built from.**"))
+
 # The Mars project's landform scores (refresh_counts.py) and what the chart says of them
 # (landforms.py), so a rescored map can't leave the old words, and a score file that grows
 # a second held-out map, or scores the two on different polygons, stops the refresh.
