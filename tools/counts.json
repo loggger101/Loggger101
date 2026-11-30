@@ -1496,5 +1496,29 @@
         "svm": 0.4584
       }
     ]
+  },
+  "catalog": {
+    "release": "data-2026-11-13",
+    "rows": 1580325,
+    "measured_diameters": 149718,
+    "rejected_rows": 275,
+    "sources": [
+      {
+        "name": "JPL SBDB",
+        "bodies": 1580325
+      },
+      {
+        "name": "SsODNet",
+        "bodies": 1563656
+      },
+      {
+        "name": "NEOWISE",
+        "bodies": 143015
+      },
+      {
+        "name": "MP3C",
+        "bodies": 1335052
+      }
+    ]
   }
 }

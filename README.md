@@ -68,6 +68,12 @@ The first five repos work together to estimate whether an uncrewed asteroid mini
   </tr>
 </table>
 
+**What the catalog is built from.** The bodies each survey supplies to AsteroidCatalog's latest release, data-2026-11-13, out of its 1,580,325 asteroids. JPL SBDB knows every one of them; NEOWISE, the fewest, 143,015. Only 149,718 (9.5%) have a measured diameter; the rest are estimated from brightness and an assumed albedo.
+
+<p align="center">
+  <picture><source media="(max-width: 600px)" srcset="docs/surveys-compact.svg"><img src="docs/surveys.svg" width="100%" alt="What AsteroidCatalog's data-2026-11-13 release is built from: 1,580,325 asteroids. The bodies each source survey supplies: JPL SBDB 1,580,325 (100%); SsODNet 1,563,656 (98.9%); MP3C 1,335,052 (84.5%); NEOWISE 143,015 (9.0%). 149,718 (9.5%) have a measured diameter, the rest estimated from brightness; validation refused 275 rows."></picture>
+</p>
+
 **What a kilogram is worth.** spacevalue's price for a kilogram of water, iron and platinum at each place you could deliver it, from its latest tables, on a log scale. A filled mark is sold or used where it is, which off Earth saves launching it there; an open one is flown home and sold, less the trip. Water is worth more than platinum on the Moon's surface and on the surface of Mars; on the surface of Mars, platinum is worth nothing, since the trip home costs more than it sells for.
 
 <p align="center">

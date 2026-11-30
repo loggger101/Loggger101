@@ -15,6 +15,10 @@ redraw the tiles and the repo diagram. The weekly workflow
 - skills, skill_categories: the opening line of Hermes_Skills' README.
 - catalog_rows: the row count in the manifest of AsteroidCatalog's latest release, shown
   everywhere as millions to two places ("1.58M", "about 1.58 million").
+- catalog: from the same manifest, the release's tag, how many bodies each source survey
+  supplied, how many have a measured diameter and how many rows validation refused.
+  surveys.py draws it; this also writes that chart's alt text and the sentence above it,
+  so run surveys.py afterwards.
 - economics: the destinations table in economicspace's README, the latest full-catalog
   run for each place the pipeline delivers to (best cost per dollar of revenue, the
   winning asteroid, the median body's). breakeven.py draws it; this also writes that
@@ -77,13 +81,14 @@ def live_counts():
     if sources < 100:
         sys.exit(f"sources.csv has only {sources} rows; refusing to publish that")
     with urllib.request.urlopen(MANIFEST, timeout=30) as r:
-        rows = int(json.loads(r.read().decode("utf-8"))["rows"])
-    if rows < 1_000_000:
-        sys.exit(f"AsteroidCatalog's latest manifest says {rows} rows; refusing to publish that")
+        catalog_manifest = r.read().decode("utf-8")
+    built = surveys(catalog_manifest)
+    rows = built["rows"]
     tag = price_release()
     manifest = download(tag, "manifest.json")
     tables = {dest: download(tag, f"mineral_value_catalog.{dest}.csv") for dest in json.loads(manifest)["destinations"]}
     return {"sources": sources, "research": research(registry), "skills": int(m[1]), "skill_categories": int(m[2]), "catalog_rows": rows,
+            "catalog": built,
             "economics": destinations(fetch("economicspace/main/README.md")),
             "belt": crossovers(fetch("asteroid-belt-gradient/main/results/summary.json")),
             "value": prices(tag, manifest, tables),
@@ -94,6 +99,27 @@ def live_counts():
 def millions(rows):
     """1575889 -> "1.58": how the profile writes the catalog's size, everywhere."""
     return f"{rows / 1e6:.2f}"
+
+
+def surveys(manifest):
+    """What AsteroidCatalog's latest release is built from, from its manifest: {release, rows,
+    measured_diameters, rejected_rows, sources: [{name, bodies}]}, the sources in the
+    manifest's order (JPL first, the backbone every row is keyed to)."""
+    try:
+        m = json.loads(manifest)
+        data = {"release": str(m["release_tag"]), "rows": int(m["rows"]), "measured_diameters": int(m["measured_diameters"]),
+                "rejected_rows": int(m["rejected_rows"]),
+                "sources": [{"name": str(name), "bodies": int(n)} for name, n in m["sources"].items()]}
+    except (ValueError, KeyError, TypeError, AttributeError) as e:
+        sys.exit(f"AsteroidCatalog's latest manifest no longer says what it is built from in the form expected: {e!r}")
+    rows = data["rows"]
+    if rows < 1_000_000:
+        sys.exit(f"AsteroidCatalog's latest manifest says {rows} rows; refusing to publish that")
+    if (not re.fullmatch(r"data-\d{4}-\d{2}-\d{2}\w*", data["release"]) or len(data["sources"]) < 2
+            or not all(s["name"] and 0 < s["bodies"] <= rows for s in data["sources"])
+            or not 0 < data["measured_diameters"] <= rows or data["rejected_rows"] < 0):
+        sys.exit(f"AsteroidCatalog's latest manifest doesn't look right: {data}")
+    return data
 
 
 def destinations(readme):
@@ -336,14 +362,16 @@ def main():
         # counts.json also holds loc.py's line counts; keep them.
         data = json.loads(path.read_text(encoding="utf-8")) | counts
         write(path, json.dumps(data, indent=2) + "\n")
-        import breakeven, crossover, landforms, launch, sources, value    # read the counts just written
-        for chart in (breakeven, crossover, landforms, sources, value, launch):
+        import breakeven, crossover, landforms, launch, sources, surveys, value    # read the counts just written
+        for chart in (breakeven, crossover, landforms, sources, surveys, value, launch):
             write(readme_path, chart.update_readme(readme_path.read_text(encoding="utf-8")))
-    print(" ".join(f"{k}={v}" for k, v in counts.items() if k not in ("economics", "belt", "research", "value", "launch", "mars")))
+    print(" ".join(f"{k}={v}" for k, v in counts.items() if k not in ("economics", "belt", "research", "value", "launch", "mars", "catalog")))
     print(" ".join(f"{r['dest']}={r['best']}" for r in counts["economics"]))
     print(" ".join(f"{r['sample']}={r['a50']}" for r in counts["belt"]["crossover"]))
     print(counts["value"]["release"], " ".join(f"{r['dest']}={r['prices']['water']}" for r in counts["value"]["rows"]))
-    print("Mars", " ".join(f"{m}={v['accuracy']}" for m, v in counts["mars"]["models"].items()))
+    print(counts["catalog"]["release"], " ".join(f"{s['name']}={s['bodies']}" for s in counts["catalog"]["sources"]),
+          f"measured={counts['catalog']['measured_diameters']}")
+    print("Mars"," ".join(f"{m}={v['accuracy']}" for m, v in counts["mars"]["models"].items()))
     print("spacecost", counts["launch"]["version"], " ".join(f"{r['name']}={r['usd_per_kg']}" for r in counts["launch"]["rows"][:5]))
 
 
