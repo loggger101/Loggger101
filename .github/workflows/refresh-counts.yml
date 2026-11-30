@@ -1,5 +1,5 @@
 # Keeps the research-sources and agent-skills tiles, each repo's lines of code, the
-# break-even, crossover, landform, sources, value and launch charts and the activity and languages panels in step with their repos, and the
+# break-even, crossover, landform, sources, surveys, value and launch charts and the activity and languages panels in step with their repos, and the
 # flyby chart with NASA/JPL's close approaches for the week ahead, and the badges with shields.io's
 # drawing of each repo's latest release. The private repos' counts are
 # refreshed by running loc.py and refresh_activity.py locally. The activity panel runs to
@@ -45,6 +45,7 @@ jobs:
       - run: python tools/crossover.py docs
       - run: python tools/landforms.py docs
       - run: python tools/sources.py docs
+      - run: python tools/surveys.py docs
       - run: python tools/value.py docs
       - run: python tools/launch.py docs
       - run: python tools/loc.py --public-only
