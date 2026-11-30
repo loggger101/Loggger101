@@ -9,8 +9,9 @@ every push (.github/workflows/check.yml).
 2. Every docs/ file the README uses exists, and every file in docs/ is used.
 3. The README's numbers are the ones in tools/counts.json: rewriting the README from the
    stored counts, with refresh_counts.py's, loc.py's, activity.py's, languages.py's,
-   breakeven.py's, crossover.py's, sources.py's, value.py's, launch.py's, flybys.py's and sparks.py's own
-   code (the last nine write the images' alt text), changes nothing. And each
+   breakeven.py's, crossover.py's, landforms.py's, sources.py's, surveys.py's, coverage.py's, value.py's,
+   launch.py's, flybys.py's and sparks.py's own code (all but the first two also write the
+   images' alt text), changes nothing. And each
    repo's lines of code by language (the languages panel) add up to its lines of code.
 4. The typing line's <img width> matches the SVG's width, and the Astropy, pygame and
    MATLAB badges carry the logos badge_logos.py draws.
@@ -29,6 +30,7 @@ every push (.github/workflows/check.yml).
    The flyby step may fail without stopping the others, so this is what notices if it
    keeps failing; a week the whole refresh missed shows here too. And no phrase in DATED
    is still in the README after its last day, so "due 8 December" can't outlive December.
+   And the coverage chart, counted by hand, counts AsteroidCatalog's latest release.
 
 Prints each problem and exits 1 if there are any.
 """
@@ -62,6 +64,7 @@ GENERATORS = {
     "landforms.py": ".",
     "sources.py": ".",
     "surveys.py": ".",
+    "coverage.py": ".",
     "value.py": ".",
     "launch.py": ".",
     "flybys.py": ".",
@@ -144,6 +147,7 @@ def check_counts(readme):
                          ("landforms", lambda m: m.update_readme(readme)),
                          ("sources", lambda m: m.update_readme(readme)),
                          ("surveys", lambda m: m.update_readme(readme)),
+                         ("coverage", lambda m: m.update_readme(readme)),
                          ("value", lambda m: m.update_readme(readme)),
                          ("launch", lambda m: m.update_readme(readme)),
                          ("flybys", lambda m: m.update_readme(readme)),
@@ -155,7 +159,7 @@ def check_counts(readme):
             continue
         if rewritten != readme:
             rerun = {"activity": "refresh_activity", "languages": "loc", "breakeven": "refresh_counts",
-                     "crossover": "refresh_counts", "landforms": "refresh_counts", "sources": "refresh_counts", "surveys": "refresh_counts", "value": "refresh_counts", "launch": "refresh_counts",
+                     "crossover": "refresh_counts", "landforms": "refresh_counts", "sources": "refresh_counts", "surveys": "refresh_counts", "coverage": "catalog_profile", "value": "refresh_counts", "launch": "refresh_counts",
                      "flybys": "refresh_flybys", "sparks": "refresh_activity"}.get(name, name)
             problems.append(f"README numbers differ from tools/counts.json (rerun {rerun}.py)")
     for repo, n in counts["loc"].items():
@@ -371,6 +375,18 @@ def check_fresh(today=None, readme=None):
         age = (today - dt.date.fromisoformat(day)).days
         if age > FRESH_DAYS:
             problems.append(f"{what} was last refreshed on {day}, {age} days ago: is {step} failing in the weekly workflow?")
+    check_catalog_counted(counts["catalog"]["release"])
+
+
+def check_catalog_counted(latest, counted=None):
+    """The coverage chart counts the catalog's latest release. It is counted by hand from
+    the release's parquet (catalog_profile.py); the weekly refresh reads the latest
+    release's manifest, so it knows when there is a newer one to count."""
+    if counted is None:
+        counted = json.loads((TOOLS / "catalog_profile.json").read_text(encoding="utf-8"))["release"]
+    if counted != latest:
+        problems.append(f"AsteroidCatalog's latest release is {latest}, but the coverage chart counts {counted}: "
+                        "download its parquet and rerun catalog_profile.py, then coverage.py")
 
 
 # LinkedIn answers every script with 999; a 999 from it says nothing about the link.

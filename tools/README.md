@@ -20,6 +20,7 @@ Mondays) fetches it again and redraws them.
 | landform chart in Planetary science | `refresh_counts.py`, `landforms.py` | the Mars project's `score_metrics_v3_unet.json` and `_svm.json` | weekly |
 | sources chart in Space economics | `refresh_counts.py`, `sources.py` | General_Research's `sources.csv`: each source's domain and tier | weekly |
 | surveys chart in Space economics | `refresh_counts.py`, `surveys.py` | the manifest of AsteroidCatalog's latest release | weekly |
+| coverage chart in Space economics | `catalog_profile.py`, `coverage.py` | the latest AsteroidCatalog release's parquet (`pyarrow`), counted into `catalog_profile.json` | by hand, with a new catalog release |
 | value chart in Space economics | `refresh_counts.py`, `value.py` | the price tables in spacevalue's newest `prices-YYYY-MM-DD` release | weekly |
 | launch chart in Space economics | `refresh_counts.py`, `launch.py` | spacecost's `reference/launch_vehicles.csv` | weekly |
 | flyby chart | `refresh_flybys.py`, `flybys.py` | NASA/JPL's close-approach API | weekly |
@@ -29,7 +30,7 @@ Run from the repo root. Fetch the data first (each writes `counts.json` and the 
 alt text):
 
 ```bash
-python tools/refresh_counts.py         # research sources, agent skills, the catalog's size and surveys, economicspace's destinations, the paper's crossover fits, the sources by domain and tier, the catalog's surveys and their wording, spacevalue's prices, spacecost's launch prices, the Mars maps' scores
+python tools/refresh_counts.py         # research sources, agent skills, the catalog's size and surveys, economicspace's destinations, the paper's crossover fits, the sources by domain and tier, the catalog's surveys and their wording, the coverage chart's wording, spacevalue's prices, spacecost's launch prices, the Mars maps' scores
 python tools/loc.py                    # lines of code and total lines per repo, and by language (--public-only skips the private two)
 python tools/refresh_activity.py       # every commit of mine to each repo, by week, and the latest few (--public-only as above)
 python tools/refresh_flybys.py         # NASA/JPL's close approaches to Earth for the week ahead
@@ -45,6 +46,7 @@ python tools/crossover.py docs         # where the belt turns from S-types to C-
 python tools/landforms.py docs         # how the Mars project's U-Net and SVM score on each landform, plus -compact
 python tools/sources.py docs           # General_Research's sources by domain, split by tier, plus -compact
 python tools/surveys.py docs           # the bodies each survey supplies to the catalog, and its measured diameters, plus -compact
+python tools/coverage.py docs          # what the catalog knows from a survey and what it estimates, property by property, plus -compact
 python tools/value.py docs             # what a kilogram of water, iron and platinum is worth at each of spacevalue's destinations, plus -compact
 python tools/launch.py docs            # what a kilogram to LEO costs on each rocket any buyer can book, from spacecost, plus -compact
 python tools/activity.py docs          # every commit so far as orbits, plus -compact
@@ -54,6 +56,7 @@ python tools/flybys.py docs            # the week's close approaches, plus -comp
 python tools/gallery.py docs/gallery   # project cards (three animated) and, into docs/figures, the figure grids; name some (mars sim-launch) to make only those
 python tools/banner.py docs            # the banner, plus -compact
 python tools/typing_line.py docs/typing.svg
+python tools/catalog_profile.py <parquet> <tag>  # what a catalog release knows, counted for the coverage chart (needs the release on disk)
 python tools/belt_profile.py           # the main belt, binned for the footer (needs the release on disk, as gallery.py does)
 python tools/footer.py docs            # the strip that closes the page, plus -compact
 python tools/links.py docs/links       # the link buttons (Website, CV, LinkedIn, Kaggle, Contact form)
@@ -90,7 +93,7 @@ OneDrive lock can't leave a file cut off), and if the run stops part way, Ctrl+C
 every file it touched goes back as it was. The weekly workflow commits only `README.md`,
 `docs/` and `counts.json`, and fails rather than commit if anything else changed.
 
-The wide panels (activity, languages, break-even, crossover, landforms, sources, surveys, value, launch, flybys, repo diagram) open with
+The wide panels (activity, languages, break-even, crossover, landforms, sources, surveys, coverage, value, launch, flybys, repo diagram) open with
 `panel.background` from `panel.py`: the frame, the stars and the reduced-motion rule, which
 stops every class a panel names as animated. Change the frame there. `panel.keep_clear`
 then takes out the stars that would land on a panel's text or marks; the tiles place theirs
@@ -200,6 +203,20 @@ into `counts.json` (`"catalog"`), and stops if the release tag isn't a `data-` t
 survey supplies more bodies than the catalog holds, or a count is missing. What each survey
 supplies is `SUPPLIES` in `surveys.py`, from the catalog's README; a new survey is drawn
 without one. The README's sentence above the chart and its alt text follow a new release.
+
+`coverage.py` draws what the catalog knows about its asteroids, one row for each property,
+the best known first: the bar is filled gold up to the bodies a survey supplied the
+property for, and runs on hollow to those the catalog estimates it for (a diameter from
+brightness and an assumed albedo, a taxonomy class from albedo or orbit, a mass and a
+density from those), as on the surveys chart. The axis is logarithmic, from 100 bodies to
+just past the whole catalog, since everything has an orbit and only a few hundred bodies
+have a measured mass, the chart's headline. Counting it needs the whole release, so it is
+done by hand, like the footer's belt: download the latest release's
+`asteroid_catalog.parquet` and run `catalog_profile.py` on it with the release's tag, which
+writes `catalog_profile.json` (each property's counts, and which surveys supplied it;
+`PROPERTIES` there says which columns count), then `coverage.py`, which also writes the
+README's sentence and alt text. `check.py --fresh` turns red when the manifest the weekly
+refresh reads names a newer release than the JSON counts.
 
 `value.py` draws what spacevalue's price tables say a kilogram is worth at each place they
 price it, from Earth's surface out to the surface of Mars, for three things an asteroid

@@ -181,6 +181,24 @@ eq("shares", [sv.pct(n, 1580325) for n in (1580325, 1580324, 149718)], ["100%", 
 eq("README sentence follows", sv.sentence(sv.CATALOG) in sv.update_readme(profile), True)
 stops("README sentence gone", sv.update_readme, profile.replace("**What the catalog is built from.**", "**What it's built from.**"))
 
+# What the catalog knows (catalog_profile.json, counted by hand) and what the coverage
+# chart says of it (coverage.py).
+cv = load("coverage")
+PROP = lambda measured, estimated=None: {"measured": measured, "estimated": estimated, "providers": {}}
+KNOWN = {"release": "data-2026-11-13", "rows": 1000, "properties": {
+    "orbit": PROP(1000), "diameter": PROP(95, 905), "rotation": PROP(30), "mass": PROP(2, 998)}}
+eq("coverage sentence", cv.sentence(KNOWN),
+   "How many of the 1,000 asteroids in AsteroidCatalog's data-2026-11-13 have each property from a survey (filled), "
+   "and how many more the catalog estimates it for (hollow), on a log scale. Every one has an orbit; 95 (9.5%) a "
+   "measured diameter, 30 a rotation period and 2 a measured mass, so nearly every mass in it is an estimate from "
+   "size and taxonomy.")
+eq("not every orbit", cv.sentence({**KNOWN, "properties": {**KNOWN["properties"], "orbit": PROP(999)}}).split(". ")[1][:22],
+   "999 has an orbit; 95 (")
+eq("coverage shares", [cv.pct(n, 1580325) for n in (1580325, 1580319, 149718, 524)], ["100%", ">99.9%", "9.5%", "0.033%"])
+eq("an unnamed property is named from its key", cv.name("spin_axis"), "Spin axis")
+eq("README sentence follows", cv.sentence(cv.PROFILE) in cv.update_readme(profile), True)
+stops("README sentence gone", cv.update_readme, profile.replace("**What the catalog knows.**", "**What it knows.**"))
+
 # The Mars project's landform scores (refresh_counts.py) and what the chart says of them
 # (landforms.py), so a rescored map can't leave the old words, and a score file that grows
 # a second held-out map, or scores the two on different polygons, stops the refresh.
@@ -355,6 +373,12 @@ eq("dated phrase the day after", len([p for p in ck.problems if phrase in p]), 1
 ck.problems.clear()
 ck.check_fresh(today=last + dt.timedelta(days=1), readme="the paper, handed in.")
 eq("dated phrase rewritten", [p for p in ck.problems if "true only until" in p], [])
+ck.problems.clear()
+# The coverage chart, counted by hand, is flagged once the catalog has a newer release.
+ck.check_catalog_counted("data-2026-11-13", counted="data-2026-11-13")
+eq("coverage counts the latest release", ck.problems, [])
+ck.check_catalog_counted("data-2026-12-04", counted="data-2026-11-13")
+eq("a newer release flagged", ["data-2026-12-04" in p and "catalog_profile.py" in p for p in ck.problems], [True])
 ck.problems.clear()
 
 # Quoted figures (check.py FACTS): the README holds each phrase; a source that drops its

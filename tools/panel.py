@@ -1,4 +1,4 @@
-"""The frame the profile's wide panels share: activity.py, breakeven.py, crossover.py,
+"""The frame the profile's wide panels share: activity.py, breakeven.py, coverage.py, crossover.py,
 flybys.py, landforms.py, languages.py, pipeline.py, sources.py, surveys.py, value.py and launch.py all start their SVG with `background`, and all but
 pipeline.py write their alt text into the README with `write_alt`.
 
