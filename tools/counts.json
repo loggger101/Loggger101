@@ -1114,5 +1114,114 @@
   ],
   "badges": {
     "as_of": "2026-11-29"
+  },
+  "value": {
+    "release": "prices-2026-11-20",
+    "rows": [
+      {
+        "dest": "earth_surface",
+        "prices": {
+          "water": 0.001,
+          "iron": 0.319,
+          "platinum": 55087.1
+        },
+        "routes": {
+          "water": "sold",
+          "iron": "sold",
+          "platinum": "sold"
+        }
+      },
+      {
+        "dest": "leo",
+        "prices": {
+          "water": 2351.96,
+          "iron": 1558.4,
+          "platinum": 29717.1
+        },
+        "routes": {
+          "water": "used",
+          "iron": "used",
+          "platinum": "shipped"
+        }
+      },
+      {
+        "dest": "gto",
+        "prices": {
+          "water": 3931.71,
+          "iron": 545.164,
+          "platinum": 30255.4
+        },
+        "routes": {
+          "water": "used",
+          "iron": "used",
+          "platinum": "shipped"
+        }
+      },
+      {
+        "dest": "geo",
+        "prices": {
+          "water": 6566.58,
+          "iron": 1039.2,
+          "platinum": 21352.1
+        },
+        "routes": {
+          "water": "used",
+          "iron": "used",
+          "platinum": "shipped"
+        }
+      },
+      {
+        "dest": "cislunar",
+        "prices": {
+          "water": 7033.5,
+          "iron": 4835.48,
+          "platinum": 27925.7
+        },
+        "routes": {
+          "water": "used",
+          "iron": "used",
+          "platinum": "shipped"
+        }
+      },
+      {
+        "dest": "lunar_surface",
+        "prices": {
+          "water": 28733.1,
+          "iron": 21472.0,
+          "platinum": 11556.5
+        },
+        "routes": {
+          "water": "used",
+          "iron": "used",
+          "platinum": "shipped"
+        }
+      },
+      {
+        "dest": "mars_orbit",
+        "prices": {
+          "water": 8951.1,
+          "iron": 6177.8,
+          "platinum": 25264.2
+        },
+        "routes": {
+          "water": "used",
+          "iron": "used",
+          "platinum": "shipped"
+        }
+      },
+      {
+        "dest": "mars_surface",
+        "prices": {
+          "water": 46373.7,
+          "iron": 74292.7,
+          "platinum": 0.0
+        },
+        "routes": {
+          "water": "used",
+          "iron": "used",
+          "platinum": "shipped"
+        }
+      }
+    ]
   }
 }

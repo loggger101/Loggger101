@@ -1,5 +1,5 @@
 """The frame the profile's wide panels share: activity.py, breakeven.py, crossover.py,
-flybys.py, languages.py, pipeline.py and sources.py all start their SVG with `background`, and all but
+flybys.py, languages.py, pipeline.py, sources.py and value.py all start their SVG with `background`, and all but
 pipeline.py write their alt text into the README with `write_alt`.
 
 It draws the tiles' navy gradient in a rounded border, a field of still stars, and a few

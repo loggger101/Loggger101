@@ -18,6 +18,7 @@ Mondays) fetches it again and redraws them.
 | break-even chart | `refresh_counts.py`, `breakeven.py` | the destinations table in economicspace's README | weekly |
 | crossover chart in Planetary science | `refresh_counts.py`, `crossover.py` | asteroid-belt-gradient's `results/summary.json` | weekly |
 | sources chart in Space economics | `refresh_counts.py`, `sources.py` | General_Research's `sources.csv`: each source's domain and tier | weekly |
+| value chart in Space economics | `refresh_counts.py`, `value.py` | the price tables in spacevalue's newest `prices-YYYY-MM-DD` release | weekly |
 | flyby chart | `refresh_flybys.py`, `flybys.py` | NASA/JPL's close-approach API | weekly |
 | badges under each project | `badges.py` | shields.io, which draws what `BADGES` lists; the README shows the copies in `docs/badges`, so a shields or proxy hiccup can't break an image on the profile | weekly |
 
@@ -25,7 +26,7 @@ Run from the repo root. Fetch the data first (each writes `counts.json` and the 
 alt text):
 
 ```bash
-python tools/refresh_counts.py         # research sources, agent skills, the catalog's size, economicspace's destinations, the paper's crossover fits, the sources by domain and tier
+python tools/refresh_counts.py         # research sources, agent skills, the catalog's size, economicspace's destinations, the paper's crossover fits, the sources by domain and tier, spacevalue's prices
 python tools/loc.py                    # lines of code and total lines per repo, and by language (--public-only skips the private two)
 python tools/refresh_activity.py       # every commit of mine to each repo, by week, and the latest few (--public-only as above)
 python tools/refresh_flybys.py         # NASA/JPL's close approaches to Earth for the week ahead
@@ -39,6 +40,7 @@ python tools/pipeline.py docs          # the repo diagram, plus -compact
 python tools/breakeven.py docs         # economicspace's cost per dollar earned for each destination, plus -compact
 python tools/crossover.py docs         # where the belt turns from S-types to C-types, raw and corrected, plus -compact
 python tools/sources.py docs           # General_Research's sources by domain, split by tier, plus -compact
+python tools/value.py docs             # what a kilogram of water, iron and platinum is worth at each of spacevalue's destinations, plus -compact
 python tools/activity.py docs          # every commit so far as orbits, plus -compact
 python tools/sparks.py docs/sparks     # the commits-per-week line under each repo's name
 python tools/languages.py docs         # lines of code by language, plus -compact
@@ -59,7 +61,7 @@ Before committing, run
 ```bash
 python tools/check.py           # add --links to also check every link in the README, --facts every figure quoted from another repo (both online)
 python tools/test_loc.py        # loc.py's counting rules
-python tools/test_tools.py      # the economicspace and JPL readers, the break-even verdict, the crossover fits and their wording, the sources by domain and tier, flyby alt text, shields' error badges, commit subjects, anchors, the panel frame, the all-or-nothing writes
+python tools/test_tools.py      # the economicspace, spacevalue and JPL readers, the break-even verdict, the crossover fits and their wording, the sources by domain and tier, the value chart's wording, flyby alt text, shields' error badges, commit subjects, anchors, the panel frame, the all-or-nothing writes
 ```
 
 `check.py` reruns the generators and fails if anything in `docs/` differs from their output,
@@ -82,7 +84,7 @@ OneDrive lock can't leave a file cut off), and if the run stops part way, Ctrl+C
 every file it touched goes back as it was. The weekly workflow commits only `README.md`,
 `docs/` and `counts.json`, and fails rather than commit if anything else changed.
 
-The wide panels (activity, languages, break-even, flybys, repo diagram) open with
+The wide panels (activity, languages, break-even, value, flybys, repo diagram) open with
 `panel.background` from `panel.py`: the frame, the stars and the reduced-motion rule, which
 stops every class a panel names as animated. Change the frame there. `panel.keep_clear`
 then takes out the stars that would land on a panel's text or marks; the tiles place theirs
@@ -166,6 +168,21 @@ counts `sources.csv` by domain and tier into `counts.json` (`"research"`), stopp
 with no domain or an unknown tier. The README's sentences above it (the total, the share in
 T1 and T2, and what the largest domain leans on) are written from the same counts. A new
 domain gets a name from its folder; `NAMES` in `sources.py` shortens the long ones.
+
+`value.py` draws what spacevalue's price tables say a kilogram is worth at each place they
+price it, from Earth's surface out to the surface of Mars, for three things an asteroid
+holds: water, iron and platinum (`MATERIALS` in `refresh_counts.py`). That is eight rows, one
+more than the break-even chart, since economicspace has never run GTO on the full catalog. Each
+material has a colour and a shape of its own, so they read apart without colour; a filled
+mark is sold or used where it is, and an open one is flown home, less the trip. Prices run
+on a log scale with a slot of its own for $0, where platinum lands on the surface of Mars:
+the trip home costs more than it sells for. When the chart loads, each mark slides out from
+its Earth price. `refresh_counts.py` reads the newest release tagged `prices-YYYY-MM-DD`
+(spacevalue's code releases, like `v0.1.0`, carry no tables) through GitHub's releases API,
+then its manifest and its eight CSVs, into `counts.json` (`"value"`), and stops if a material
+is missing, unpriced on Earth, negative, or on a route it doesn't know. Where water is worth
+more than platinum, and where platinum is worth nothing, is read from the numbers, so the
+README's sentence above the chart and its alt text follow a new release.
 
 `flybys.py` draws the asteroids passing Earth within 20 lunar distances in the week after
 `refresh_flybys.py` last ran, from JPL's close-approach API, on a dial round Earth: the week

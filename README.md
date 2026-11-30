@@ -68,6 +68,12 @@ The first five repos work together to estimate whether an uncrewed asteroid mini
   </tr>
 </table>
 
+**What a kilogram is worth.** spacevalue's price for a kilogram of water, iron and platinum at each place you could deliver it, from its latest tables, on a log scale. A filled mark is sold or used where it is, which off Earth saves launching it there; an open one is flown home and sold, less the trip. Water is worth more than platinum on the Moon's surface and on the surface of Mars; on the surface of Mars, platinum is worth nothing, since the trip home costs more than it sells for.
+
+<p align="center">
+  <picture><source media="(max-width: 600px)" srcset="docs/value-compact.svg"><img src="docs/value.svg" width="100%" alt="What a kilogram of asteroid material is worth at each place spacevalue prices it, from its prices-2026-11-20 tables: Earth surface water $0.001, iron $0.32, platinum $55,087; LEO water $2,352, iron $1,558, platinum $29,717 flown home; GTO water $3,932, iron $545, platinum $30,255 flown home; GEO water $6,567, iron $1,039, platinum $21,352 flown home; Cislunar water $7,034, iron $4,835, platinum $27,926 flown home; Lunar surface water $28,733, iron $21,472, platinum $11,556 flown home; Mars orbit water $8,951, iron $6,178, platinum $25,264 flown home; Mars surface water $46,374, iron $74,293, platinum $0 flown home."></picture>
+</p>
+
 **Where it stands.** One row for each place the pipeline can deliver to, from its latest full-catalog runs: what the best mission costs for each dollar its cargo earns (filled dot) and what the median asteroid's does (open dot). Left of the dashed line, a mission pays for itself; none does yet.
 
 <p align="center">

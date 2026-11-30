@@ -9,8 +9,8 @@ every push (.github/workflows/check.yml).
 2. Every docs/ file the README uses exists, and every file in docs/ is used.
 3. The README's numbers are the ones in tools/counts.json: rewriting the README from the
    stored counts, with refresh_counts.py's, loc.py's, activity.py's, languages.py's,
-   breakeven.py's, crossover.py's, sources.py's, flybys.py's and sparks.py's own code (the last seven write
-   the images' alt text), changes nothing. And each
+   breakeven.py's, crossover.py's, sources.py's, value.py's, flybys.py's and sparks.py's own code (the
+   last eight write the images' alt text), changes nothing. And each
    repo's lines of code by language (the languages panel) add up to its lines of code.
 4. The typing line's <img width> matches the SVG's width, and the Astropy, pygame and
    MATLAB badges carry the logos badge_logos.py draws.
@@ -60,6 +60,7 @@ GENERATORS = {
     "breakeven.py": ".",
     "crossover.py": ".",
     "sources.py": ".",
+    "value.py": ".",
     "flybys.py": ".",
     "sparks.py": "sparks",
 }
@@ -138,6 +139,7 @@ def check_counts(readme):
                          ("breakeven", lambda m: m.update_readme(readme)),
                          ("crossover", lambda m: m.update_readme(readme)),
                          ("sources", lambda m: m.update_readme(readme)),
+                         ("value", lambda m: m.update_readme(readme)),
                          ("flybys", lambda m: m.update_readme(readme)),
                          ("sparks", lambda m: m.update_readme(readme))):
         try:
@@ -147,7 +149,7 @@ def check_counts(readme):
             continue
         if rewritten != readme:
             rerun = {"activity": "refresh_activity", "languages": "loc", "breakeven": "refresh_counts",
-                     "crossover": "refresh_counts", "sources": "refresh_counts",
+                     "crossover": "refresh_counts", "sources": "refresh_counts", "value": "refresh_counts",
                      "flybys": "refresh_flybys", "sparks": "refresh_activity"}.get(name, name)
             problems.append(f"README numbers differ from tools/counts.json (rerun {rerun}.py)")
     for repo, n in counts["loc"].items():
@@ -300,6 +302,8 @@ FACTS = [
     ("28-job model campaign", "quietqueue", "28-job"),
     ("at eight places you could deliver it", "spacevalue", "of eight places you could deliver it"),
     ("each dated release carries all eight tables as CSVs", "spacevalue", "carries all eight as CSVs"),
+    ("which off Earth saves launching it there", "spacevalue", "the launch cost it avoids"),
+    ("flown home and sold, less the trip", "spacevalue", "its Earth price, less the cost of the trip down"),
     ("CI runs it on Windows, Linux and macOS", "samebytes", "CI runs Windows, Linux and macOS"),
 ]
 
