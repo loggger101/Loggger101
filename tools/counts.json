@@ -1223,5 +1223,220 @@
         }
       }
     ]
+  },
+  "launch": {
+    "version": "0.19.0",
+    "rows": [
+      {
+        "name": "New Glenn",
+        "country": "USA",
+        "reusable": true,
+        "basis": "reported",
+        "usd_per_kg": 1922,
+        "low": 1511,
+        "high": 2444,
+        "payload_kg": 45000
+      },
+      {
+        "name": "Falcon Heavy (expendable)",
+        "country": "USA",
+        "reusable": false,
+        "basis": "published",
+        "usd_per_kg": 2555,
+        "low": 2351,
+        "high": 2790,
+        "payload_kg": 63800
+      },
+      {
+        "name": "Falcon Heavy (reusable side cores)",
+        "country": "USA",
+        "reusable": true,
+        "basis": "published",
+        "usd_per_kg": 3333,
+        "low": 3233,
+        "high": 3433,
+        "payload_kg": 30000
+      },
+      {
+        "name": "H3 (24L)",
+        "country": "Japan",
+        "reusable": false,
+        "basis": "estimate",
+        "usd_per_kg": 3778,
+        "low": 3030,
+        "high": 4688,
+        "payload_kg": 16200
+      },
+      {
+        "name": "Falcon 9 (reusable)",
+        "country": "USA",
+        "reusable": true,
+        "basis": "published",
+        "usd_per_kg": 4253,
+        "low": 4229,
+        "high": 4253,
+        "payload_kg": 17400
+      },
+      {
+        "name": "Falcon 9 (expendable)",
+        "country": "USA",
+        "reusable": false,
+        "basis": "estimate",
+        "usd_per_kg": 4561,
+        "low": 3947,
+        "high": 5263,
+        "payload_kg": 22800
+      },
+      {
+        "name": "Vulcan Centaur VC6",
+        "country": "USA",
+        "reusable": false,
+        "basis": "estimate",
+        "usd_per_kg": 4848,
+        "low": 4044,
+        "high": 5859,
+        "payload_kg": 26400
+      },
+      {
+        "name": "LVM3 (GSLV Mk III)",
+        "country": "India",
+        "reusable": false,
+        "basis": "reported",
+        "usd_per_kg": 5179,
+        "low": 4200,
+        "high": 6375,
+        "payload_kg": 8940
+      },
+      {
+        "name": "Vulcan Centaur VC4",
+        "country": "USA",
+        "reusable": false,
+        "basis": "estimate",
+        "usd_per_kg": 5607,
+        "low": 5140,
+        "high": 6075,
+        "payload_kg": 21400
+      },
+      {
+        "name": "Ariane 6 (A64)",
+        "country": "Europe",
+        "reusable": false,
+        "basis": "estimate",
+        "usd_per_kg": 5694,
+        "low": 5312,
+        "high": 6140,
+        "payload_kg": 21600
+      },
+      {
+        "name": "PSLV-XL",
+        "country": "India",
+        "reusable": false,
+        "basis": "reported",
+        "usd_per_kg": 5868,
+        "low": 4211,
+        "high": 8158,
+        "payload_kg": 3800
+      },
+      {
+        "name": "Vulcan Centaur VC2",
+        "country": "USA",
+        "reusable": false,
+        "basis": "published",
+        "usd_per_kg": 6748,
+        "low": 6748,
+        "high": 6748,
+        "payload_kg": 16300
+      },
+      {
+        "name": "SSLV",
+        "country": "India",
+        "reusable": false,
+        "basis": "reported",
+        "usd_per_kg": 7480,
+        "low": 7000,
+        "high": 8000,
+        "payload_kg": 500
+      },
+      {
+        "name": "GSLV Mk II",
+        "country": "India",
+        "reusable": false,
+        "basis": "reported",
+        "usd_per_kg": 7833,
+        "low": 7833,
+        "high": 7833,
+        "payload_kg": 6000
+      },
+      {
+        "name": "H3 (30)",
+        "country": "Japan",
+        "reusable": false,
+        "basis": "target",
+        "usd_per_kg": 9075,
+        "low": 8250,
+        "high": 10000,
+        "payload_kg": 4000
+      },
+      {
+        "name": "Ariane 6 (A62)",
+        "country": "Europe",
+        "reusable": false,
+        "basis": "estimate",
+        "usd_per_kg": 9311,
+        "low": 7729,
+        "high": 11165,
+        "payload_kg": 10300
+      },
+      {
+        "name": "Spectrum",
+        "country": "Germany",
+        "reusable": false,
+        "basis": "target",
+        "usd_per_kg": 11500,
+        "low": 11500,
+        "high": 11500,
+        "payload_kg": 1000
+      },
+      {
+        "name": "Alpha",
+        "country": "USA",
+        "reusable": false,
+        "basis": "published",
+        "usd_per_kg": 15728,
+        "low": 14563,
+        "high": 17087,
+        "payload_kg": 1030
+      },
+      {
+        "name": "Vega C",
+        "country": "Europe",
+        "reusable": false,
+        "basis": "reported",
+        "usd_per_kg": 20044,
+        "low": 16444,
+        "high": 24444,
+        "payload_kg": 2250
+      },
+      {
+        "name": "Electron",
+        "country": "USA / New Zealand",
+        "reusable": false,
+        "basis": "reported",
+        "usd_per_kg": 27100,
+        "low": 23667,
+        "high": 31000,
+        "payload_kg": 300
+      }
+    ],
+    "closed": {
+      "government_only": 4,
+      "sold_out": 2,
+      "restricted": 22
+    },
+    "cheapest_closed": {
+      "name": "Proton-M",
+      "usd_per_kg": 2955,
+      "availability": "sold_out"
+    }
   }
 }

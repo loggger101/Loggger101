@@ -19,6 +19,7 @@ Mondays) fetches it again and redraws them.
 | crossover chart in Planetary science | `refresh_counts.py`, `crossover.py` | asteroid-belt-gradient's `results/summary.json` | weekly |
 | sources chart in Space economics | `refresh_counts.py`, `sources.py` | General_Research's `sources.csv`: each source's domain and tier | weekly |
 | value chart in Space economics | `refresh_counts.py`, `value.py` | the price tables in spacevalue's newest `prices-YYYY-MM-DD` release | weekly |
+| launch chart in Space economics | `refresh_counts.py`, `launch.py` | spacecost's `reference/launch_vehicles.csv` | weekly |
 | flyby chart | `refresh_flybys.py`, `flybys.py` | NASA/JPL's close-approach API | weekly |
 | badges under each project | `badges.py` | shields.io, which draws what `BADGES` lists; the README shows the copies in `docs/badges`, so a shields or proxy hiccup can't break an image on the profile | weekly |
 
@@ -26,7 +27,7 @@ Run from the repo root. Fetch the data first (each writes `counts.json` and the 
 alt text):
 
 ```bash
-python tools/refresh_counts.py         # research sources, agent skills, the catalog's size, economicspace's destinations, the paper's crossover fits, the sources by domain and tier, spacevalue's prices
+python tools/refresh_counts.py         # research sources, agent skills, the catalog's size, economicspace's destinations, the paper's crossover fits, the sources by domain and tier, spacevalue's prices, spacecost's launch prices
 python tools/loc.py                    # lines of code and total lines per repo, and by language (--public-only skips the private two)
 python tools/refresh_activity.py       # every commit of mine to each repo, by week, and the latest few (--public-only as above)
 python tools/refresh_flybys.py         # NASA/JPL's close approaches to Earth for the week ahead
@@ -41,6 +42,7 @@ python tools/breakeven.py docs         # economicspace's cost per dollar earned 
 python tools/crossover.py docs         # where the belt turns from S-types to C-types, raw and corrected, plus -compact
 python tools/sources.py docs           # General_Research's sources by domain, split by tier, plus -compact
 python tools/value.py docs             # what a kilogram of water, iron and platinum is worth at each of spacevalue's destinations, plus -compact
+python tools/launch.py docs            # what a kilogram to LEO costs on each rocket any buyer can book, from spacecost, plus -compact
 python tools/activity.py docs          # every commit so far as orbits, plus -compact
 python tools/sparks.py docs/sparks     # the commits-per-week line under each repo's name
 python tools/languages.py docs         # lines of code by language, plus -compact
@@ -84,7 +86,7 @@ OneDrive lock can't leave a file cut off), and if the run stops part way, Ctrl+C
 every file it touched goes back as it was. The weekly workflow commits only `README.md`,
 `docs/` and `counts.json`, and fails rather than commit if anything else changed.
 
-The wide panels (activity, languages, break-even, value, flybys, repo diagram) open with
+The wide panels (activity, languages, break-even, value, launch, flybys, repo diagram) open with
 `panel.background` from `panel.py`: the frame, the stars and the reduced-motion rule, which
 stops every class a panel names as animated. Change the frame there. `panel.keep_clear`
 then takes out the stars that would land on a panel's text or marks; the tiles place theirs
@@ -183,6 +185,21 @@ then its manifest and its eight CSVs, into `counts.json` (`"value"`), and stops 
 is missing, unpriced on Earth, negative, or on a route it doesn't know. Where water is worth
 more than platinum, and where platinum is worth nothing, is read from the numbers, so the
 README's sentence above the chart and its alt text follow a new release.
+
+`launch.py` draws what spacecost says a kilogram to low Earth orbit costs on each of its
+operational rockets that any buyer can book (`availability` is `open`), cheapest first: the
+bar is the low-to-high range spacecost states for the price, the mark its geometric centre,
+as spacecost derives it. A mark is filled where the price is published, contracted or
+reported and open where it is an estimate or a target, and rockets that bring part of
+themselves back are gold diamonds, the rest blue circles. The log axis runs to the first tick
+past the dearest row it shows, so the phone version, which shows the cheapest twelve and
+counts the rest, reads finer. `refresh_counts.py` reads `reference/launch_vehicles.csv` and
+the version in `pyproject.toml` from spacecost's main branch into `counts.json` (`"launch"`),
+counting the operational rockets that are export-restricted, government-only or sold out,
+and stops on a row whose price isn't inside its own range or an availability it doesn't know.
+The README's paragraph above the chart is written from the same numbers: the cheapest and
+dearest you can book, how many more can't be booked and why, and whether the cheapest of
+those undercuts them.
 
 `flybys.py` draws the asteroids passing Earth within 20 lunar distances in the week after
 `refresh_flybys.py` last ran, from JPL's close-approach API, on a dial round Earth: the week
