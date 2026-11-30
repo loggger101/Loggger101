@@ -1,6 +1,6 @@
 """Refresh the counts that keep growing: research sources, agent skills, the catalog's
-size, where the mining pipeline stands, what the belt paper found, and what spacevalue prices
-a kilogram at.
+size, where the mining pipeline stands, what the belt paper found, what spacevalue prices
+a kilogram at, and what spacecost says a kilogram to orbit costs.
 
 Reads them from the source repos on GitHub, writes tools/counts.json, and rewrites the
 README sentences and alt text that quote them. Run tiles.py and pipeline.py afterwards to
@@ -28,6 +28,11 @@ redraw the tiles and the repo diagram. The weekly workflow
   releases carry no tables), what a kilogram of each of MATERIALS sells for at each of its
   destinations, and whether it is sold where it is or flown home. value.py draws it; this
   also writes that chart's alt text and the sentence above it, so run value.py afterwards.
+- launch: from spacecost's launch_vehicles.csv (its version from pyproject.toml), what a
+  kilogram to LEO costs on each operational rocket any buyer can book, with the low and
+  high ends of its stated range, and how many more operational rockets fly only for someone
+  else. launch.py draws it; this also writes that chart's alt text and the sentence above
+  it, so run launch.py afterwards.
 
 Stops with an error, changing nothing, if a source can't be read or a README sentence
 it rewrites has gone missing, so a reworded README can't leave a stale number behind.
@@ -72,7 +77,8 @@ def live_counts():
     return {"sources": sources, "research": research(registry), "skills": int(m[1]), "skill_categories": int(m[2]), "catalog_rows": rows,
             "economics": destinations(fetch("economicspace/main/README.md")),
             "belt": crossovers(fetch("asteroid-belt-gradient/main/results/summary.json")),
-            "value": prices(tag, manifest, tables)}
+            "value": prices(tag, manifest, tables),
+            "launch": launches(fetch("spacecost/main/reference/launch_vehicles.csv"), fetch("spacecost/main/pyproject.toml"))}
 
 
 def millions(rows):
@@ -200,6 +206,46 @@ def prices(tag, manifest, tables):
     return {"release": tag, "rows": rows}
 
 
+# spacecost's reusability column, as counts.json keeps it: whether any of the rocket comes back.
+REUSABLE = {"expendable": False, "first_stage": True, "side_boosters": True, "partial": True, "full": True}
+# availability values for rockets that fly but can't be booked by just anyone.
+CLOSED = ("government_only", "sold_out", "restricted")
+
+
+def launches(table, pyproject):
+    """spacecost's operational rockets that any buyer can book, cheapest to LEO first:
+    {version, rows: [{name, country, reusable, basis, usd_per_kg, low, high, payload_kg}],
+    closed: {availability: count}, cheapest_closed: {name, usd_per_kg, availability}}."""
+    m = re.search(r'^version = "([^"]+)"', pyproject, re.M)
+    if not m:
+        sys.exit("spacecost's pyproject.toml no longer states its version")
+    rows, closed, cheapest = [], dict.fromkeys(CLOSED, 0), None
+    for r in csv.DictReader(io.StringIO(table)):
+        if r.get("status") != "operational":
+            continue
+        try:
+            row = {"name": r["name"].strip(), "country": r["country"].strip(), "reusable": REUSABLE[r["reusability"]],
+                   "basis": r["price_basis"], "usd_per_kg": round(float(r["usd_per_kg_to_leo"])),
+                   "low": round(float(r["usd_per_kg_to_leo_low"])), "high": round(float(r["usd_per_kg_to_leo_high"])),
+                   "payload_kg": round(float(r["payload_leo_kg"]))}
+        except (KeyError, ValueError, AttributeError):
+            sys.exit(f"spacecost's launch table has an operational row this can't read: {r.get('name')!r}")
+        if not row["name"] or not 0 < row["low"] <= row["usd_per_kg"] <= row["high"] or row["payload_kg"] <= 0:
+            sys.exit(f"spacecost's LEO price for {row['name']!r} doesn't look right: {row}")
+        if r["availability"] == "open":
+            rows.append(row)
+        elif r["availability"] in CLOSED:
+            closed[r["availability"]] += 1
+            if cheapest is None or row["usd_per_kg"] < cheapest["usd_per_kg"]:
+                cheapest = {"name": row["name"], "usd_per_kg": row["usd_per_kg"], "availability": r["availability"]}
+        else:
+            sys.exit(f"spacecost's launch table has an availability this doesn't know: {r['availability']!r} ({row['name']})")
+    if len(rows) < 5:
+        sys.exit(f"spacecost's launch table has only {len(rows)} operational rockets open to buyers; refusing to publish that")
+    rows.sort(key=lambda r: (r["usd_per_kg"], r["name"]))
+    return {"version": m[1], "rows": rows, "closed": closed, "cheapest_closed": cheapest}
+
+
 # Each README pattern must match exactly once.
 README_PATTERNS = [
     (r'alt="\d[\d,]* research sources \(General_Research\)"',
@@ -243,13 +289,14 @@ def main():
         # counts.json also holds loc.py's line counts; keep them.
         data = json.loads(path.read_text(encoding="utf-8")) | counts
         write(path, json.dumps(data, indent=2) + "\n")
-        import breakeven, crossover, sources, value    # read the counts just written
-        for chart in (breakeven, crossover, sources, value):
+        import breakeven, crossover, launch, sources, value    # read the counts just written
+        for chart in (breakeven, crossover, sources, value, launch):
             write(readme_path, chart.update_readme(readme_path.read_text(encoding="utf-8")))
-    print(" ".join(f"{k}={v}" for k, v in counts.items() if k not in ("economics", "belt", "research", "value")))
+    print(" ".join(f"{k}={v}" for k, v in counts.items() if k not in ("economics", "belt", "research", "value", "launch")))
     print(" ".join(f"{r['dest']}={r['best']}" for r in counts["economics"]))
     print(" ".join(f"{r['sample']}={r['a50']}" for r in counts["belt"]["crossover"]))
     print(counts["value"]["release"], " ".join(f"{r['dest']}={r['prices']['water']}" for r in counts["value"]["rows"]))
+    print("spacecost", counts["launch"]["version"], " ".join(f"{r['name']}={r['usd_per_kg']}" for r in counts["launch"]["rows"][:5]))
 
 
 if __name__ == "__main__":

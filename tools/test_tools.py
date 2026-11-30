@@ -1,6 +1,6 @@
 """Tests for the parts of the tools that read other people's formats or write the README's
 text: the economicspace and JPL readers, the commit-subject cleaner, the heading-anchor
-rule, the break-even verdict, the paper's crossover fits and what the chart says of them, the sources by domain and tier, spacevalue's prices and what the value chart says of them, the flyby sizes and alt text, the freshness and dated-phrase checks, where the
+rule, the break-even verdict, the paper's crossover fits and what the chart says of them, the sources by domain and tier, spacevalue's prices and what the value chart says of them, spacecost's launch prices and what the launch chart says of them, the flyby sizes and alt text, the freshness and dated-phrase checks, where the
 sparklines end, and the shared panel frame. One small sample per rule, with what it
 should give. Offline; CI runs it on every push (.github/workflows/check.yml).
 
@@ -212,6 +212,45 @@ eq("prices as read", [va.usd(x) for x in (0, 0.001, 0.319, 15.44, 2351.96, 46373
    ["$0", "$0.001", "$0.32", "$15.4", "$2,352", "$46,374"])
 eq("README sentence follows", va.finding(va.ROWS) in va.update_readme(profile), True)
 stops("README sentence gone", va.update_readme, profile.replace("Water is worth more than platinum", "Water outsells platinum"))
+
+# spacecost's launch table (refresh_counts.py) and what the README says of it (launch.py), so
+# a new rocket that undercuts the cheapest, or a sanction lifted, can't leave the old words.
+COLUMNS = "name,status,availability,reusability,price_basis,country,usd_per_kg_to_leo,usd_per_kg_to_leo_low,usd_per_kg_to_leo_high,payload_leo_kg\n"
+def rocket(name, price, low, high, status="operational", availability="open", reusability="expendable", payload=10000):
+    return f"{name},{status},{availability},{reusability},estimate,USA,{price},{low},{high},{payload}\n"
+PYPROJECT = '[project]\nname = "spacecost"\nversion = "0.19.0"\n'
+FLEET = COLUMNS + "".join(rocket(*r) for r in (
+    ("Electron", 27100, 23667, 31000, "operational", "open", "expendable", 300),
+    ("New Glenn", 1922, 1511, 2444, "operational", "open", "first_stage", 45000),
+    ("Starship", 200, 100, 400, "development"),
+    ("Proton-M", 2955, 2826, 3095, "operational", "sold_out"),
+    ("Long March 2C", 7688, 6494, 9091, "operational", "restricted"),
+    ("Falcon 9 (reusable)", 4253, 4229, 4253, "operational", "open", "first_stage"),
+    ("Vega C", 20044, 16444, 24444), ("PSLV-XL", 5868, 4211, 8158)))
+read = rc.launches(FLEET, PYPROJECT)
+eq("bookable, cheapest first", [r["name"] for r in read["rows"]], ["New Glenn", "Falcon 9 (reusable)", "PSLV-XL", "Vega C", "Electron"])
+eq("a row as kept", read["rows"][0], {"name": "New Glenn", "country": "USA", "reusable": True, "basis": "estimate",
+                                      "usd_per_kg": 1922, "low": 1511, "high": 2444, "payload_kg": 45000})
+eq("the rest counted, cheapest kept", (read["version"], read["closed"], read["cheapest_closed"]),
+   ("0.19.0", {"government_only": 0, "sold_out": 1, "restricted": 1}, {"name": "Proton-M", "usd_per_kg": 2955, "availability": "sold_out"}))
+stops("price outside its range", rc.launches, FLEET + rocket("Alpha", 15728, 16000, 17087), PYPROJECT)
+stops("unknown availability", rc.launches, FLEET + rocket("Alpha", 15728, 14563, 17087, availability="lottery"), PYPROJECT)
+stops("unknown reusability", rc.launches, FLEET + rocket("Alpha", 15728, 14563, 17087, reusability="sometimes"), PYPROJECT)
+stops("too few to book", rc.launches, COLUMNS + rocket("Electron", 27100, 23667, 31000), PYPROJECT)
+stops("no version", rc.launches, FLEET, "[project]\n")
+la = load("launch")
+eq("cheapest, dearest, the rest", la.finding(read["rows"], read["closed"], read["cheapest_closed"]),
+   "New Glenn is the cheapest at $1,922, on a 45 t payload; Electron, the dearest, costs 14 times as much for its 300 kg. "
+   "2 more operational rockets can't be booked: 1 is sold out and 1 is export-restricted. "
+   "The cheapest of those, Proton-M at $2,955, still costs more than New Glenn.")
+eq("one you can't book undercuts them", la.finding(read["rows"], {"restricted": 1}, {"name": "Zhuque-3", "usd_per_kg": 1500,
+                                                                                     "availability": "restricted"}).split(". ")[-1],
+   "The cheapest of those, Zhuque-3 at $1,500, undercuts every rocket you can book.")
+eq("all bookable", la.finding(read["rows"], {"restricted": 0}, None).endswith("for its 300 kg."), True)
+eq("payloads and ratios as read", ([la.mass(kg) for kg in (300, 1030, 17400, 45000)], la.times(2.36), la.times(14.1)),
+   (["300 kg", "1.03 t", "17.4 t", "45 t"], "2.4 times", "14 times"))
+eq("README paragraph follows", la.finding(la.ROWS, la.CLOSED, la.CHEAPEST_CLOSED) in la.update_readme(profile), True)
+stops("README paragraph gone", la.update_readme, profile.replace("**What it costs to get there.**", "**Getting there.**"))
 
 # Commit subjects for the latest-commits list (activity.py).
 ac = load("activity")
