@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 794" width="680" height="794" role="img" aria-label="What AsteroidCatalog&#x27;s data-2026-11-13 release knows about its 1,580,325 asteroids from a survey, and what it estimates: Orbit 1,580,325 from a survey (100%); Brightness (H) 1,580,319 from a survey (&gt;99.9%); Proper elements 1,031,597 from a survey (65.3%); Taxonomy class 171,109 from a survey (10.8%), 1,409,216 more estimated; Diameter 149,718 from a survey (9.5%), 1,430,607 more estimated; Albedo 149,695 from a survey (9.5%), 1,430,560 more estimated; Collisional family 139,961 from a survey (8.9%); Rotation period 46,159 from a survey (2.9%); Mass 524 from a survey (0.033%), 1,579,797 more estimated; Density 508 from a survey (0.032%), 1,579,813 more estimated.">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1020"/><stop offset="0.6" stop-color="#0f1e3d"/><stop offset="1" stop-color="#112650"/></linearGradient></defs>
+<style>
+  .tw { animation: tw 4s ease-in-out infinite; }
+  @keyframes tw { 0%, 100% { opacity: 0.15; } 50% { opacity: 1; } }
+  .grow { transform-box: fill-box; transform-origin: left center; animation: grow 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  @keyframes grow { from { transform: scaleX(0); } }
+  @media (prefers-reduced-motion: reduce) { .tw, .grow { animation: none; } }
+</style>
+<rect x="0.5" y="0.5" width="679" height="793" rx="16" fill="url(#g)" stroke="#2a3b63"/>
+<circle cx="662.5" cy="108.4" r="1.0" fill="#fff" opacity="0.48"/><circle cx="227.0" cy="55.6" r="0.6" fill="#fff" opacity="0.54"/><circle cx="166.1" cy="651.4" r="1.0" fill="#fff" opacity="0.31"/><circle cx="446.9" cy="50.4" r="0.8" fill="#fff" opacity="0.28"/><circle cx="166.5" cy="469.6" r="0.6" fill="#fff" opacity="0.51"/><circle cx="75.8" cy="689.7" r="1.0" fill="#fff" opacity="0.59"/><circle cx="581.5" cy="30.6" r="1.0" fill="#fff" opacity="0.39"/><circle cx="502.5" cy="486.1" r="0.8" fill="#fff" opacity="0.49"/><circle cx="483.7" cy="533.6" r="0.6" fill="#fff" opacity="0.25"/><circle cx="645.0" cy="17.3" r="1.0" fill="#fff" opacity="0.42"/><circle cx="306.2" cy="62.5" r="1.0" fill="#fff" opacity="0.30"/><circle cx="424.1" cy="748.3" r="1.0" fill="#fff" opacity="0.47"/><circle cx="573.9" cy="9.8" r="1.0" fill="#fff" opacity="0.23"/><circle cx="208.5" cy="12.0" r="0.8" fill="#fff" opacity="0.59"/><circle cx="514.4" cy="750.8" r="0.8" fill="#fff" opacity="0.24"/><circle cx="670.4" cy="384.3" r="1.0" fill="#fff" opacity="0.57"/><circle cx="591.7" cy="684.2" r="1.0" fill="#fff" opacity="0.40"/><circle cx="572.3" cy="701.6" r="0.8" fill="#fff" opacity="0.32"/><circle cx="524.4" cy="75.0" r="0.6" fill="#fff" opacity="0.22"/><circle cx="73.7" cy="691.0" r="0.8" fill="#fff" opacity="0.48"/><circle cx="179.6" cy="448.4" r="0.8" fill="#fff" opacity="0.24"/><circle cx="495.5" cy="764.1" r="1.0" fill="#fff" opacity="0.35"/><circle cx="235.2" cy="12.1" r="1.0" fill="#fff" opacity="0.33"/><circle cx="151.1" cy="474.8" r="0.6" fill="#fff" opacity="0.20"/><circle cx="669.1" cy="744.3" r="0.6" fill="#fff" opacity="0.51"/>
+<circle class="tw" cx="495.5" cy="773.1" r="1.1" fill="#dbe7ff" style="animation-delay:-0.81s;animation-duration:3.91s"/>
+
+<g font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<text x="36" y="84.0" font-size="60" font-weight="700" fill="#e8c27a">524</text>
+<text x="36" y="120.0" font-size="24" fill="#dbe3f5">of 1.58M asteroids have a measured mass</text>
+<text x="36" y="146.4" font-size="21.1" fill="#7d8fb3">data-2026-11-13, log scale:</text>
+<line x1="206.0" y1="192.4" x2="206.0" y2="661.6" stroke="#2a3b63" stroke-width="1" stroke-dasharray="2 5"/>
+<text x="206.0" y="692.8" text-anchor="middle" font-size="21.1" fill="#7d8fb3">100</text>
+<line x1="287.7" y1="192.4" x2="287.7" y2="661.6" stroke="#2a3b63" stroke-width="1" stroke-dasharray="2 5"/>
+<text x="287.7" y="692.8" text-anchor="middle" font-size="21.1" fill="#7d8fb3">1k</text>
+<line x1="369.4" y1="192.4" x2="369.4" y2="661.6" stroke="#2a3b63" stroke-width="1" stroke-dasharray="2 5"/>
+<text x="369.4" y="692.8" text-anchor="middle" font-size="21.1" fill="#7d8fb3">10k</text>
+<line x1="451.1" y1="192.4" x2="451.1" y2="661.6" stroke="#2a3b63" stroke-width="1" stroke-dasharray="2 5"/>
+<text x="451.1" y="692.8" text-anchor="middle" font-size="21.1" fill="#7d8fb3">100k</text>
+<line x1="532.8" y1="192.4" x2="532.8" y2="661.6" stroke="#2a3b63" stroke-width="1" stroke-dasharray="2 5"/>
+<text x="532.8" y="692.8" text-anchor="middle" font-size="21.1" fill="#7d8fb3">1M</text>
+<line x1="549.0" y1="182.8" x2="549.0" y2="661.6" stroke="#dbe3f5" stroke-opacity="0.5" stroke-width="1.2" stroke-dasharray="4 4"/>
+<text x="549.0" y="174.4" text-anchor="middle" font-size="21.1" fill="#7d8fb3">all</text>
+<text x="36" y="228.4" font-size="24" fill="#b9c6e4">Orbit</text>
+<g class="grow" style="animation-delay:0.15s">
+<rect x="206.0" y="212.6" width="343.0" height="14.9" rx="2" fill="#e8c27a"/>
+</g>
+<text x="644.0" y="228.4" text-anchor="end" font-size="24" fill="#dbe3f5">1.58M</text>
+<text x="36" y="274.4" font-size="24" fill="#b9c6e4">Brightness</text>
+<g class="grow" style="animation-delay:0.21s">
+<rect x="206.0" y="258.6" width="343.0" height="14.9" rx="2" fill="#e8c27a"/>
+</g>
+<text x="644.0" y="274.4" text-anchor="end" font-size="24" fill="#dbe3f5">1.58M</text>
+<text x="36" y="320.4" font-size="24" fill="#b9c6e4">Proper orbit</text>
+<g class="grow" style="animation-delay:0.27s">
+<rect x="206.0" y="304.6" width="327.9" height="14.9" rx="2" fill="#e8c27a"/>
+</g>
+<text x="644.0" y="320.4" text-anchor="end" font-size="24" fill="#dbe3f5">1.03M</text>
+<text x="36" y="366.4" font-size="24" fill="#b9c6e4">Taxonomy</text>
+<g class="grow" style="animation-delay:0.33s">
+<rect x="206.0" y="350.6" width="264.2" height="14.9" rx="2" fill="#e8c27a"/>
+<rect x="472.9" y="351.3" width="75.4" height="13.4" rx="2" fill="#7d8fb3" fill-opacity="0.12" stroke="#7d8fb3" stroke-width="1.5"/>
+</g>
+<text x="644.0" y="366.4" text-anchor="end" font-size="24" fill="#dbe3f5">171k</text>
+<text x="36" y="412.4" font-size="24" fill="#b9c6e4">Diameter</text>
+<g class="grow" style="animation-delay:0.39s">
+<rect x="206.0" y="396.6" width="259.4" height="14.9" rx="2" fill="#e8c27a"/>
+<rect x="468.2" y="397.3" width="80.1" height="13.4" rx="2" fill="#7d8fb3" fill-opacity="0.12" stroke="#7d8fb3" stroke-width="1.5"/>
+</g>
+<text x="644.0" y="412.4" text-anchor="end" font-size="24" fill="#dbe3f5">150k</text>
+<text x="36" y="458.4" font-size="24" fill="#b9c6e4">Albedo</text>
+<g class="grow" style="animation-delay:0.45s">
+<rect x="206.0" y="442.6" width="259.4" height="14.9" rx="2" fill="#e8c27a"/>
+<rect x="468.2" y="443.3" width="80.1" height="13.4" rx="2" fill="#7d8fb3" fill-opacity="0.12" stroke="#7d8fb3" stroke-width="1.5"/>
+</g>
+<text x="644.0" y="458.4" text-anchor="end" font-size="24" fill="#dbe3f5">150k</text>
+<text x="36" y="504.4" font-size="24" fill="#b9c6e4">Family</text>
+<g class="grow" style="animation-delay:0.51s">
+<rect x="206.0" y="488.6" width="257.0" height="14.9" rx="2" fill="#e8c27a"/>
+</g>
+<text x="644.0" y="504.4" text-anchor="end" font-size="24" fill="#dbe3f5">140k</text>
+<text x="36" y="550.4" font-size="24" fill="#b9c6e4">Rotation</text>
+<g class="grow" style="animation-delay:0.57s">
+<rect x="206.0" y="534.6" width="217.7" height="14.9" rx="2" fill="#e8c27a"/>
+</g>
+<text x="644.0" y="550.4" text-anchor="end" font-size="24" fill="#dbe3f5">46k</text>
+<text x="36" y="596.4" font-size="24" fill="#b9c6e4">Mass</text>
+<g class="grow" style="animation-delay:0.63s">
+<rect x="206.0" y="580.6" width="58.8" height="14.9" rx="2" fill="#e8c27a"/>
+<rect x="267.5" y="581.3" width="280.8" height="13.4" rx="2" fill="#7d8fb3" fill-opacity="0.12" stroke="#7d8fb3" stroke-width="1.5"/>
+</g>
+<text x="644.0" y="596.4" text-anchor="end" font-size="24" fill="#dbe3f5">524</text>
+<text x="36" y="642.4" font-size="24" fill="#b9c6e4">Density</text>
+<g class="grow" style="animation-delay:0.69s">
+<rect x="206.0" y="626.6" width="57.7" height="14.9" rx="2" fill="#e8c27a"/>
+<rect x="266.4" y="627.3" width="281.9" height="13.4" rx="2" fill="#7d8fb3" fill-opacity="0.12" stroke="#7d8fb3" stroke-width="1.5"/>
+</g>
+<text x="644.0" y="642.4" text-anchor="end" font-size="24" fill="#dbe3f5">508</text>
+<rect x="36" y="729.3" width="19.2" height="19.2" rx="2" fill="#e8c27a"/>
+<text x="66.0" y="745.6" font-size="21.1" fill="#7d8fb3">survey</text>
+<rect x="171.1" y="730.0" width="17.7" height="17.7" rx="2" fill="#7d8fb3" fill-opacity="0.12" stroke="#7d8fb3" stroke-width="1.5"/>
+<text x="200.4" y="745.6" font-size="21.1" fill="#7d8fb3">estimated</text>
+</g>
+</svg>
