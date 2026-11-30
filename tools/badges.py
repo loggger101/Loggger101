@@ -64,6 +64,7 @@ BADGES = {
     "numpy": tech("NumPy", "numpy"),
     "scipy": tech("SciPy", "scipy"),
     "docker": tech("Docker", "docker"),
+    "rust": tech("Rust", "rust"),
     "parquet": tech("Parquet", "apacheparquet"),
     "latex": tech("LaTeX", "latex"),
     "arcgis-pro": tech("ArcGIS_Pro", "arcgis"),

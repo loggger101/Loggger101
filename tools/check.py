@@ -257,6 +257,15 @@ def check_conflict_copies():
 # README must still say). The source's wording is often more exact ("84.30%" for "84.3%").
 # A repo given with a path ("repo/paper/main.tex") is checked against that file instead.
 FACTS = [
+    ("runs in Rust by default where it's installed", "economicspace/rust/es_core/README.md",
+     "the default wherever it is installed"),
+    ("answering bit for bit as the Python does but faster", "economicspace/rust/es_core/README.md",
+     "It answers bit-identically to the Python and is"),
+    ("which fills a mission's hold by dollars per kilogram", "spacevalue", "fills the hold greedily by dollars per kilogram"),
+    ("also has a Rust port, tested against the Python here", "spacevalue/rust/README.md", "the cargo knapsack in Rust"),
+    ("which economicspace's Rust links", "spacevalue/rust/README.md", "which links it directly"),
+    ("The code is MIT-licensed and the paper's text CC BY 4.0", "asteroid-belt-gradient",
+     "Creative Commons Attribution 4.0 International (CC BY 4.0)"),
     ("An audit of 17 repos I'd starred", "starred-repos", "17 starred repositories"),
     ("against JPL's NHATS and against optimized Lambert transfers", "starred-repos", "NHATS"),
     ("and then of 194 more", "starred-repos", "the 194 stars added"),
