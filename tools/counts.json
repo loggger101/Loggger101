@@ -1438,5 +1438,63 @@
       "usd_per_kg": 2955,
       "availability": "sold_out"
     }
+  },
+  "mars": {
+    "polygons": 237,
+    "one_class": 0.295,
+    "models": {
+      "unet": {
+        "accuracy": 0.8762,
+        "kappa": 0.8435
+      },
+      "svm": {
+        "accuracy": 0.3907,
+        "kappa": 0.2876
+      }
+    },
+    "classes": [
+      {
+        "name": "Crater",
+        "share": 0.2141,
+        "unet": 0.9164,
+        "svm": 0.2943
+      },
+      {
+        "name": "steep/windy hills",
+        "share": 0.038,
+        "unet": 0.7318,
+        "svm": 0.4628
+      },
+      {
+        "name": "lava tube",
+        "share": 0.0015,
+        "unet": 0.1476,
+        "svm": 0.0019
+      },
+      {
+        "name": "Normal Ground",
+        "share": 0.1926,
+        "unet": 0.9646,
+        "svm": 0.8469
+      },
+      {
+        "name": "volcanic edifice",
+        "share": 0.1938,
+        "unet": 0.779,
+        "svm": 0.3015
+      },
+      {
+        "name": "apron",
+        "share": 0.2953,
+        "unet": 0.929,
+        "svm": 0.0693
+      },
+      {
+        "name": "fluvial channel",
+        "share": 0.0647,
+        "unet": 0.6904,
+        "svm": 0.4584
+      }
+    ]
   }
 }

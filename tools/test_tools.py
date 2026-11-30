@@ -1,6 +1,6 @@
 """Tests for the parts of the tools that read other people's formats or write the README's
 text: the economicspace and JPL readers, the commit-subject cleaner, the heading-anchor
-rule, the break-even verdict, the paper's crossover fits and what the chart says of them, the sources by domain and tier, spacevalue's prices and what the value chart says of them, spacecost's launch prices and what the launch chart says of them, the flyby sizes and alt text, the freshness and dated-phrase checks, where the
+rule, the break-even verdict, the paper's crossover fits and what the chart says of them, the Mars project's landform scores and what the chart says of them, the sources by domain and tier, spacevalue's prices and what the value chart says of them, spacecost's launch prices and what the launch chart says of them, the flyby sizes and alt text, the freshness and dated-phrase checks, where the
 sparklines end, and the shared panel frame. One small sample per rule, with what it
 should give. Offline; CI runs it on every push (.github/workflows/check.yml).
 
@@ -156,6 +156,37 @@ eq("beyond and narrower", (co.where(fits((2.8, 0.5)), 2.674), co.wide(fits((2.8,
 eq("across, one width", (co.where(fits((2.6, 1.2), (2.7, 1.2)), 2.674), co.span([1.21, 1.24], 1)), ("across", "1.2"))
 eq("README sentence follows", co.finding(co.CORRECTED, co.SNOW) in co.update_readme(profile), True)
 stops("README sentence gone", co.update_readme, profile.replace("Corrected, the turn sits", "Corrected, it sits"))
+
+# The Mars project's landform scores (refresh_counts.py) and what the chart says of them
+# (landforms.py), so a rescored map can't leave the old words, and a score file that grows
+# a second held-out map, or scores the two on different polygons, stops the refresh.
+CLS = lambda share, f1: {"label_share": share, "f1": f1}
+def SCORES(per_class, polygons=237, key="landforms_v3_200m_on_v2_labels.json", accuracy=0.8762):
+    other = {"polygons": 1652, "accuracy": 0.5, "kappa": 0.4, "one_class_everywhere": 0.306, "per_class": per_class}
+    return json.dumps({"maps": {"landforms_v3_200m.json": other, "landforms_v2_200m_on_v3_labels.json": other,
+                                key: {"polygons": polygons, "accuracy": accuracy, "kappa": 0.8435,
+                                      "one_class_everywhere": 0.295, "per_class": per_class}}})
+UNET_CLS = {"Crater": CLS(0.6, 0.9164), "apron": CLS(0.399, 0.929), "lava tube": CLS(0.001, 0.1476), "Normal Ground": CLS(0, 0.96)}
+SVM_CLS = {"Crater": CLS(0.6, 0.2943), "apron": CLS(0.399, 0.0693), "lava tube": CLS(0.001, 0.0019), "Normal Ground": CLS(0, 0.96)}
+mars = rc.landforms(SCORES(UNET_CLS), SCORES(SVM_CLS, accuracy=0.3907))
+eq("Mars scores read", (mars["polygons"], mars["one_class"], mars["models"]["svm"]["accuracy"], mars["classes"][1]),
+   (237, 0.295, 0.3907, {"name": "apron", "share": 0.399, "unet": 0.929, "svm": 0.0693}))
+stops("no held-out map", rc.landforms, SCORES(UNET_CLS, key="landforms_v3_200m_on_v4_labels.json"), SCORES(SVM_CLS))
+stops("different polygons", rc.landforms, SCORES(UNET_CLS), SCORES(SVM_CLS, polygons=236))
+stops("different classes", rc.landforms, SCORES(UNET_CLS), SCORES({("Apron" if k == "apron" else k): v for k, v in SVM_CLS.items()}))
+stops("shares don't add up", rc.landforms, *(SCORES({**c, "Crater": CLS(0.3, 0.5)}) for c in (UNET_CLS, SVM_CLS)))
+stops("score out of range", rc.landforms, SCORES({**UNET_CLS, "apron": CLS(0.399, 92.9)}), SCORES(SVM_CLS))
+stops("not JSON", rc.landforms, "<html>", SCORES(SVM_CLS))
+lf = load("landforms")
+eq("Mars sentence", lf.finding(mars),
+   "Each landform's F1 on the 237 held-out polygons, out of 100: how much of it a map finds, balanced against how "
+   "much of what the map calls it really is. The U-Net (filled) beats the SVM (open) on three of the four. The widest "
+   "gap is apron, 40% of the held-out area, at 93 against 7; the U-Net's weakest, lava tube at 15, covers 0.1% of it.")
+eq("a tie as printed isn't a lead", lf.leads([{"unet": 0.851, "svm": 0.849}, {"unet": 0.9, "svm": 0.2}]), "one of the two")
+eq("class names capitalised, the rest kept", [lf.name({"name": n}) for n in ("steep/windy hills", "Normal Ground")],
+   ["Steep/windy hills", "Normal Ground"])
+eq("README sentence follows", lf.finding(lf.MARS) in lf.update_readme(profile), True)
+stops("README sentence gone", lf.update_readme, profile.replace("**How the maps score.**", "**How they score.**"))
 
 # General_Research's sources by domain and tier (refresh_counts.py) and what the README
 # says of them (sources.py), so a registry that grows a domain or shifts its tiers can't
