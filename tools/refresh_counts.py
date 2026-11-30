@@ -1,5 +1,6 @@
 """Refresh the counts that keep growing: research sources, agent skills, the catalog's
-size, where the mining pipeline stands, and what the belt paper found.
+size, where the mining pipeline stands, what the belt paper found, and what spacevalue prices
+a kilogram at.
 
 Reads them from the source repos on GitHub, writes tools/counts.json, and rewrites the
 README sentences and alt text that quote them. Run tiles.py and pipeline.py afterwards to
@@ -23,6 +24,10 @@ redraw the tiles and the repo diagram. The weekly workflow
   quote it), and its S/C crossover fits (where C-types reach half, its bootstrap interval,
   the 10-90% width, the sample size) with the snow line it compares them with. crossover.py draws them; this also writes that chart's
   alt text and the sentences above it, so run crossover.py afterwards to redraw it.
+- value: from spacevalue's newest price release (a prices-YYYY-MM-DD tag; its code
+  releases carry no tables), what a kilogram of each of MATERIALS sells for at each of its
+  destinations, and whether it is sold where it is or flown home. value.py draws it; this
+  also writes that chart's alt text and the sentence above it, so run value.py afterwards.
 
 Stops with an error, changing nothing, if a source can't be read or a README sentence
 it rewrites has gone missing, so a reworded README can't leave a stale number behind.
@@ -30,6 +35,7 @@ it rewrites has gone missing, so a reworded README can't leave a stale number be
 import csv
 import io
 import json
+import os
 import re
 import sys
 import urllib.request
@@ -60,9 +66,13 @@ def live_counts():
         rows = int(json.loads(r.read().decode("utf-8"))["rows"])
     if rows < 1_000_000:
         sys.exit(f"AsteroidCatalog's latest manifest says {rows} rows; refusing to publish that")
+    tag = price_release()
+    manifest = download(tag, "manifest.json")
+    tables = {dest: download(tag, f"mineral_value_catalog.{dest}.csv") for dest in json.loads(manifest)["destinations"]}
     return {"sources": sources, "research": research(registry), "skills": int(m[1]), "skill_categories": int(m[2]), "catalog_rows": rows,
             "economics": destinations(fetch("economicspace/main/README.md")),
-            "belt": crossovers(fetch("asteroid-belt-gradient/main/results/summary.json"))}
+            "belt": crossovers(fetch("asteroid-belt-gradient/main/results/summary.json")),
+            "value": prices(tag, manifest, tables)}
 
 
 def millions(rows):
@@ -130,6 +140,66 @@ def crossovers(summary):
     return {"classified": classified, "snow_line_au": snow, "crossover": fits}
 
 
+SPACEVALUE = "https://github.com/loggger101/spacevalue/releases/download"
+RELEASES = "https://api.github.com/repos/loggger101/spacevalue/releases?per_page=100"
+# What value.py charts: one thing an asteroid holds that is used where it is delivered
+# (water, from the C-types), one metal that is too (iron, from the M-types' nickel-iron),
+# and one worth flying home (platinum).
+MATERIALS = ("water", "iron", "platinum")
+# value_route in spacevalue's tables, as counts.json keeps it. Earth's table has no such
+# column: there a material is sold at its market price.
+ROUTES = {"used in space": "used", "shipped to Earth": "shipped", "": "sold"}
+
+
+def price_release():
+    """The tag of spacevalue's newest published price release. The API allows a caller with
+    no token 60 requests an hour; the weekly workflow passes its own (GITHUB_TOKEN)."""
+    token = os.environ.get("GITHUB_TOKEN")
+    request = urllib.request.Request(RELEASES, headers={"Authorization": f"Bearer {token}"} if token else {})
+    with urllib.request.urlopen(request, timeout=30) as r:
+        releases = json.loads(r.read().decode("utf-8"))
+    tags = sorted(rel["tag_name"] for rel in releases if not rel["draft"] and not rel["prerelease"]
+                  and re.fullmatch(r"prices-\d{4}-\d{2}-\d{2}", rel["tag_name"]))
+    if not tags:
+        sys.exit("spacevalue has no prices-YYYY-MM-DD release to read its tables from")
+    return tags[-1]
+
+
+def download(tag, file):
+    with urllib.request.urlopen(f"{SPACEVALUE}/{tag}/{file}", timeout=30) as r:
+        return r.read().decode("utf-8")
+
+
+def prices(tag, manifest, tables):
+    """What a kilogram of each of MATERIALS sells for at each destination of spacevalue's
+    release tag, in the manifest's order: {release, rows: [{dest, prices: {material: $/kg},
+    routes: {material: used|shipped|sold}}]}. tables maps each destination to its CSV."""
+    try:
+        dests = json.loads(manifest)["destinations"]
+    except (ValueError, KeyError, TypeError) as e:
+        sys.exit(f"spacevalue's {tag} manifest doesn't list its destinations: {e!r}")
+    if len(dests) < 5 or dests[0] != "earth_surface":
+        sys.exit(f"spacevalue's {tag} destinations don't look right: {dests}")
+    rows = []
+    for dest in dests:
+        table = {r["name"]: r for r in csv.DictReader(io.StringIO(tables[dest]))}
+        row = {"dest": dest, "prices": {}, "routes": {}}
+        for material in MATERIALS:
+            r = table.get(material)
+            try:
+                price, route = float(r["price_usd_per_kg"]), ROUTES[(r.get("value_route") or "").strip()]
+            except (TypeError, KeyError, ValueError):
+                sys.exit(f"spacevalue's {tag} table for {dest} has no price this can read for {material}")
+            if price < 0 or r["price_basis"] == "unpriced" or (dest == "earth_surface") != (route == "sold"):
+                sys.exit(f"spacevalue's {tag} price for {material} at {dest} doesn't look right: "
+                         f"{price} ({r['price_basis']}, {route})")
+            row["prices"][material], row["routes"][material] = float(f"{price:.6g}"), route
+        rows.append(row)
+    if not all(p > 0 for p in rows[0]["prices"].values()):
+        sys.exit(f"spacevalue's {tag} Earth prices don't look right: {rows[0]['prices']}")
+    return {"release": tag, "rows": rows}
+
+
 # Each README pattern must match exactly once.
 README_PATTERNS = [
     (r'alt="\d[\d,]* research sources \(General_Research\)"',
@@ -173,12 +243,13 @@ def main():
         # counts.json also holds loc.py's line counts; keep them.
         data = json.loads(path.read_text(encoding="utf-8")) | counts
         write(path, json.dumps(data, indent=2) + "\n")
-        import breakeven, crossover, sources    # read the counts just written
-        for chart in (breakeven, crossover, sources):
+        import breakeven, crossover, sources, value    # read the counts just written
+        for chart in (breakeven, crossover, sources, value):
             write(readme_path, chart.update_readme(readme_path.read_text(encoding="utf-8")))
-    print(" ".join(f"{k}={v}" for k, v in counts.items() if k not in ("economics", "belt", "research")))
+    print(" ".join(f"{k}={v}" for k, v in counts.items() if k not in ("economics", "belt", "research", "value")))
     print(" ".join(f"{r['dest']}={r['best']}" for r in counts["economics"]))
     print(" ".join(f"{r['sample']}={r['a50']}" for r in counts["belt"]["crossover"]))
+    print(counts["value"]["release"], " ".join(f"{r['dest']}={r['prices']['water']}" for r in counts["value"]["rows"]))
 
 
 if __name__ == "__main__":

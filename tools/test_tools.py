@@ -1,6 +1,6 @@
 """Tests for the parts of the tools that read other people's formats or write the README's
 text: the economicspace and JPL readers, the commit-subject cleaner, the heading-anchor
-rule, the break-even verdict, the paper's crossover fits and what the chart says of them, the sources by domain and tier, the flyby sizes and alt text, the freshness and dated-phrase checks, where the
+rule, the break-even verdict, the paper's crossover fits and what the chart says of them, the sources by domain and tier, spacevalue's prices and what the value chart says of them, the flyby sizes and alt text, the freshness and dated-phrase checks, where the
 sparklines end, and the shared panel frame. One small sample per rule, with what it
 should give. Offline; CI runs it on every push (.github/workflows/check.yml).
 
@@ -175,6 +175,43 @@ eq("largely, capitals kept", so.biggest([{"domain": "08_nea_accessibility_oracle
    "The biggest, NEA accessibility with 5, is largely journal papers (2).")
 eq("README sentence follows", so.sentence(so.ROWS) in so.update_readme(profile), True)
 stops("README sentence gone", so.update_readme, profile.replace("**What it rests on.** The", "**What it rests on.** All"))
+
+# spacevalue's price tables (refresh_counts.py) and what the README says of them (value.py),
+# so a price release that moves water past platinum somewhere, or makes platinum worth
+# something on Mars, can't leave the old words.
+def earth(basis="reference", **prices):
+    return "name,price_usd_per_kg,price_basis\nrhodium,302217,reference\n" + "".join(f"{m},{p},{basis}\n" for m, p in prices.items())
+def space(water, iron, platinum, platinum_route="shipped to Earth"):
+    return ("name,price_usd_per_kg,price_basis,value_route\n" + f"water,{water},derived-in-space,used in space\n"
+            f"iron,{iron},derived-in-space,used in space\nplatinum,{platinum},derived-in-space,{platinum_route}\n")
+PLACES = ["earth_surface", "leo", "lunar_surface", "mars_orbit", "mars_surface"]
+MANIFEST = json.dumps({"destinations": PLACES})
+TABLES = {"earth_surface": earth(water=0.001, iron=0.319, platinum=55087.08995), "leo": space(2351.96, 1558.4, 29717.1),
+          "lunar_surface": space(28733.1, 21472.0, 11556.5), "mars_orbit": space(8951.1, 6177.5, 25264.2),
+          "mars_surface": space(46373.72151, 74292.7, 0.0)}
+read = rc.prices("prices-2026-11-20", MANIFEST, TABLES)
+eq("prices read, to six figures", read["rows"][4], {"dest": "mars_surface", "prices": {"water": 46373.7, "iron": 74292.7, "platinum": 0.0},
+                                                    "routes": {"water": "used", "iron": "used", "platinum": "shipped"}})
+eq("Earth's are sold there", (read["release"], read["rows"][0]["routes"]),
+   ("prices-2026-11-20", {"water": "sold", "iron": "sold", "platinum": "sold"}))
+stops("material gone", rc.prices, "t", MANIFEST, {**TABLES, "leo": space(1, 1, 1).replace("platinum", "palladium")})
+stops("Earth not first", rc.prices, "t", json.dumps({"destinations": PLACES[1:] + PLACES[:1]}), TABLES)
+stops("too few places", rc.prices, "t", json.dumps({"destinations": PLACES[:3]}), TABLES)
+stops("unpriced on Earth", rc.prices, "t", MANIFEST, {**TABLES, "earth_surface": earth("unpriced", water=0.001, iron=0, platinum=55087)})
+stops("unknown route", rc.prices, "t", MANIFEST, {**TABLES, "leo": space(2351.96, 1558.4, 29717.1, "sold at the depot")})
+stops("negative price", rc.prices, "t", MANIFEST, {**TABLES, "leo": space(2351.96, -1, 29717.1)})
+va = load("value")
+priced = lambda *rows: [{"dest": d, "prices": {"water": w, "platinum": p}} for d, w, p in rows]
+eq("water over platinum, platinum worth nothing", va.finding(priced(("earth_surface", 0.001, 55087), ("lunar_surface", 28733, 11556),
+                                                                    ("mars_surface", 46374, 0))),
+   "Water is worth more than platinum on the Moon's surface and on the surface of Mars; on the surface of Mars, "
+   "platinum is worth nothing, since the trip home costs more than it sells for.")
+eq("platinum everywhere", va.finding(priced(("earth_surface", 0.001, 55087), ("leo", 2352, 29717))),
+   "Platinum is worth more than water everywhere.")
+eq("prices as read", [va.usd(x) for x in (0, 0.001, 0.319, 15.44, 2351.96, 46373.7)],
+   ["$0", "$0.001", "$0.32", "$15.4", "$2,352", "$46,374"])
+eq("README sentence follows", va.finding(va.ROWS) in va.update_readme(profile), True)
+stops("README sentence gone", va.update_readme, profile.replace("Water is worth more than platinum", "Water outsells platinum"))
 
 # Commit subjects for the latest-commits list (activity.py).
 ac = load("activity")

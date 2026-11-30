@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 591" width="1200" height="591" role="img" aria-label="What a kilogram of asteroid material is worth at each place spacevalue prices it, from its prices-2026-11-20 tables: Earth surface water $0.001, iron $0.32, platinum $55,087; LEO water $2,352, iron $1,558, platinum $29,717 flown home; GTO water $3,932, iron $545, platinum $30,255 flown home; GEO water $6,567, iron $1,039, platinum $21,352 flown home; Cislunar water $7,034, iron $4,835, platinum $27,926 flown home; Lunar surface water $28,733, iron $21,472, platinum $11,556 flown home; Mars orbit water $8,951, iron $6,178, platinum $25,264 flown home; Mars surface water $46,374, iron $74,293, platinum $0 flown home.">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1020"/><stop offset="0.6" stop-color="#0f1e3d"/><stop offset="1" stop-color="#112650"/></linearGradient></defs>
+<style>
+  .tw { animation: tw 4s ease-in-out infinite; }
+  @keyframes tw { 0%, 100% { opacity: 0.15; } 50% { opacity: 1; } }
+  .slide { animation: slide 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  @keyframes slide { from { transform: translateX(var(--from)); } }
+  @media (prefers-reduced-motion: reduce) { .tw, .slide { animation: none; } }
+</style>
+<rect x="0.5" y="0.5" width="1199" height="590" rx="16" fill="url(#g)" stroke="#2a3b63"/>
+<circle cx="302.9" cy="581.8" r="0.6" fill="#fff" opacity="0.38"/><circle cx="312.9" cy="405.4" r="1.0" fill="#fff" opacity="0.22"/><circle cx="936.6" cy="27.0" r="0.8" fill="#fff" opacity="0.54"/><circle cx="665.4" cy="18.7" r="0.6" fill="#fff" opacity="0.57"/><circle cx="823.6" cy="571.5" r="0.6" fill="#fff" opacity="0.31"/><circle cx="274.8" cy="23.0" r="1.0" fill="#fff" opacity="0.27"/><circle cx="1059.1" cy="494.8" r="0.8" fill="#fff" opacity="0.36"/><circle cx="592.0" cy="235.0" r="0.6" fill="#fff" opacity="0.23"/><circle cx="889.4" cy="318.4" r="0.6" fill="#fff" opacity="0.46"/><circle cx="860.8" cy="400.2" r="0.6" fill="#fff" opacity="0.59"/><circle cx="895.5" cy="358.2" r="0.8" fill="#fff" opacity="0.44"/><circle cx="876.4" cy="399.0" r="0.8" fill="#fff" opacity="0.52"/><circle cx="820.4" cy="167.3" r="1.0" fill="#fff" opacity="0.33"/><circle cx="874.7" cy="131.2" r="0.6" fill="#fff" opacity="0.29"/><circle cx="275.0" cy="277.6" r="0.6" fill="#fff" opacity="0.23"/><circle cx="152.4" cy="228.9" r="1.0" fill="#fff" opacity="0.25"/><circle cx="1189.1" cy="352.3" r="1.0" fill="#fff" opacity="0.28"/><circle cx="923.9" cy="233.8" r="0.8" fill="#fff" opacity="0.56"/><circle cx="981.2" cy="25.2" r="1.0" fill="#fff" opacity="0.48"/><circle cx="217.6" cy="426.4" r="0.6" fill="#fff" opacity="0.22"/><circle cx="1099.6" cy="529.1" r="0.8" fill="#fff" opacity="0.31"/><circle cx="485.4" cy="290.6" r="0.6" fill="#fff" opacity="0.24"/><circle cx="569.5" cy="49.5" r="0.8" fill="#fff" opacity="0.39"/><circle cx="328.8" cy="21.7" r="1.0" fill="#fff" opacity="0.49"/><circle cx="861.4" cy="117.1" r="0.6" fill="#fff" opacity="0.31"/><circle cx="1076.6" cy="567.9" r="1.0" fill="#fff" opacity="0.25"/><circle cx="26.6" cy="93.8" r="1.0" fill="#fff" opacity="0.31"/><circle cx="638.3" cy="164.6" r="1.0" fill="#fff" opacity="0.26"/><circle cx="1118.5" cy="469.9" r="0.6" fill="#fff" opacity="0.50"/><circle cx="117.5" cy="494.2" r="1.0" fill="#fff" opacity="0.32"/><circle cx="487.5" cy="321.1" r="1.0" fill="#fff" opacity="0.20"/><circle cx="794.8" cy="249.4" r="0.6" fill="#fff" opacity="0.22"/><circle cx="248.0" cy="178.3" r="0.8" fill="#fff" opacity="0.21"/><circle cx="594.2" cy="404.8" r="1.0" fill="#fff" opacity="0.43"/><circle cx="1148.1" cy="500.9" r="1.0" fill="#fff" opacity="0.22"/><circle cx="1009.1" cy="76.8" r="0.8" fill="#fff" opacity="0.38"/><circle cx="105.5" cy="521.6" r="1.0" fill="#fff" opacity="0.24"/><circle cx="905.5" cy="408.6" r="0.6" fill="#fff" opacity="0.23"/><circle cx="815.7" cy="165.7" r="0.8" fill="#fff" opacity="0.36"/><circle cx="1068.2" cy="96.0" r="1.0" fill="#fff" opacity="0.46"/><circle cx="1104.5" cy="476.6" r="1.0" fill="#fff" opacity="0.36"/><circle cx="1096.5" cy="524.7" r="1.0" fill="#fff" opacity="0.48"/><circle cx="196.3" cy="406.4" r="0.6" fill="#fff" opacity="0.27"/><circle cx="1174.2" cy="163.0" r="0.8" fill="#fff" opacity="0.39"/><circle cx="879.1" cy="148.7" r="0.6" fill="#fff" opacity="0.26"/><circle cx="989.7" cy="55.1" r="0.8" fill="#fff" opacity="0.57"/><circle cx="394.1" cy="149.8" r="0.6" fill="#fff" opacity="0.25"/><circle cx="592.9" cy="55.1" r="1.0" fill="#fff" opacity="0.48"/><circle cx="140.4" cy="210.7" r="0.6" fill="#fff" opacity="0.24"/><circle cx="1176.0" cy="217.7" r="0.6" fill="#fff" opacity="0.26"/><circle cx="857.1" cy="147.2" r="0.6" fill="#fff" opacity="0.30"/><circle cx="187.4" cy="257.3" r="0.8" fill="#fff" opacity="0.54"/><circle cx="1128.3" cy="477.6" r="0.8" fill="#fff" opacity="0.29"/><circle cx="418.0" cy="72.2" r="0.8" fill="#fff" opacity="0.32"/><circle cx="1021.7" cy="572.4" r="0.6" fill="#fff" opacity="0.58"/><circle cx="1135.7" cy="18.1" r="0.8" fill="#fff" opacity="0.44"/><circle cx="1069.5" cy="114.6" r="1.0" fill="#fff" opacity="0.44"/><circle cx="483.8" cy="40.9" r="0.8" fill="#fff" opacity="0.22"/><circle cx="1110.4" cy="125.9" r="0.6" fill="#fff" opacity="0.37"/><circle cx="483.5" cy="473.9" r="1.0" fill="#fff" opacity="0.58"/><circle cx="158.4" cy="314.2" r="1.0" fill="#fff" opacity="0.49"/><circle cx="763.3" cy="577.6" r="0.8" fill="#fff" opacity="0.46"/><circle cx="999.9" cy="69.3" r="0.8" fill="#fff" opacity="0.51"/><circle cx="194.3" cy="453.2" r="0.6" fill="#fff" opacity="0.59"/><circle cx="228.2" cy="166.9" r="0.8" fill="#fff" opacity="0.25"/><circle cx="1121.9" cy="264.2" r="0.6" fill="#fff" opacity="0.32"/><circle cx="1185.5" cy="47.0" r="0.8" fill="#fff" opacity="0.39"/><circle cx="713.9" cy="581.1" r="1.0" fill="#fff" opacity="0.37"/><circle cx="836.2" cy="160.0" r="1.0" fill="#fff" opacity="0.48"/><circle cx="905.7" cy="114.8" r="0.8" fill="#fff" opacity="0.46"/><circle cx="921.3" cy="103.4" r="0.6" fill="#fff" opacity="0.39"/><circle cx="762.5" cy="471.4" r="0.8" fill="#fff" opacity="0.57"/><circle cx="928.0" cy="526.5" r="1.0" fill="#fff" opacity="0.21"/><circle cx="423.7" cy="577.0" r="0.8" fill="#fff" opacity="0.39"/><circle cx="428.1" cy="581.6" r="0.6" fill="#fff" opacity="0.52"/><circle cx="935.9" cy="512.5" r="1.0" fill="#fff" opacity="0.52"/><circle cx="470.9" cy="442.7" r="0.8" fill="#fff" opacity="0.53"/><circle cx="262.7" cy="575.2" r="1.0" fill="#fff" opacity="0.27"/><circle cx="478.5" cy="497.6" r="1.0" fill="#fff" opacity="0.23"/>
+<circle class="tw" cx="712.9" cy="479.9" r="1.1" fill="#dbe7ff" style="animation-delay:-2.22s;animation-duration:4.20s"/><circle class="tw" cx="656.2" cy="68.2" r="1.3" fill="#dbe7ff" style="animation-delay:-0.26s;animation-duration:3.40s"/><circle class="tw" cx="791.9" cy="280.4" r="1.1" fill="#dbe7ff" style="animation-delay:-1.05s;animation-duration:5.70s"/><circle class="tw" cx="1088.6" cy="138.9" r="1.1" fill="#dbe7ff" style="animation-delay:-1.67s;animation-duration:4.05s"/><circle class="tw" cx="231.3" cy="226.2" r="1.1" fill="#dbe7ff" style="animation-delay:-2.81s;animation-duration:5.57s"/><circle class="tw" cx="1129.8" cy="549.4" r="1.1" fill="#dbe7ff" style="animation-delay:-2.34s;animation-duration:3.75s"/><circle class="tw" cx="786.8" cy="561.4" r="1.1" fill="#dbe7ff" style="animation-delay:-0.00s;animation-duration:3.24s"/><circle class="tw" cx="53.8" cy="521.8" r="1.1" fill="#dbe7ff" style="animation-delay:-3.24s;animation-duration:4.03s"/>
+
+<g font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<text x="40" y="81.6" font-size="52" font-weight="700" fill="#5ba3dc">$46,374</text>
+<text x="40" y="110.1" font-size="19" fill="#dbe3f5">a kilogram of water on the surface of Mars, against $0.001 on Earth</text>
+<text x="40" y="131.0" font-size="16.7" fill="#7d8fb3">From spacevalue's prices-2026-11-20 tables, one row for each place it prices.</text>
+<text x="936.0" y="151.1" font-size="16.7" fill="#7d8fb3">worth most</text>
+<line x1="223.3" y1="485.1" x2="223.3" y2="491.1" stroke="#7d8fb3" stroke-width="1.2"/>
+<text x="223.3" y="512.0" text-anchor="middle" font-size="16.7" fill="#7d8fb3">$0</text>
+<line x1="288.5" y1="485.1" x2="288.5" y2="491.1" stroke="#7d8fb3" stroke-width="1.2"/>
+<text x="288.5" y="512.0" text-anchor="middle" font-size="16.7" fill="#7d8fb3">$0.001</text>
+<line x1="361.8" y1="485.1" x2="361.8" y2="491.1" stroke="#7d8fb3" stroke-width="1.2"/>
+<text x="361.8" y="512.0" text-anchor="middle" font-size="16.7" fill="#7d8fb3">$0.01</text>
+<line x1="435.0" y1="485.1" x2="435.0" y2="491.1" stroke="#7d8fb3" stroke-width="1.2"/>
+<text x="435.0" y="512.0" text-anchor="middle" font-size="16.7" fill="#7d8fb3">$0.1</text>
+<line x1="508.3" y1="485.1" x2="508.3" y2="491.1" stroke="#7d8fb3" stroke-width="1.2"/>
+<text x="508.3" y="512.0" text-anchor="middle" font-size="16.7" fill="#7d8fb3">$1</text>
+<line x1="581.5" y1="485.1" x2="581.5" y2="491.1" stroke="#7d8fb3" stroke-width="1.2"/>
+<text x="581.5" y="512.0" text-anchor="middle" font-size="16.7" fill="#7d8fb3">$10</text>
+<line x1="654.7" y1="485.1" x2="654.7" y2="491.1" stroke="#7d8fb3" stroke-width="1.2"/>
+<text x="654.7" y="512.0" text-anchor="middle" font-size="16.7" fill="#7d8fb3">$100</text>
+<line x1="728.0" y1="485.1" x2="728.0" y2="491.1" stroke="#7d8fb3" stroke-width="1.2"/>
+<text x="728.0" y="512.0" text-anchor="middle" font-size="16.7" fill="#7d8fb3">$1k</text>
+<line x1="801.2" y1="485.1" x2="801.2" y2="491.1" stroke="#7d8fb3" stroke-width="1.2"/>
+<text x="801.2" y="512.0" text-anchor="middle" font-size="16.7" fill="#7d8fb3">$10k</text>
+<line x1="874.5" y1="485.1" x2="874.5" y2="491.1" stroke="#7d8fb3" stroke-width="1.2"/>
+<text x="874.5" y="512.0" text-anchor="middle" font-size="16.7" fill="#7d8fb3">$100k</text>
+<line x1="235.3" y1="492.1" x2="241.3" y2="484.1" stroke="#7d8fb3" stroke-width="1.2"/>
+<line x1="241.3" y1="492.1" x2="247.3" y2="484.1" stroke="#7d8fb3" stroke-width="1.2"/>
+<text x="40" y="187.8" font-size="19" fill="#b9c6e4">Earth surface</text>
+<line x1="259.4" y1="181.1" x2="909.4" y2="181.1" stroke="#2a3b63" stroke-width="1"/>
+<rect x="465.5" y="174.6" width="12.9" height="12.9" fill="#d4743c" stroke="#0f1e3d" stroke-width="2"/>
+<circle cx="288.5" cy="181.1" r="7.6" fill="#4892dc" stroke="#0f1e3d" stroke-width="2"/>
+<rect x="849.3" y="174.9" width="12.3" height="12.3" fill="#d45fb0" stroke="#0f1e3d" stroke-width="2" transform="rotate(45 855.5 181.1)"/>
+<text x="936.0" y="187.8" font-size="17.1" fill="#dbe3f5">platinum $55,087</text>
+<text x="40" y="227.8" font-size="19" fill="#b9c6e4">LEO</text>
+<line x1="259.4" y1="221.1" x2="909.4" y2="221.1" stroke="#2a3b63" stroke-width="1"/>
+<g class="slide" style="--from:-270.2px;animation-delay:0.30s"><rect x="735.6" y="214.6" width="12.9" height="12.9" fill="#d4743c" stroke="#0f1e3d" stroke-width="2"/></g>
+<g class="slide" style="--from:-466.6px;animation-delay:0.30s"><circle cx="755.2" cy="221.1" r="7.6" fill="#4892dc" stroke="#0f1e3d" stroke-width="2"/></g>
+<g class="slide" style="--from:19.6px;animation-delay:0.30s"><rect x="829.7" y="214.9" width="12.3" height="12.3" fill="#0f1e3d" stroke="#d45fb0" stroke-width="2.4" transform="rotate(45 835.9 221.1)"/></g>
+<text x="936.0" y="227.8" font-size="17.1" fill="#dbe3f5">platinum $29,717</text>
+<text x="40" y="267.8" font-size="19" fill="#b9c6e4">GTO</text>
+<line x1="259.4" y1="261.1" x2="909.4" y2="261.1" stroke="#2a3b63" stroke-width="1"/>
+<g class="slide" style="--from:-236.8px;animation-delay:0.40s"><rect x="702.2" y="254.6" width="12.9" height="12.9" fill="#d4743c" stroke="#0f1e3d" stroke-width="2"/></g>
+<g class="slide" style="--from:-483.0px;animation-delay:0.40s"><circle cx="771.5" cy="261.1" r="7.6" fill="#4892dc" stroke="#0f1e3d" stroke-width="2"/></g>
+<g class="slide" style="--from:19.1px;animation-delay:0.40s"><rect x="830.3" y="254.9" width="12.3" height="12.3" fill="#0f1e3d" stroke="#d45fb0" stroke-width="2.4" transform="rotate(45 836.4 261.1)"/></g>
+<text x="936.0" y="267.8" font-size="17.1" fill="#dbe3f5">platinum $30,255</text>
+<text x="40" y="307.8" font-size="19" fill="#b9c6e4">GEO</text>
+<line x1="259.4" y1="301.1" x2="909.4" y2="301.1" stroke="#2a3b63" stroke-width="1"/>
+<g class="slide" style="--from:-257.3px;animation-delay:0.50s"><rect x="722.7" y="294.6" width="12.9" height="12.9" fill="#d4743c" stroke="#0f1e3d" stroke-width="2"/></g>
+<g class="slide" style="--from:-499.3px;animation-delay:0.50s"><circle cx="787.8" cy="301.1" r="7.6" fill="#4892dc" stroke="#0f1e3d" stroke-width="2"/></g>
+<g class="slide" style="--from:30.1px;animation-delay:0.50s"><rect x="819.2" y="294.9" width="12.3" height="12.3" fill="#0f1e3d" stroke="#d45fb0" stroke-width="2.4" transform="rotate(45 825.3 301.1)"/></g>
+<text x="936.0" y="307.8" font-size="17.1" fill="#dbe3f5">platinum $21,352</text>
+<text x="40" y="347.8" font-size="19" fill="#b9c6e4">Cislunar</text>
+<line x1="259.4" y1="341.1" x2="909.4" y2="341.1" stroke="#2a3b63" stroke-width="1"/>
+<g class="slide" style="--from:-306.2px;animation-delay:0.60s"><rect x="771.6" y="334.6" width="12.9" height="12.9" fill="#d4743c" stroke="#0f1e3d" stroke-width="2"/></g>
+<g class="slide" style="--from:-501.5px;animation-delay:0.60s"><circle cx="790.0" cy="341.1" r="7.6" fill="#4892dc" stroke="#0f1e3d" stroke-width="2"/></g>
+<g class="slide" style="--from:21.6px;animation-delay:0.60s"><rect x="827.7" y="334.9" width="12.3" height="12.3" fill="#0f1e3d" stroke="#d45fb0" stroke-width="2.4" transform="rotate(45 833.9 341.1)"/></g>
+<text x="936.0" y="347.8" font-size="17.1" fill="#dbe3f5">platinum $27,926</text>
+<text x="40" y="387.8" font-size="19" fill="#b9c6e4">Lunar surface</text>
+<line x1="259.4" y1="381.1" x2="909.4" y2="381.1" stroke="#2a3b63" stroke-width="1"/>
+<g class="slide" style="--from:-353.6px;animation-delay:0.70s"><rect x="819.1" y="374.6" width="12.9" height="12.9" fill="#d4743c" stroke="#0f1e3d" stroke-width="2"/></g>
+<g class="slide" style="--from:-546.2px;animation-delay:0.70s"><circle cx="834.8" cy="381.1" r="7.6" fill="#4892dc" stroke="#0f1e3d" stroke-width="2"/></g>
+<g class="slide" style="--from:49.7px;animation-delay:0.70s"><rect x="799.7" y="374.9" width="12.3" height="12.3" fill="#0f1e3d" stroke="#d45fb0" stroke-width="2.4" transform="rotate(45 805.8 381.1)"/></g>
+<text x="936.0" y="387.8" font-size="17.1" fill="#dbe3f5">water $28,733</text>
+<text x="40" y="427.8" font-size="19" fill="#b9c6e4">Mars orbit</text>
+<line x1="259.4" y1="421.1" x2="909.4" y2="421.1" stroke="#2a3b63" stroke-width="1"/>
+<g class="slide" style="--from:-314.0px;animation-delay:0.80s"><rect x="779.4" y="414.6" width="12.9" height="12.9" fill="#d4743c" stroke="#0f1e3d" stroke-width="2"/></g>
+<g class="slide" style="--from:-509.1px;animation-delay:0.80s"><circle cx="797.7" cy="421.1" r="7.6" fill="#4892dc" stroke="#0f1e3d" stroke-width="2"/></g>
+<g class="slide" style="--from:24.8px;animation-delay:0.80s"><rect x="824.5" y="414.9" width="12.3" height="12.3" fill="#0f1e3d" stroke="#d45fb0" stroke-width="2.4" transform="rotate(45 830.7 421.1)"/></g>
+<text x="936.0" y="427.8" font-size="17.1" fill="#dbe3f5">platinum $25,264</text>
+<text x="40" y="467.8" font-size="19" fill="#b9c6e4">Mars surface</text>
+<line x1="259.4" y1="461.1" x2="909.4" y2="461.1" stroke="#2a3b63" stroke-width="1"/>
+<g class="slide" style="--from:-393.1px;animation-delay:0.90s"><rect x="858.5" y="454.6" width="12.9" height="12.9" fill="#d4743c" stroke="#0f1e3d" stroke-width="2"/></g>
+<g class="slide" style="--from:-561.5px;animation-delay:0.90s"><circle cx="850.0" cy="461.1" r="7.6" fill="#4892dc" stroke="#0f1e3d" stroke-width="2"/></g>
+<g class="slide" style="--from:632.2px;animation-delay:0.90s"><rect x="217.1" y="454.9" width="12.3" height="12.3" fill="#0f1e3d" stroke="#d45fb0" stroke-width="2.4" transform="rotate(45 223.3 461.1)"/></g>
+<text x="936.0" y="467.8" font-size="17.1" fill="#dbe3f5">iron $74,293</text>
+<circle cx="47.6" cy="540.5" r="7.6" fill="#4892dc" stroke="#0f1e3d" stroke-width="2"/>
+<text x="62.8" y="546.2" font-size="16.7" fill="#7d8fb3">water</text>
+<rect x="132.3" y="534.0" width="12.9" height="12.9" fill="#d4743c" stroke="#0f1e3d" stroke-width="2"/>
+<text x="154.0" y="546.2" font-size="16.7" fill="#7d8fb3">iron</text>
+<rect x="214.0" y="534.3" width="12.3" height="12.3" fill="#d45fb0" stroke="#0f1e3d" stroke-width="2" transform="rotate(45 220.1 540.5)"/>
+<text x="235.3" y="546.2" font-size="16.7" fill="#7d8fb3">platinum</text>
+<circle cx="352.4" cy="540.5" r="7.6" fill="#7d8fb3"/>
+<text x="367.6" y="546.2" font-size="16.7" fill="#7d8fb3">sold where it is</text>
+<circle cx="546.2" cy="540.5" r="7.6" fill="#0f1e3d" stroke="#7d8fb3" stroke-width="2.4"/>
+<text x="561.4" y="546.2" font-size="16.7" fill="#7d8fb3">flown home, less the trip</text>
+</g>
+</svg>
