@@ -1,0 +1,82 @@
+{
+ "release": "data-2026-11-13",
+ "rows": 1580325,
+ "properties": {
+  "orbit": {
+   "measured": 1580325,
+   "estimated": null,
+   "providers": {
+    "JPL SBDB": 1580324,
+    "SsODNet": 1
+   }
+  },
+  "brightness": {
+   "measured": 1580319,
+   "estimated": null,
+   "providers": {
+    "JPL SBDB": 1579860,
+    "SsODNet": 228,
+    "NEOWISE": 188,
+    "MP3C": 43
+   }
+  },
+  "proper": {
+   "measured": 1031597,
+   "estimated": null,
+   "providers": {}
+  },
+  "taxonomy": {
+   "measured": 171109,
+   "estimated": 1409216,
+   "providers": {}
+  },
+  "diameter": {
+   "measured": 149718,
+   "estimated": 1430607,
+   "providers": {
+    "JPL SBDB": 139147,
+    "SsODNet": 10418,
+    "MP3C": 149,
+    "shape model": 3,
+    "NEOWISE": 1
+   }
+  },
+  "albedo": {
+   "measured": 149695,
+   "estimated": 1430560,
+   "providers": {
+    "JPL SBDB": 138415,
+    "SsODNet": 11151,
+    "MP3C": 125,
+    "NEOWISE": 4
+   }
+  },
+  "family": {
+   "measured": 139961,
+   "estimated": null,
+   "providers": {}
+  },
+  "rotation": {
+   "measured": 46159,
+   "estimated": null,
+   "providers": {
+    "JPL SBDB": 34563,
+    "SsODNet": 11596
+   }
+  },
+  "mass": {
+   "measured": 524,
+   "estimated": 1579797,
+   "providers": {
+    "SsODNet": 512,
+    "MP3C": 11,
+    "JPL SBDB": 1
+   }
+  },
+  "density": {
+   "measured": 508,
+   "estimated": 1579813,
+   "providers": {}
+  }
+ }
+}

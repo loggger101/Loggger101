@@ -74,6 +74,12 @@ The first five repos work together to estimate whether an uncrewed asteroid mini
   <picture><source media="(max-width: 600px)" srcset="docs/surveys-compact.svg"><img src="docs/surveys.svg" width="100%" alt="What AsteroidCatalog's data-2026-11-13 release is built from: 1,580,325 asteroids. The bodies each source survey supplies: JPL SBDB 1,580,325 (100%); SsODNet 1,563,656 (98.9%); MP3C 1,335,052 (84.5%); NEOWISE 143,015 (9.0%). 149,718 (9.5%) have a measured diameter, the rest estimated from brightness; validation refused 275 rows."></picture>
 </p>
 
+**What the catalog knows.** How many of the 1,580,325 asteroids in AsteroidCatalog's data-2026-11-13 have each property from a survey (filled), and how many more the catalog estimates it for (hollow), on a log scale. Every one has an orbit; 149,718 (9.5%) a measured diameter, 46,159 a rotation period and 524 a measured mass, so nearly every mass in it is an estimate from size and taxonomy.
+
+<p align="center">
+  <picture><source media="(max-width: 600px)" srcset="docs/coverage-compact.svg"><img src="docs/coverage.svg" width="100%" alt="What AsteroidCatalog's data-2026-11-13 release knows about its 1,580,325 asteroids from a survey, and what it estimates: Orbit 1,580,325 from a survey (100%); Brightness (H) 1,580,319 from a survey (&gt;99.9%); Proper elements 1,031,597 from a survey (65.3%); Taxonomy class 171,109 from a survey (10.8%), 1,409,216 more estimated; Diameter 149,718 from a survey (9.5%), 1,430,607 more estimated; Albedo 149,695 from a survey (9.5%), 1,430,560 more estimated; Collisional family 139,961 from a survey (8.9%); Rotation period 46,159 from a survey (2.9%); Mass 524 from a survey (0.033%), 1,579,797 more estimated; Density 508 from a survey (0.032%), 1,579,813 more estimated."></picture>
+</p>
+
 **What a kilogram is worth.** spacevalue's price for a kilogram of water, iron and platinum at each place you could deliver it, from its latest tables, on a log scale. A filled mark is sold or used where it is, which off Earth saves launching it there; an open one is flown home and sold, less the trip. Water is worth more than platinum on the Moon's surface and on the surface of Mars; on the surface of Mars, platinum is worth nothing, since the trip home costs more than it sells for.
 
 <p align="center">
