@@ -369,8 +369,9 @@ DATED = {
 
 
 def check_fresh(today=None, readme=None):
-    """The flyby chart, the activity data and the badges are no older than FRESH_DAYS, and
-    no phrase in DATED has outlived its day."""
+    """The flyby chart, the activity data and the badges are no older than FRESH_DAYS, no
+    phrase in DATED has outlived its day, and the two catalog counts made by hand (the
+    coverage chart's, the belt's) are of the releases they should be."""
     import datetime as dt
     today = today or dt.datetime.now(dt.timezone.utc).date()
     readme = (ROOT / "README.md").read_text(encoding="utf-8") if readme is None else readme
@@ -385,6 +386,23 @@ def check_fresh(today=None, readme=None):
         if age > FRESH_DAYS:
             problems.append(f"{what} was last refreshed on {day}, {age} days ago: is {step} failing in the weekly workflow?")
     check_catalog_counted(counts["catalog"]["release"])
+    check_belt_pinned(counts["belt"].get("release"))
+
+
+def check_belt_pinned(pinned, binned=None):
+    """The footer's and banner's belt (belt_profile.json, binned by hand) comes from the
+    release the paper pins. The weekly refresh reads that pin from the paper's summary.json,
+    so a re-pinned paper, whose numbers the tile and the crossover chart follow at once,
+    can't leave the belt drawn from the old release unnoticed."""
+    if binned is None:
+        binned = json.loads((TOOLS / "belt_profile.json").read_text(encoding="utf-8"))["release"]
+    binned = binned.removeprefix("asteroid_catalog_")
+    if pinned is None:
+        problems.append("tools/counts.json doesn't say which catalog release the paper pins: rerun refresh_counts.py")
+    elif pinned != binned:
+        problems.append(f"asteroid-belt-gradient now pins {pinned}, but the footer's belt is binned from {binned}: "
+                        "put that release's parquet in the paper's data/, set RELEASE in belt_profile.py and rerun it, "
+                        "then banner.py and footer.py")
 
 
 def check_catalog_counted(latest, counted=None):

@@ -128,7 +128,9 @@ semimajor axes, so the Kirkwood gaps open at 2.50, 2.82, 2.95 and 3.27 au, over 
 as bright as the belt is dense. Each point is gold or blue by the share of bright and dark
 bodies (p_V 0.10, as in asteroid-belt-gradient's `albedo.py`) with a measured albedo at its
 distance. `belt_profile.py` bins the release into `belt_profile.json`, which `footer.py`
-reads, so CI can redraw the footer without the catalog.
+reads, so CI can redraw the footer without the catalog. `refresh_counts.py` keeps the
+release the paper's `summary.json` pins, and `check.py --fresh` turns red when it isn't the
+one `belt_profile.json` was binned from, so a re-pinned paper can't leave the belt behind.
 
 `gallery.py` reads each project's images from the local clones under
 the `GitHub` folder this repo sits in and needs Pillow and numpy. The satellite, Mars and
