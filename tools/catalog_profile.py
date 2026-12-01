@@ -8,11 +8,12 @@ density from those). Properties the catalog doesn't estimate have no estimated c
 
 Run by hand with each new catalog release, like belt_profile.py: it needs the release's
 asteroid_catalog.parquet on disk and pyarrow, which CI hasn't got, so coverage.py reads the
-JSON this writes instead. `check.py --fresh` says when the catalog has a newer release than
-this JSON counts.
+JSON this writes instead. It also writes the README's sentence above the chart and its alt
+text (coverage.update_readme); run coverage.py afterwards to redraw the chart. `check.py
+--fresh` says when the catalog has a newer release than this JSON counts.
 
-    gh release download data-2026-11-13 -R loggger101/AsteroidCatalog -p asteroid_catalog.parquet -D <folder>
-    python tools/catalog_profile.py <folder>/asteroid_catalog.parquet data-2026-11-13
+    gh release download data-2026-12-01 -R loggger101/AsteroidCatalog -p asteroid_catalog.parquet -D <folder>
+    python tools/catalog_profile.py <folder>/asteroid_catalog.parquet data-2026-12-01
 """
 import json
 import sys
@@ -21,7 +22,10 @@ from pathlib import Path
 import pyarrow.compute as pc
 import pyarrow.parquet as pq
 
-OUT = Path(__file__).parent / "catalog_profile.json"
+from safe_write import all_or_nothing, write
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "tools" / "catalog_profile.json"
 
 # key: (the column that is set where a survey supplied the value, or a boolean column true
 # there; the column naming the survey that supplied it, if the catalog keeps one; the column
@@ -73,8 +77,11 @@ def main():
     props = profile(table)
     if any(p["measured"] > table.num_rows for p in props.values()) or props["orbit"]["measured"] < 0.99 * table.num_rows:
         sys.exit(f"the counts don't look right: {props}")
-    OUT.write_text(json.dumps({"release": release, "rows": table.num_rows, "properties": props}, indent=1) + "\n",
-                   encoding="utf-8", newline="\n")
+    readme_path = ROOT / "README.md"
+    with all_or_nothing(OUT, readme_path):
+        write(OUT, json.dumps({"release": release, "rows": table.num_rows, "properties": props}, indent=1) + "\n")
+        import coverage     # reads the counts just written
+        write(readme_path, coverage.update_readme(readme_path.read_text(encoding="utf-8")))
     print(f"{OUT.name}: {release}, {table.num_rows:,} rows; "
           + ", ".join(f"{k} {p['measured']:,}" for k, p in props.items()))
 
