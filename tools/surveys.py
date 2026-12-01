@@ -39,6 +39,7 @@ SUPPLIES = {
     "SsODNet": "best-of-literature sizes, albedos, masses, spins and taxonomy",
     "MP3C": "sizes, albedos, collisional families and proper elements",
     "NEOWISE": "thermal-infrared sizes and albedos",
+    "AKARI": "mid-infrared sizes and albedos from a second spacecraft",
 }
 
 
