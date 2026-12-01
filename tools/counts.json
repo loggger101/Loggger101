@@ -1,5 +1,5 @@
 {
-  "sources": 1930,
+  "sources": 2059,
   "skills": 256,
   "skill_categories": 23,
   "loc": {
@@ -856,6 +856,7 @@
   "catalog_rows": 1589984,
   "belt": {
     "classified": 161659,
+    "release": "data-2026-09-29c",
     "snow_line_au": 2.674,
     "crossover": [
       {
@@ -905,10 +906,10 @@
     {
       "domain": "02_composition_value",
       "tiers": [
-        89,
+        98,
+        15,
         14,
-        14,
-        105
+        117
       ]
     },
     {
@@ -1022,10 +1023,10 @@
     {
       "domain": "15_inspace_demand_market_absorption",
       "tiers": [
-        12,
-        24,
-        6,
-        51
+        32,
+        43,
+        14,
+        111
       ]
     },
     {
