@@ -26,7 +26,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from loc import REPOS
+from loc import GIT, REPOS
 from safe_write import all_or_nothing, write
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -45,10 +45,10 @@ def monday(day):
 def repo_activity(name, private):
     with tempfile.TemporaryDirectory() as tmp:
         url = f"https://github.com/loggger101/{name}.git"
-        subprocess.run(["git", "clone", "--quiet", "--bare", "--filter=tree:0", url, "r"],
+        subprocess.run([*GIT, "clone", "--quiet", "--bare", "--filter=tree:0", url, "r"],
                        cwd=tmp, check=True, capture_output=True)
         # --author matches the name or the email.
-        log = lambda *a: subprocess.run(["git", "-C", "r", "log", f"--author={AUTHOR}", "--date=short", *a, "HEAD"],
+        log = lambda *a: subprocess.run([*GIT, "-C", "r", "log", f"--author={AUTHOR}", "--date=short", *a, "HEAD"],
                                         cwd=tmp, check=True, capture_output=True, text=True, encoding="utf-8").stdout
         dates = log("--format=%ad").split()
         recent = [] if private else [line.split("\t", 2) for line in log("--no-merges", f"-n{RECENT}", "--format=%H%x09%ad%x09%s").splitlines()]

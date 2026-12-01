@@ -1,22 +1,22 @@
 {
- "release": "data-2026-11-13",
- "rows": 1580325,
+ "release": "data-2026-12-01",
+ "rows": 1589984,
  "properties": {
   "orbit": {
-   "measured": 1580325,
+   "measured": 1589984,
    "estimated": null,
    "providers": {
-    "JPL SBDB": 1580324,
+    "JPL SBDB": 1589983,
     "SsODNet": 1
    }
   },
   "brightness": {
-   "measured": 1580319,
+   "measured": 1589978,
    "estimated": null,
    "providers": {
-    "JPL SBDB": 1579860,
+    "JPL SBDB": 1589520,
     "SsODNet": 228,
-    "NEOWISE": 188,
+    "NEOWISE": 187,
     "MP3C": 43
    }
   },
@@ -27,14 +27,14 @@
   },
   "taxonomy": {
    "measured": 171109,
-   "estimated": 1409216,
+   "estimated": 1418875,
    "providers": {}
   },
   "diameter": {
-   "measured": 149718,
-   "estimated": 1430607,
+   "measured": 149717,
+   "estimated": 1440267,
    "providers": {
-    "JPL SBDB": 139147,
+    "JPL SBDB": 139146,
     "SsODNet": 10418,
     "MP3C": 149,
     "shape model": 3,
@@ -43,12 +43,13 @@
   },
   "albedo": {
    "measured": 149695,
-   "estimated": 1430560,
+   "estimated": 1440219,
    "providers": {
     "JPL SBDB": 138415,
     "SsODNet": 11151,
-    "MP3C": 125,
-    "NEOWISE": 4
+    "MP3C": 124,
+    "NEOWISE": 4,
+    "AKARI": 1
    }
   },
   "family": {
@@ -66,7 +67,7 @@
   },
   "mass": {
    "measured": 524,
-   "estimated": 1579797,
+   "estimated": 1589456,
    "providers": {
     "SsODNet": 512,
     "MP3C": 11,
@@ -75,7 +76,7 @@
   },
   "density": {
    "measured": 508,
-   "estimated": 1579813,
+   "estimated": 1589472,
    "providers": {}
   }
  }

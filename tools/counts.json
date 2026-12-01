@@ -1,11 +1,11 @@
 {
-  "sources": 1889,
+  "sources": 1930,
   "skills": 256,
   "skill_categories": 23,
   "loc": {
     "economicspace": 28042,
-    "AsteroidCatalog": 6573,
-    "spacevalue": 4326,
+    "AsteroidCatalog": 6886,
+    "spacevalue": 4496,
     "spacecost": 9676,
     "General_Research": 2595,
     "starred-repos": 3864,
@@ -14,7 +14,7 @@
     "star-spectral-classifier": 2946,
     "drone-target-id": 1509,
     "Satellite-Space-Flight": 34091,
-    "website": 7615,
+    "website": 7742,
     "quietlaunch": 1094,
     "quietqueue": 653,
     "samebytes": 2057,
@@ -23,17 +23,17 @@
   },
   "lines": {
     "economicspace": 104895,
-    "AsteroidCatalog": 15883,
-    "spacevalue": 10131,
+    "AsteroidCatalog": 16573,
+    "spacevalue": 10448,
     "spacecost": 19832,
-    "General_Research": 92587,
+    "General_Research": 95089,
     "starred-repos": 11530,
     "asteroid-belt-gradient": 6981,
     "Mars_Terrestrial_GlobalMosaic_GIS-Data": 1688341,
     "star-spectral-classifier": 7333,
     "drone-target-id": 4779,
     "Satellite-Space-Flight": 56617,
-    "website": 10124,
+    "website": 10272,
     "quietlaunch": 2359,
     "quietqueue": 1714,
     "samebytes": 4453,
@@ -51,11 +51,11 @@
       "PowerShell": 11
     },
     "AsteroidCatalog": {
-      "Python": 6554,
+      "Python": 6867,
       "Shell": 19
     },
     "spacevalue": {
-      "Python": 3718,
+      "Python": 3888,
       "Rust": 589,
       "Shell": 19
     },
@@ -93,7 +93,7 @@
     "website": {
       "HTML": 3901,
       "CSS": 1847,
-      "JavaScript": 1373,
+      "JavaScript": 1500,
       "Python": 302,
       "PowerShell": 192
     },
@@ -125,7 +125,7 @@
     }
   },
   "activity": {
-    "as_of": "2026-11-29",
+    "as_of": "2026-12-01",
     "repos": {
       "economicspace": {
         "first": "2026-08-05",
@@ -169,7 +169,7 @@
       },
       "AsteroidCatalog": {
         "first": "2026-09-22",
-        "last": "2026-11-19",
+        "last": "2026-12-01",
         "weeks": {
           "2026-09-21": 16,
           "2026-09-28": 5,
@@ -179,29 +179,30 @@
           "2026-10-26": 7,
           "2026-11-02": 2,
           "2026-11-09": 6,
-          "2026-11-16": 22
+          "2026-11-16": 22,
+          "2026-11-30": 11
         },
         "recent": [
           [
-            "0b20c82387286773e44fdb798526b811ac2304bd",
-            "2026-11-19",
-            "0.13.13: ssodnet_property_refs.csv, the reference behind each SsODNet value for bodies with an SsODNet mass or density (rc-768)"
+            "fd64e5d11637aa32b26d29e589a66fef596ad8fd",
+            "2026-12-01",
+            "A 404 or 410 from a source's address is said in a quiet run"
           ],
           [
-            "acc9e380d9bc632ff33733656fb91bd6ec95cda4",
-            "2026-11-19",
-            "0.13.12: acknowledge MP3C by name in release notes when it contributed (rc-866)"
+            "01530175c4f5d62e8d4b02984a0a5ee287ea9eb9",
+            "2026-12-01",
+            "0.14.2: a format the fetcher no longer reads is said in a quiet run (data contract unchanged, 1.12.0)"
           ],
           [
-            "1e46f199f27a5ddd4787dfa8405504292aed267b",
-            "2026-11-19",
-            "0.13.11: label the octahedrite metal split a generic fallback, with its sensitivity (rc-699)"
+            "5481dfd3a08163c5913792e24f86f370d050e17c",
+            "2026-12-01",
+            "Docs: download sizes as measured; data-2026-12-01 CSV and AKARI joins verified"
           ]
         ]
       },
       "spacevalue": {
         "first": "2026-08-05",
-        "last": "2026-11-20",
+        "last": "2026-12-01",
         "weeks": {
           "2026-08-03": 18,
           "2026-08-17": 4,
@@ -216,9 +217,15 @@
           "2026-10-26": 10,
           "2026-11-02": 7,
           "2026-11-09": 10,
-          "2026-11-16": 23
+          "2026-11-16": 23,
+          "2026-11-30": 2
         },
         "recent": [
+          [
+            "f087b29a6a93753d694fa87d7368eaba6d8064bd",
+            "2026-12-01",
+            "0.8.8: manifests name their source commit; bad live quotes skipped (no value moves)"
+          ],
           [
             "c1852ce1401204e1c247ddddc22913cac39e9a8d",
             "2026-11-20",
@@ -228,11 +235,6 @@
             "0b5ad79c4e439fd381a736fca111dd0348f95daa",
             "2026-11-19",
             "0.8.6: spacevalue build writes a manifest naming what to cite"
-          ],
-          [
-            "fe3b493bdc0f6983d4e9e3c1a33ea6abe7ec3882",
-            "2026-11-19",
-            "0.8.5: CO2 Earth ceiling labelled total use, not merchant sales"
           ]
         ]
       },
@@ -272,7 +274,7 @@
       },
       "General_Research": {
         "first": "2026-09-17",
-        "last": "2026-11-25",
+        "last": "2026-12-01",
         "weeks": {
           "2026-09-14": 42,
           "2026-09-21": 53,
@@ -284,23 +286,24 @@
           "2026-11-02": 12,
           "2026-11-09": 17,
           "2026-11-16": 57,
-          "2026-11-23": 4
+          "2026-11-23": 4,
+          "2026-11-30": 4
         },
         "recent": [
+          [
+            "7d09fd7ef5c90ab84767cd6f73979bbfc8613529",
+            "2026-12-01",
+            "Rounds 1121-1197 (Codex): rc-1039..rc-1104 opened"
+          ],
+          [
+            "96e6fb3afd5dfa62aff19d7e1c233f07307b4d1e",
+            "2026-11-30",
+            "Rounds 1105-1120 (Codex): rc-1022..rc-1038 opened"
+          ],
           [
             "6787ae2ca4a369ba7771c232ca4a080312522894",
             "2026-11-25",
             "Audit cleanup: FINDINGS blocks in round order, checked; DOWNLOADS.md pruned"
-          ],
-          [
-            "213e76a9ef507a81a6aa8c65ca20447ac111f0bd",
-            "2026-11-24",
-            "Rounds 1007-1104 (Codex): rc-860..rc-1021 opened; candidate ids may run past rc-999"
-          ],
-          [
-            "b45eb048f2993062f375932dc52f8c9683bf5e6d",
-            "2026-11-19",
-            "Round 1006: rc-027, rc-202, rc-816, rc-857, rc-858, rc-859, rc-134, rc-246 closed (owner decisions applied upstream)"
           ]
         ]
       },
@@ -336,7 +339,7 @@
       },
       "asteroid-belt-gradient": {
         "first": "2026-09-23",
-        "last": "2026-11-24",
+        "last": "2026-11-29",
         "weeks": {
           "2026-09-21": 16,
           "2026-09-28": 1,
@@ -344,9 +347,14 @@
           "2026-10-26": 1,
           "2026-11-02": 4,
           "2026-11-16": 3,
-          "2026-11-23": 1
+          "2026-11-23": 2
         },
         "recent": [
+          [
+            "5f2434a1c361ff781d9178d25a5c01a35582abed",
+            "2026-11-29",
+            "README: the paper's text is CC BY 4.0; the code stays MIT"
+          ],
           [
             "1d3ed8720cdb5aa8312ea0cdfd59de875af2632e",
             "2026-11-24",
@@ -356,11 +364,6 @@
             "9059f8d5fda6c4b494ae6e71c3007fb92d056ef5",
             "2026-11-16",
             "Paper: state the FU Orionis accretion rate as the source does; keep Data availability on one page"
-          ],
-          [
-            "902ea5aedc75ec1b8aef0e7c993d6949f0858a6e",
-            "2026-11-16",
-            "Use exact 2 ln 9 for the transition width; close the audit's open points (v2.6.7)"
           ]
         ]
       },
@@ -479,7 +482,7 @@
       },
       "website": {
         "first": "2025-11-23",
-        "last": "2026-11-14",
+        "last": "2026-11-29",
         "weeks": {
           "2025-11-17": 11,
           "2025-11-24": 5,
@@ -525,9 +528,15 @@
           "2026-09-28": 32,
           "2026-10-05": 19,
           "2026-10-12": 2,
-          "2026-11-09": 1
+          "2026-11-09": 1,
+          "2026-11-23": 2
         },
         "recent": [
+          [
+            "8f9145b85355bad2c222229ee0f9fe2a265b60c4",
+            "2026-11-29",
+            "Run every check with one Node command and stop timestamp-only Kaggle commits"
+          ],
           [
             "189f6ebf59790bd1d3b08a910ba79a812f6cbc21",
             "2026-11-14",
@@ -537,11 +546,6 @@
             "5fab61eba4292a7f4857827878e244fbc1e1882e",
             "2026-10-13",
             "Paint text before the sky: hold the sky layers for the first frame"
-          ],
-          [
-            "7920031c138c36380ef39bfd34dbfe5b1c53275e",
-            "2026-10-11",
-            "Make the star project page match the code and the shipped model"
           ]
         ]
       },
@@ -755,16 +759,16 @@
     }
   ],
   "flybys": {
-    "from": "2026-11-29",
-    "to": "2026-12-06",
+    "from": "2026-12-01",
+    "to": "2026-12-08",
     "source": "NASA/JPL SBDB Close Approach Data API",
     "rows": [
       {
-        "des": "2026 WJ4",
-        "time": "2026-Nov-30 02:22",
-        "dist_au": 0.000735668549999123,
-        "v_kms": 7.00988821133621,
-        "h": 31.49,
+        "des": "2026 WZ4",
+        "time": "2026-Dec-04 23:00",
+        "dist_au": 0.00130568155669019,
+        "v_kms": 12.1461059802814,
+        "h": 27.133,
         "diameter_km": null
       },
       {
@@ -776,32 +780,80 @@
         "diameter_km": null
       },
       {
+        "des": "2026 WN5",
+        "time": "2026-Dec-04 08:28",
+        "dist_au": 0.00907803394857586,
+        "v_kms": 6.85033733550768,
+        "h": 28.997,
+        "diameter_km": null
+      },
+      {
+        "des": "2026 WY4",
+        "time": "2026-Dec-03 17:17",
+        "dist_au": 0.00984802153759986,
+        "v_kms": 11.829513742417,
+        "h": 27.491,
+        "diameter_km": null
+      },
+      {
+        "des": "2026 WJ5",
+        "time": "2026-Dec-04 06:15",
+        "dist_au": 0.0114512343022151,
+        "v_kms": 7.96969169873104,
+        "h": 27.46,
+        "diameter_km": null
+      },
+      {
         "des": "2026 WK1",
-        "time": "2026-Dec-03 12:44",
-        "dist_au": 0.0135487612198468,
-        "v_kms": 6.29369016135656,
-        "h": 25.771,
+        "time": "2026-Dec-03 12:43",
+        "dist_au": 0.0135509316296417,
+        "v_kms": 6.29531999637831,
+        "h": 25.848,
+        "diameter_km": null
+      },
+      {
+        "des": "2026 WA5",
+        "time": "2026-Dec-03 22:44",
+        "dist_au": 0.0157859922575182,
+        "v_kms": 7.99987441545985,
+        "h": 28.206,
+        "diameter_km": null
+      },
+      {
+        "des": "2026 WN4",
+        "time": "2026-Dec-05 07:56",
+        "dist_au": 0.0170833908703222,
+        "v_kms": 6.54327812476597,
+        "h": 27.103,
         "diameter_km": null
       },
       {
         "des": "2026 WK4",
         "time": "2026-Dec-01 18:05",
-        "dist_au": 0.0191281156626436,
-        "v_kms": 14.4947015123572,
+        "dist_au": 0.01914191405763,
+        "v_kms": 14.5004775191548,
         "h": 26.261,
         "diameter_km": null
       },
       {
-        "des": "2025 CP1",
-        "time": "2026-Nov-30 17:53",
-        "dist_au": 0.0329446831842558,
-        "v_kms": 10.8186734875783,
-        "h": 28.72,
+        "des": "2026 XB",
+        "time": "2026-Dec-01 16:36",
+        "dist_au": 0.0277976801562789,
+        "v_kms": 10.5304898376734,
+        "h": 25.54,
+        "diameter_km": null
+      },
+      {
+        "des": "2023 XH3",
+        "time": "2026-Dec-06 19:09",
+        "dist_au": 0.0478012298502166,
+        "v_kms": 16.4857689880392,
+        "h": 27.02,
         "diameter_km": null
       }
     ]
   },
-  "catalog_rows": 1580325,
+  "catalog_rows": 1589984,
   "belt": {
     "classified": 161659,
     "snow_line_au": 2.674,
@@ -844,10 +896,10 @@
     {
       "domain": "01_density_and_population",
       "tiers": [
-        83,
+        84,
         3,
-        14,
-        37
+        15,
+        38
       ]
     },
     {
@@ -872,9 +924,9 @@
       "domain": "04_launch_economics",
       "tiers": [
         7,
-        45,
-        35,
-        266
+        48,
+        36,
+        267
       ]
     },
     {
@@ -891,8 +943,8 @@
       "tiers": [
         3,
         5,
-        24,
-        43
+        26,
+        44
       ]
     },
     {
@@ -970,10 +1022,10 @@
     {
       "domain": "15_inspace_demand_market_absorption",
       "tiers": [
+        12,
+        24,
         6,
-        21,
-        6,
-        30
+        51
       ]
     },
     {
@@ -1113,7 +1165,7 @@
     }
   ],
   "badges": {
-    "as_of": "2026-11-29"
+    "as_of": "2026-12-01"
   },
   "value": {
     "release": "prices-2026-11-20",
@@ -1498,14 +1550,14 @@
     ]
   },
   "catalog": {
-    "release": "data-2026-11-13",
-    "rows": 1580325,
-    "measured_diameters": 149718,
-    "rejected_rows": 275,
+    "release": "data-2026-12-01",
+    "rows": 1589984,
+    "measured_diameters": 149717,
+    "rejected_rows": 274,
     "sources": [
       {
         "name": "JPL SBDB",
-        "bodies": 1580325
+        "bodies": 1589984
       },
       {
         "name": "SsODNet",
@@ -1516,8 +1568,12 @@
         "bodies": 143015
       },
       {
+        "name": "AKARI",
+        "bodies": 5119
+      },
+      {
         "name": "MP3C",
-        "bodies": 1335052
+        "bodies": 1335053
       }
     ]
   }

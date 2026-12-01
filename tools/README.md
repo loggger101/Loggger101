@@ -214,8 +214,8 @@ have a measured mass, the chart's headline. Counting it needs the whole release,
 done by hand, like the footer's belt: download the latest release's
 `asteroid_catalog.parquet` and run `catalog_profile.py` on it with the release's tag, which
 writes `catalog_profile.json` (each property's counts, and which surveys supplied it;
-`PROPERTIES` there says which columns count), then `coverage.py`, which also writes the
-README's sentence and alt text. `check.py --fresh` turns red when the manifest the weekly
+`PROPERTIES` there says which columns count) and the README's sentence and alt text, then
+`coverage.py`, which redraws the chart. `check.py --fresh` turns red when the manifest the weekly
 refresh reads names a newer release than the JSON counts.
 
 `value.py` draws what spacevalue's price tables say a kilogram is worth at each place they

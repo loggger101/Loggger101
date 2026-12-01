@@ -53,6 +53,12 @@ from safe_write import all_or_nothing, write
 
 ROOT = Path(__file__).resolve().parent.parent
 COUNTS = ROOT / "tools" / "counts.json"
+# git for the throwaway clones here and in refresh_activity.py. A partial clone fetches what
+# it lacks, and after that fetch git starts `maintenance run --auto --detach`, which can
+# still be writing commit-graphs into the clone as the temporary folder is deleted
+# ("Directory not empty"; the weekly run of 30 November 2026). The settings pass down to
+# that fetch.
+GIT = ("git", "-c", "maintenance.auto=false", "-c", "gc.auto=0")
 
 # repo: (link in its README row, private, what it generates, archives or hosts without
 # marking it in .gitattributes)
@@ -399,10 +405,10 @@ def repo_loc(name, excludes):
     with tempfile.TemporaryDirectory() as tmp:
         url = f"https://github.com/loggger101/{name}.git"
         run = lambda *a, **kw: subprocess.run(a, cwd=tmp, check=True, capture_output=True, **kw)
-        run("git", "clone", "--quiet", "--depth", "1", "--filter=blob:none", "--sparse", url, "r")
+        run(*GIT, "clone", "--quiet", "--depth", "1", "--filter=blob:none", "--sparse", url, "r")
         repo = Path(tmp, "r")
         # No -l: asking a partial clone for blob sizes downloads every blob, one at a time.
-        listing = run("git", "-C", "r", "ls-tree", "-r", "-z", "HEAD").stdout.decode("utf-8").split("\0")
+        listing = run(*GIT, "-C", "r", "ls-tree", "-r", "-z", "HEAD").stdout.decode("utf-8").split("\0")
         paths = []
         for entry in filter(None, listing):
             meta, path = entry.split("\t", 1)
@@ -413,7 +419,7 @@ def repo_loc(name, excludes):
         escape = lambda p: "/" + re.sub(r"([\\*?\[!#])", r"\\\1", p)
         wanted = [p for p in paths if PurePosixPath(p).suffix.lower() not in BINARY and not excluded(p, EXCLUDE + excludes)]
         patterns = ["/.gitattributes", *map(escape, wanted)]
-        run("git", "-C", "r", "sparse-checkout", "set", "--no-cone", "--stdin", input="\n".join(patterns).encode())
+        run(*GIT, "-C", "r", "sparse-checkout", "set", "--no-cone", "--stdin", input="\n".join(patterns).encode())
         rules = gitattributes(repo)
         head = lambda p: (repo / p).read_bytes()[:128]
         not_own = TOTAL_EXCLUDE["*"] + TOTAL_EXCLUDE.get(name, [])
