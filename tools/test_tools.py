@@ -139,12 +139,14 @@ stops("README sentence gone", be.update_readme, profile.replace("Left of the das
 # The paper's crossover fits (refresh_counts.py) and what the chart says of them (crossover.py),
 # so a rerun that moves the turn past the snow line, or narrows it, can't leave the old words.
 FIT = lambda a50, width: {"a50": a50, "a50_lo": a50 - 0.02, "a50_hi": a50 + 0.02, "width_10_90": width, "n": 300.0}
-SUMMARY = json.dumps({"catalog": {"taxonomy_tier": 161659}, "snow_line_au": 2.674, "crossover": {"raw": FIT(2.8407, 1.7168), "collapsed, D≥53 km": FIT(2.4724, 1.3763)}})
+SUMMARY = json.dumps({"catalog": {"taxonomy_tier": 161659, "release": "data-2026-09-29c"}, "snow_line_au": 2.674, "crossover": {"raw": FIT(2.8407, 1.7168), "collapsed, D≥53 km": FIT(2.4724, 1.3763)}})
 eq("fits read", rc.crossovers(SUMMARY),
-   {"classified": 161659, "snow_line_au": 2.674, "crossover": [
+   {"classified": 161659, "release": "data-2026-09-29c", "snow_line_au": 2.674, "crossover": [
        {"sample": "raw", "a50": 2.8407, "lo": 2.8207, "hi": 2.8607, "width": 1.7168, "n": 300},
        {"sample": "collapsed, D≥53 km", "a50": 2.4724, "lo": 2.4524, "hi": 2.4924, "width": 1.3763, "n": 300}]})
 stops("fits gone", rc.crossovers, json.dumps({"snow_line_au": 2.674}))
+stops("no pinned release", rc.crossovers, SUMMARY.replace(', "release": "data-2026-09-29c"', ""))
+stops("pin not a data- release", rc.crossovers, SUMMARY.replace("data-2026-09-29c", "v1.8.1"))
 stops("raw not first", rc.crossovers, json.dumps({"snow_line_au": 2.674, "crossover": {"x": FIT(2.4, 1.4), "raw": FIT(2.8, 1.7)}}))
 stops("fit off the belt", rc.crossovers, json.dumps({"snow_line_au": 2.674, "crossover": {"raw": FIT(2.8, 1.7), "y": FIT(7.0, 1.4)}}))
 co = load("crossover")
@@ -355,6 +357,10 @@ eq("plain heading", ck.anchor("Image generators"), "image-generators")
 # Freshness (check.py --fresh): a missed week is flagged, a normal Monday isn't.
 data = json.loads((TOOLS / "counts.json").read_text(encoding="utf-8"))
 oldest = min(dt.date.fromisoformat(d) for d in (data["flybys"]["from"], data["activity"]["as_of"], data["badges"]["as_of"]))
+# Only the dates here: whether the catalog counts made by hand are current depends on what has
+# been released since, and has its own cases below, so a new catalog release can't turn these red.
+hand_counted = ck.check_catalog_counted, ck.check_belt_pinned
+ck.check_catalog_counted = ck.check_belt_pinned = lambda *a, **kw: None
 ck.problems.clear()
 ck.check_fresh(today=oldest + dt.timedelta(days=7), readme="")
 eq("a week on: fresh", ck.problems, [])
@@ -362,6 +368,7 @@ ck.problems.clear()
 ck.check_fresh(today=oldest + dt.timedelta(days=15), readme="")
 eq("two weeks on: all three flagged", len(ck.problems), 3)
 ck.problems.clear()
+ck.check_catalog_counted, ck.check_belt_pinned = hand_counted
 # A dated phrase is fine through its last day and flagged the day after, unless it's gone.
 phrase, last = next(iter(ck.DATED.items()))
 last = dt.date.fromisoformat(last)
@@ -379,6 +386,15 @@ ck.check_catalog_counted("data-2026-11-13", counted="data-2026-11-13")
 eq("coverage counts the latest release", ck.problems, [])
 ck.check_catalog_counted("data-2026-12-04", counted="data-2026-11-13")
 eq("a newer release flagged", ["data-2026-12-04" in p and "catalog_profile.py" in p for p in ck.problems], [True])
+ck.problems.clear()
+# The footer's belt, binned by hand, is flagged once the paper pins another release.
+ck.check_belt_pinned("data-2026-09-29c", binned="asteroid_catalog_data-2026-09-29c")
+eq("belt binned from the paper's release", ck.problems, [])
+ck.check_belt_pinned("data-2026-12-01", binned="asteroid_catalog_data-2026-09-29c")
+eq("a re-pinned paper flagged", ["data-2026-12-01" in p and "belt_profile.py" in p for p in ck.problems], [True])
+ck.problems.clear()
+ck.check_belt_pinned(None, binned="asteroid_catalog_data-2026-09-29c")
+eq("an unknown pin flagged", ["refresh_counts.py" in p for p in ck.problems], [True])
 ck.problems.clear()
 
 # Quoted figures (check.py FACTS): the README holds each phrase; a source that drops its
