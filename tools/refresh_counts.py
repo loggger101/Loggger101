@@ -164,22 +164,27 @@ def research(registry):
 
 
 def crossovers(summary):
-    """The paper's sample and S/C crossover fits, in its order: {classified, snow_line_au,
-    crossover: [{sample, a50, lo, hi, width, n}]}, the raw count first."""
+    """The paper's sample and S/C crossover fits, in its order: {classified, release,
+    snow_line_au, crossover: [{sample, a50, lo, hi, width, n}]}, the raw count first. release
+    is the AsteroidCatalog release the paper pins, which the footer's belt is binned from
+    (check.py --fresh compares them)."""
     try:
         data = json.loads(summary)
         fits = [{"sample": sample, "a50": f["a50"], "lo": f["a50_lo"], "hi": f["a50_hi"],
                  "width": f["width_10_90"], "n": int(f["n"])} for sample, f in data["crossover"].items()]
         snow = float(data["snow_line_au"])
         classified = int(data["catalog"]["taxonomy_tier"])
+        release = data["catalog"]["release"]
     except (ValueError, KeyError, TypeError, AttributeError) as e:
         sys.exit(f"asteroid-belt-gradient's summary.json no longer has its crossover fits in the form expected: {e!r}")
+    if not (isinstance(release, str) and release.startswith("data-")):
+        sys.exit(f"asteroid-belt-gradient's summary.json pins {release!r}, not an AsteroidCatalog data- release")
     if len(fits) < 2 or fits[0]["sample"] != "raw" or not all(1.5 < f["lo"] <= f["a50"] <= f["hi"] < 4 and f["width"] > 0
                                                               for f in fits):
         sys.exit(f"asteroid-belt-gradient's crossover fits don't look right: {fits}")
     if classified < 10_000:
         sys.exit(f"asteroid-belt-gradient's summary.json says {classified} classified asteroids; refusing to publish that")
-    return {"classified": classified, "snow_line_au": snow, "crossover": fits}
+    return {"classified": classified, "release": release, "snow_line_au": snow, "crossover": fits}
 
 
 SPACEVALUE = "https://github.com/loggger101/spacevalue/releases/download"
