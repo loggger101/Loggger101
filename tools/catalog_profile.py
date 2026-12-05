@@ -39,6 +39,8 @@ PROPERTIES = {
     "albedo": ("albedo_provider", "albedo_provider", "albedo_assumed_for_diameter"),
     "family": ("family", None, None),
     "rotation": ("rotation_period_provider", "rotation_period_provider", None),
+    # Gaia DR4 alone: a spin pole fitted together with the shape's axis ratios.
+    "pole": ("gaia_pole_lon_deg", None, None),
     "mass": ("mass_measured", "mass_provider", "estimated_mass_kg"),
     "density": ("density_measured", None, "density_gcm3"),
 }

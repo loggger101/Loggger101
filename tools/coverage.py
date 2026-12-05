@@ -42,6 +42,7 @@ NAMES = {
     "albedo": ("Albedo", "Albedo"),
     "family": ("Collisional family", "Family"),
     "rotation": ("Rotation period", "Rotation"),
+    "pole": ("Spin pole & shape", "Pole & shape"),
     "mass": ("Mass", "Mass"),
     "density": ("Density", "Density"),
 }
