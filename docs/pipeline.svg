@@ -39,7 +39,7 @@
 <text x="40" y="119.8" font-size="17" fill="#b9c6e4">other repos cite</text>
 <rect x="328" y="34" width="224" height="104" rx="10" fill="#13213f" stroke="#2f4a7a" stroke-width="1.5"/>
 <text x="344" y="71.6" font-size="22" font-weight="700" fill="#5ba3dc">AsteroidCatalog</text>
-<text x="344" y="97.7" font-size="17" fill="#b9c6e4">1.59M asteroids,</text>
+<text x="344" y="97.7" font-size="17" fill="#b9c6e4">1.60M asteroids,</text>
 <text x="344" y="119.8" font-size="17" fill="#b9c6e4">frozen releases</text>
 <rect x="24" y="200" width="250" height="104" rx="10" fill="#13213f" stroke="#2f4a7a" stroke-width="1.5"/>
 <text x="40" y="237.6" font-size="22" font-weight="700" fill="#5ba3dc">spacecost</text>
