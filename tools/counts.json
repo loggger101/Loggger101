@@ -1,16 +1,16 @@
 {
-  "sources": 2059,
+  "sources": 2061,
   "skills": 256,
   "skill_categories": 23,
   "loc": {
     "economicspace": 28042,
-    "AsteroidCatalog": 6886,
-    "spacevalue": 4496,
-    "spacecost": 9676,
+    "AsteroidCatalog": 8695,
+    "spacevalue": 4742,
+    "spacecost": 10099,
     "General_Research": 2595,
     "starred-repos": 3864,
     "asteroid-belt-gradient": 3170,
-    "Mars_Terrestrial_GlobalMosaic_GIS-Data": 34827,
+    "Mars_Terrestrial_GlobalMosaic_GIS-Data": 35309,
     "star-spectral-classifier": 2946,
     "drone-target-id": 1509,
     "Satellite-Space-Flight": 34091,
@@ -23,13 +23,13 @@
   },
   "lines": {
     "economicspace": 104895,
-    "AsteroidCatalog": 16573,
-    "spacevalue": 10448,
-    "spacecost": 19832,
-    "General_Research": 95089,
+    "AsteroidCatalog": 21784,
+    "spacevalue": 11539,
+    "spacecost": 20670,
+    "General_Research": 95660,
     "starred-repos": 11530,
     "asteroid-belt-gradient": 6981,
-    "Mars_Terrestrial_GlobalMosaic_GIS-Data": 1688341,
+    "Mars_Terrestrial_GlobalMosaic_GIS-Data": 1689135,
     "star-spectral-classifier": 7333,
     "drone-target-id": 4779,
     "Satellite-Space-Flight": 56617,
@@ -51,16 +51,16 @@
       "PowerShell": 11
     },
     "AsteroidCatalog": {
-      "Python": 6867,
+      "Python": 8676,
       "Shell": 19
     },
     "spacevalue": {
-      "Python": 3888,
+      "Python": 4134,
       "Rust": 589,
       "Shell": 19
     },
     "spacecost": {
-      "Python": 9657,
+      "Python": 10080,
       "Shell": 19
     },
     "General_Research": {
@@ -73,7 +73,7 @@
       "Python": 3170
     },
     "Mars_Terrestrial_GlobalMosaic_GIS-Data": {
-      "Python": 33638,
+      "Python": 34120,
       "HTML": 654,
       "PowerShell": 446,
       "Batchfile": 89
@@ -125,7 +125,7 @@
     }
   },
   "activity": {
-    "as_of": "2026-12-01",
+    "as_of": "2026-12-05",
     "repos": {
       "economicspace": {
         "first": "2026-08-05",
@@ -169,7 +169,7 @@
       },
       "AsteroidCatalog": {
         "first": "2026-09-22",
-        "last": "2026-12-01",
+        "last": "2026-12-03",
         "weeks": {
           "2026-09-21": 16,
           "2026-09-28": 5,
@@ -180,29 +180,29 @@
           "2026-11-02": 2,
           "2026-11-09": 6,
           "2026-11-16": 22,
-          "2026-11-30": 11
+          "2026-11-30": 23
         },
         "recent": [
           [
-            "fd64e5d11637aa32b26d29e589a66fef596ad8fd",
-            "2026-12-01",
-            "A 404 or 410 from a source's address is said in a quiet run"
+            "3ac9f9e847d4be5fc91e12c0b99e393e2e85e225",
+            "2026-12-03",
+            "0.20.0: binary rows describe the system; a measured period outranks a known bound; mass_method column (data contract 1.18.0)"
           ],
           [
-            "01530175c4f5d62e8d4b02984a0a5ee287ea9eb9",
-            "2026-12-01",
-            "0.14.2: a format the fetcher no longer reads is said in a quiet run (data contract unchanged, 1.12.0)"
+            "0c3f4aa302a95f7d8b89498d50e6e5e4c29ce878",
+            "2026-12-03",
+            "CITATIONS: what the binaries' rows describe; point periods beside three bounds"
           ],
           [
-            "5481dfd3a08163c5913792e24f86f370d050e17c",
-            "2026-12-01",
-            "Docs: download sizes as measured; data-2026-12-01 CSV and AKARI joins verified"
+            "90d066f9facd01f0338f7d50f55a14e3ced66989",
+            "2026-12-03",
+            "0.19.0: cited body records for 2018 DT's class, Daphne's 3-sigma mass bar and three lower-limit periods (data contract 1.17.0)"
           ]
         ]
       },
       "spacevalue": {
         "first": "2026-08-05",
-        "last": "2026-12-01",
+        "last": "2026-12-03",
         "weeks": {
           "2026-08-03": 18,
           "2026-08-17": 4,
@@ -218,29 +218,29 @@
           "2026-11-02": 7,
           "2026-11-09": 10,
           "2026-11-16": 23,
-          "2026-11-30": 2
+          "2026-11-30": 14
         },
         "recent": [
           [
-            "f087b29a6a93753d694fa87d7368eaba6d8064bd",
-            "2026-12-01",
-            "0.8.8: manifests name their source commit; bad live quotes skipped (no value moves)"
+            "042414aaae4ae42a795439a9346ff78eb48c2200",
+            "2026-12-03",
+            "Comments: GEO water compatibility sensitivity and cislunar nickel-iron delivered form (rc-1028, rc-1033)"
           ],
           [
-            "c1852ce1401204e1c247ddddc22913cac39e9a8d",
-            "2026-11-20",
-            "0.8.7: spacecost repinned to v0.19.0 (no value moves)"
+            "c9ac62c44ca8f92d3e7a41d045f1ac0e64121a3b",
+            "2026-12-03",
+            "0.10.0 (contract 1.25.0): ammonia ceiling in NH3 mass; in-space allocations and Earth product routes labelled beside their comparators"
           ],
           [
-            "0b5ad79c4e439fd381a736fca111dd0348f95daa",
-            "2026-11-19",
-            "0.8.6: spacevalue build writes a manifest naming what to cite"
+            "a2f3f3be4cb32e555cf854b9db331a0359b71838",
+            "2026-12-03",
+            "0.10.0 (contract 1.24.0): six prices and six world-production ceilings re-pinned to USGS MCS 2026 (2025e)"
           ]
         ]
       },
       "spacecost": {
         "first": "2026-09-07",
-        "last": "2026-11-19",
+        "last": "2026-12-02",
         "weeks": {
           "2026-09-07": 6,
           "2026-09-14": 6,
@@ -252,29 +252,30 @@
           "2026-10-26": 8,
           "2026-11-02": 4,
           "2026-11-09": 7,
-          "2026-11-16": 26
+          "2026-11-16": 26,
+          "2026-11-30": 8
         },
         "recent": [
           [
-            "9f6e0d482a48b27ac9a9c4a8e7492cd7fedde197",
-            "2026-11-19",
-            "0.19.0 (contract 1.28.0): EOS bottle densities, excavation 5.7 Wh/kg plus a handling row, Kuaizhou-11 citation (rc-816, 857-859, 027, 202)"
+            "9780c86d3e3eba2c7beb868d14a68e63f87846e5",
+            "2026-12-02",
+            "0.23.0 (contract 1.31.1): Mars surface chain gets one EDL boundary"
           ],
           [
-            "02d7d55f6cadf207f5db3e29b24e57aa4eb7f268",
-            "2026-11-19",
-            "0.18.9 (contract 1.27.9): NEXT-class mass note cites each figure (rc-865)"
+            "a570bbf203ff89db1538de2a71aaf4c3859f3986",
+            "2026-12-02",
+            "0.22.0 (contract 1.31.0): three propulsion rows move, ~50 notes scoped"
           ],
           [
-            "bf64414febb606ef005f70ea82ca43d64e15bf5d",
-            "2026-11-19",
-            "0.18.8: seven citation and method candidates, contract 1.27.8, no value moved"
+            "08894bebfcf682c4f0968bea821e751c4dec309b",
+            "2026-12-02",
+            "0.21.0 (contract 1.30.0): thirteen General_Research candidates move values"
           ]
         ]
       },
       "General_Research": {
         "first": "2026-09-17",
-        "last": "2026-12-01",
+        "last": "2026-12-03",
         "weeks": {
           "2026-09-14": 42,
           "2026-09-21": 53,
@@ -287,23 +288,23 @@
           "2026-11-09": 17,
           "2026-11-16": 57,
           "2026-11-23": 4,
-          "2026-11-30": 4
+          "2026-11-30": 20
         },
         "recent": [
           [
-            "7d09fd7ef5c90ab84767cd6f73979bbfc8613529",
-            "2026-12-01",
-            "Rounds 1121-1197 (Codex): rc-1039..rc-1104 opened"
+            "d654f3bdb7b5968ec8db0acdc6474a8c5e7382ee",
+            "2026-12-03",
+            "Round 1212: rc-895, rc-903, rc-904 closed as applied in AsteroidCatalog 0.20.0; rc-1014 partly applied"
           ],
           [
-            "96e6fb3afd5dfa62aff19d7e1c233f07307b4d1e",
-            "2026-11-30",
-            "Rounds 1105-1120 (Codex): rc-1022..rc-1038 opened"
+            "cbe0a1cd4e502a974d3f5026ce44d1c00b9bdc84",
+            "2026-12-03",
+            "Round 1211: rc-878 and rc-1023 closed as applied in AsteroidCatalog 0.19.0; six re-checked, still open"
           ],
           [
-            "6787ae2ca4a369ba7771c232ca4a080312522894",
-            "2026-11-25",
-            "Audit cleanup: FINDINGS blocks in round order, checked; DOWNLOADS.md pruned"
+            "649e8bb7f267571f25ca5cf6a53142decb4559cb",
+            "2026-12-03",
+            "Rounds 1208-1210: 41 AsteroidCatalog candidates closed as applied, 9 partly applied"
           ]
         ]
       },
@@ -351,17 +352,17 @@
         },
         "recent": [
           [
-            "5f2434a1c361ff781d9178d25a5c01a35582abed",
+            "70756035be8b980cc448dbaa60a02d752040a1e4",
             "2026-11-29",
             "README: the paper's text is CC BY 4.0; the code stays MIT"
           ],
           [
-            "1d3ed8720cdb5aa8312ea0cdfd59de875af2632e",
+            "0b6634271d4c4f9f5cbddaa1edaacd7bed454931",
             "2026-11-24",
             "Paper: drop the \"Draft version\" line; Figure 3 says only the albedo labels are unused"
           ],
           [
-            "9059f8d5fda6c4b494ae6e71c3007fb92d056ef5",
+            "d90738349df11071f95f1c29c227a1f49480909c",
             "2026-11-16",
             "Paper: state the FU Orionis accretion rate as the source does; keep Data availability on one page"
           ]
@@ -369,7 +370,7 @@
       },
       "Mars_Terrestrial_GlobalMosaic_GIS-Data": {
         "first": "2026-10-06",
-        "last": "2026-11-29",
+        "last": "2026-12-02",
         "weeks": {
           "2026-10-05": 37,
           "2026-10-12": 19,
@@ -378,23 +379,24 @@
           "2026-11-02": 54,
           "2026-11-09": 76,
           "2026-11-16": 21,
-          "2026-11-23": 14
+          "2026-11-23": 14,
+          "2026-11-30": 8
         },
         "recent": [
           [
-            "37658b5bf7a1e451ec193b295b410b1d03b1df54",
-            "2026-11-29",
-            "Deck slide 48 counts four releases; deck, PDF and the final release's copies replaced (KB \u00a769.183)"
+            "25a908086ddab2ce88b0c8db5c9070e5169a4b16",
+            "2026-12-02",
+            "A second sweep: the deck's last part is eleven slides; NEXT-STEPS' status line 66 (KB \u00a769.199)"
           ],
           [
-            "3285f12f22df74d6c711311eecead66f9cf4c594",
-            "2026-11-29",
-            "A last pass after the close: plan row P12 marked done, the handoff points to 'Closed' (KB \u00a769.182)"
+            "118b89fa03594c069fe0967f1255d747658410f6",
+            "2026-12-02",
+            "The final release holds the redesigned deck: backup page and KB \u00a769.199"
           ],
           [
-            "370e7a114d4fe80e837fb4f3aae0e235ba087449",
-            "2026-11-29",
-            "The project closed: tag final-2026-11-29, CITATION.cff at that version, the plan closed (KB \u00a769.181)"
+            "0f23bbc3544f9d0545a6d5ddce27c0c4396aa88d",
+            "2026-12-02",
+            "KB \u00a769.199: the drive's sync result"
           ]
         ]
       },
@@ -759,88 +761,104 @@
     }
   ],
   "flybys": {
-    "from": "2026-12-01",
-    "to": "2026-12-08",
+    "from": "2026-12-05",
+    "to": "2026-12-12",
     "source": "NASA/JPL SBDB Close Approach Data API",
     "rows": [
       {
-        "des": "2026 WZ4",
-        "time": "2026-Dec-04 23:00",
-        "dist_au": 0.00130568155669019,
-        "v_kms": 12.1461059802814,
-        "h": 27.133,
+        "des": "2026 XF1",
+        "time": "2026-Dec-07 03:36",
+        "dist_au": 0.00130607567762583,
+        "v_kms": 10.4344941763423,
+        "h": 28.487,
         "diameter_km": null
       },
       {
-        "des": "2019 XF2",
-        "time": "2026-Dec-04 00:35",
-        "dist_au": 0.00795386356544704,
-        "v_kms": 10.2034308257869,
-        "h": 27.1,
+        "des": "2026 XH",
+        "time": "2026-Dec-06 13:29",
+        "dist_au": 0.00754154031467485,
+        "v_kms": 8.88951003007549,
+        "h": 26.811,
         "diameter_km": null
       },
       {
-        "des": "2026 WN5",
-        "time": "2026-Dec-04 08:28",
-        "dist_au": 0.00907803394857586,
-        "v_kms": 6.85033733550768,
-        "h": 28.997,
+        "des": "2026 XP",
+        "time": "2026-Dec-10 19:31",
+        "dist_au": 0.0118295793097987,
+        "v_kms": 11.9779717085902,
+        "h": 25.313,
         "diameter_km": null
       },
       {
-        "des": "2026 WY4",
-        "time": "2026-Dec-03 17:17",
-        "dist_au": 0.00984802153759986,
-        "v_kms": 11.829513742417,
-        "h": 27.491,
-        "diameter_km": null
-      },
-      {
-        "des": "2026 WJ5",
-        "time": "2026-Dec-04 06:15",
-        "dist_au": 0.0114512343022151,
-        "v_kms": 7.96969169873104,
-        "h": 27.46,
-        "diameter_km": null
-      },
-      {
-        "des": "2026 WK1",
-        "time": "2026-Dec-03 12:43",
-        "dist_au": 0.0135509316296417,
-        "v_kms": 6.29531999637831,
-        "h": 25.848,
-        "diameter_km": null
-      },
-      {
-        "des": "2026 WA5",
-        "time": "2026-Dec-03 22:44",
-        "dist_au": 0.0157859922575182,
-        "v_kms": 7.99987441545985,
-        "h": 28.206,
+        "des": "2026 XK",
+        "time": "2026-Dec-06 14:14",
+        "dist_au": 0.016337182329801,
+        "v_kms": 5.51058397616025,
+        "h": 27.784,
         "diameter_km": null
       },
       {
         "des": "2026 WN4",
         "time": "2026-Dec-05 07:56",
-        "dist_au": 0.0170833908703222,
-        "v_kms": 6.54327812476597,
-        "h": 27.103,
+        "dist_au": 0.0171784243560228,
+        "v_kms": 6.5782808581746,
+        "h": 27.114,
         "diameter_km": null
       },
       {
-        "des": "2026 WK4",
-        "time": "2026-Dec-01 18:05",
-        "dist_au": 0.01914191405763,
-        "v_kms": 14.5004775191548,
-        "h": 26.261,
+        "des": "2026 WB4",
+        "time": "2026-Dec-11 16:01",
+        "dist_au": 0.0190973698372769,
+        "v_kms": 3.10106456476987,
+        "h": 26.807,
         "diameter_km": null
       },
       {
-        "des": "2026 XB",
-        "time": "2026-Dec-01 16:36",
-        "dist_au": 0.0277976801562789,
-        "v_kms": 10.5304898376734,
-        "h": 25.54,
+        "des": "2026 XV",
+        "time": "2026-Dec-07 09:30",
+        "dist_au": 0.0198801088249304,
+        "v_kms": 7.5739071108897,
+        "h": 25.658,
+        "diameter_km": null
+      },
+      {
+        "des": "2026 XH1",
+        "time": "2026-Dec-05 16:19",
+        "dist_au": 0.0252231221082602,
+        "v_kms": 5.99110501578363,
+        "h": 26.447,
+        "diameter_km": null
+      },
+      {
+        "des": "2026 WG",
+        "time": "2026-Dec-08 03:32",
+        "dist_au": 0.0294316569928916,
+        "v_kms": 6.25146190698964,
+        "h": 25.225,
+        "diameter_km": null
+      },
+      {
+        "des": "2026 WQ4",
+        "time": "2026-Dec-10 01:44",
+        "dist_au": 0.0303988577916378,
+        "v_kms": 13.8980361712504,
+        "h": 25.015,
+        "diameter_km": null
+      },
+      {
+        "des": "2016 NV",
+        "time": "2026-Dec-08 18:43",
+        "dist_au": 0.036618263018656,
+        "v_kms": 10.4160214495306,
+        "h": 19.86,
+        "diameter_km": null
+      },
+      {
+        "des": "2020 XC3",
+        "time": "2026-Dec-08 00:44",
+        "dist_au": 0.0371476991191766,
+        "v_kms": 14.2984368957449,
+        "h": 22.55,
         "diameter_km": null
       },
       {
@@ -853,7 +871,7 @@
       }
     ]
   },
-  "catalog_rows": 1589984,
+  "catalog_rows": 1596882,
   "belt": {
     "classified": 161659,
     "release": "data-2026-09-29c",
@@ -906,7 +924,7 @@
     {
       "domain": "02_composition_value",
       "tiers": [
-        98,
+        99,
         15,
         14,
         117
@@ -1023,7 +1041,7 @@
     {
       "domain": "15_inspace_demand_market_absorption",
       "tiers": [
-        32,
+        33,
         43,
         14,
         111
@@ -1166,17 +1184,17 @@
     }
   ],
   "badges": {
-    "as_of": "2026-12-01"
+    "as_of": "2026-12-05"
   },
   "value": {
-    "release": "prices-2026-11-20",
+    "release": "prices-2026-12-02",
     "rows": [
       {
         "dest": "earth_surface",
         "prices": {
           "water": 0.001,
           "iron": 0.319,
-          "platinum": 55087.1
+          "platinum": 41628.8
         },
         "routes": {
           "water": "sold",
@@ -1189,7 +1207,7 @@
         "prices": {
           "water": 2351.96,
           "iron": 1558.4,
-          "platinum": 29717.1
+          "platinum": 16258.8
         },
         "routes": {
           "water": "used",
@@ -1202,7 +1220,7 @@
         "prices": {
           "water": 3931.71,
           "iron": 545.164,
-          "platinum": 30255.4
+          "platinum": 16797.1
         },
         "routes": {
           "water": "used",
@@ -1215,7 +1233,7 @@
         "prices": {
           "water": 6566.58,
           "iron": 1039.2,
-          "platinum": 21352.1
+          "platinum": 7893.79
         },
         "routes": {
           "water": "used",
@@ -1228,7 +1246,7 @@
         "prices": {
           "water": 7033.5,
           "iron": 4835.48,
-          "platinum": 27925.7
+          "platinum": 14467.4
         },
         "routes": {
           "water": "used",
@@ -1241,7 +1259,7 @@
         "prices": {
           "water": 28733.1,
           "iron": 21472.0,
-          "platinum": 11556.5
+          "platinum": 0.0
         },
         "routes": {
           "water": "used",
@@ -1254,7 +1272,7 @@
         "prices": {
           "water": 8951.1,
           "iron": 6177.8,
-          "platinum": 25264.2
+          "platinum": 11805.9
         },
         "routes": {
           "water": "used",
@@ -1278,7 +1296,7 @@
     ]
   },
   "launch": {
-    "version": "0.19.0",
+    "version": "0.23.0",
     "rows": [
       {
         "name": "New Glenn",
@@ -1455,9 +1473,9 @@
         "country": "USA",
         "reusable": false,
         "basis": "published",
-        "usd_per_kg": 15728,
-        "low": 14563,
-        "high": 17087,
+        "usd_per_kg": 18447,
+        "low": 18447,
+        "high": 18447,
         "payload_kg": 1030
       },
       {
@@ -1551,14 +1569,14 @@
     ]
   },
   "catalog": {
-    "release": "data-2026-12-01",
-    "rows": 1589984,
+    "release": "data-2026-12-03",
+    "rows": 1596882,
     "measured_diameters": 149717,
-    "rejected_rows": 274,
+    "rejected_rows": 275,
     "sources": [
       {
         "name": "JPL SBDB",
-        "bodies": 1589984
+        "bodies": 1596882
       },
       {
         "name": "SsODNet",
@@ -1575,6 +1593,10 @@
       {
         "name": "MP3C",
         "bodies": 1335053
+      },
+      {
+        "name": "Gaia DR4",
+        "bodies": 180513
       }
     ]
   }

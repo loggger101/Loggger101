@@ -40,6 +40,7 @@ SUPPLIES = {
     "MP3C": "sizes, albedos, collisional families and proper elements",
     "NEOWISE": "thermal-infrared sizes and albedos",
     "AKARI": "mid-infrared sizes and albedos from a second spacecraft",
+    "Gaia DR4": "spin periods, poles and shapes, and placeholder spectral classes",
 }
 
 
