@@ -1,20 +1,20 @@
 {
- "release": "data-2026-12-01",
- "rows": 1589984,
+ "release": "data-2026-12-03",
+ "rows": 1596882,
  "properties": {
   "orbit": {
-   "measured": 1589984,
+   "measured": 1596882,
    "estimated": null,
    "providers": {
-    "JPL SBDB": 1589983,
+    "JPL SBDB": 1596881,
     "SsODNet": 1
    }
   },
   "brightness": {
-   "measured": 1589978,
+   "measured": 1596876,
    "estimated": null,
    "providers": {
-    "JPL SBDB": 1589520,
+    "JPL SBDB": 1596418,
     "SsODNet": 228,
     "NEOWISE": 187,
     "MP3C": 43
@@ -27,12 +27,12 @@
   },
   "taxonomy": {
    "measured": 171109,
-   "estimated": 1418875,
+   "estimated": 1425773,
    "providers": {}
   },
   "diameter": {
    "measured": 149717,
-   "estimated": 1440267,
+   "estimated": 1447165,
    "providers": {
     "JPL SBDB": 139146,
     "SsODNet": 10418,
@@ -43,7 +43,7 @@
   },
   "albedo": {
    "measured": 149695,
-   "estimated": 1440219,
+   "estimated": 1447117,
    "providers": {
     "JPL SBDB": 138415,
     "SsODNet": 11151,
@@ -58,16 +58,22 @@
    "providers": {}
   },
   "rotation": {
-   "measured": 46159,
+   "measured": 62248,
    "estimated": null,
    "providers": {
     "JPL SBDB": 34563,
+    "Gaia DR4": 16089,
     "SsODNet": 11596
    }
   },
+  "pole": {
+   "measured": 30669,
+   "estimated": null,
+   "providers": {}
+  },
   "mass": {
    "measured": 524,
-   "estimated": 1589456,
+   "estimated": 1596354,
    "providers": {
     "SsODNet": 512,
     "MP3C": 11,
@@ -76,7 +82,7 @@
   },
   "density": {
    "measured": 508,
-   "estimated": 1589472,
+   "estimated": 1596370,
    "providers": {}
   }
  }

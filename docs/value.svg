@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 591" width="1200" height="591" role="img" aria-label="What a kilogram of asteroid material is worth at each place spacevalue prices it, from its prices-2026-11-20 tables: Earth surface water $0.001, iron $0.32, platinum $55,087; LEO water $2,352, iron $1,558, platinum $29,717 flown home; GTO water $3,932, iron $545, platinum $30,255 flown home; GEO water $6,567, iron $1,039, platinum $21,352 flown home; Cislunar water $7,034, iron $4,835, platinum $27,926 flown home; Lunar surface water $28,733, iron $21,472, platinum $11,556 flown home; Mars orbit water $8,951, iron $6,178, platinum $25,264 flown home; Mars surface water $46,374, iron $74,293, platinum $0 flown home.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 591" width="1200" height="591" role="img" aria-label="What a kilogram of asteroid material is worth at each place spacevalue prices it, from its prices-2026-12-02 tables: Earth surface water $0.001, iron $0.32, platinum $41,629; LEO water $2,352, iron $1,558, platinum $16,259 flown home; GTO water $3,932, iron $545, platinum $16,797 flown home; GEO water $6,567, iron $1,039, platinum $7,894 flown home; Cislunar water $7,034, iron $4,835, platinum $14,467 flown home; Lunar surface water $28,733, iron $21,472, platinum $0 flown home; Mars orbit water $8,951, iron $6,178, platinum $11,806 flown home; Mars surface water $46,374, iron $74,293, platinum $0 flown home.">
 <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1020"/><stop offset="0.6" stop-color="#0f1e3d"/><stop offset="1" stop-color="#112650"/></linearGradient></defs>
 <style>
   .tw { animation: tw 4s ease-in-out infinite; }
@@ -14,7 +14,7 @@
 <g font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">
 <text x="40" y="81.6" font-size="52" font-weight="700" fill="#5ba3dc">$46,374</text>
 <text x="40" y="110.1" font-size="19" fill="#dbe3f5">a kilogram of water on the surface of Mars, against $0.001 on Earth</text>
-<text x="40" y="131.0" font-size="16.7" fill="#7d8fb3">From spacevalue's prices-2026-11-20 tables, one row for each place it prices.</text>
+<text x="40" y="131.0" font-size="16.7" fill="#7d8fb3">From spacevalue's prices-2026-12-02 tables, one row for each place it prices.</text>
 <text x="936.0" y="151.1" font-size="16.7" fill="#7d8fb3">worth most</text>
 <line x1="223.3" y1="485.1" x2="223.3" y2="491.1" stroke="#7d8fb3" stroke-width="1.2"/>
 <text x="223.3" y="512.0" text-anchor="middle" font-size="16.7" fill="#7d8fb3">$0</text>
@@ -42,49 +42,49 @@
 <line x1="259.4" y1="181.1" x2="909.4" y2="181.1" stroke="#2a3b63" stroke-width="1"/>
 <rect x="465.5" y="174.6" width="12.9" height="12.9" fill="#d4743c" stroke="#0f1e3d" stroke-width="2"/>
 <circle cx="288.5" cy="181.1" r="7.6" fill="#4892dc" stroke="#0f1e3d" stroke-width="2"/>
-<rect x="849.3" y="174.9" width="12.3" height="12.3" fill="#d45fb0" stroke="#0f1e3d" stroke-width="2" transform="rotate(45 855.5 181.1)"/>
-<text x="936.0" y="187.8" font-size="17.1" fill="#dbe3f5">platinum $55,087</text>
+<rect x="840.4" y="174.9" width="12.3" height="12.3" fill="#d45fb0" stroke="#0f1e3d" stroke-width="2" transform="rotate(45 846.6 181.1)"/>
+<text x="936.0" y="187.8" font-size="17.1" fill="#dbe3f5">platinum $41,629</text>
 <text x="40" y="227.8" font-size="19" fill="#b9c6e4">LEO</text>
 <line x1="259.4" y1="221.1" x2="909.4" y2="221.1" stroke="#2a3b63" stroke-width="1"/>
 <g class="slide" style="--from:-270.2px;animation-delay:0.30s"><rect x="735.6" y="214.6" width="12.9" height="12.9" fill="#d4743c" stroke="#0f1e3d" stroke-width="2"/></g>
 <g class="slide" style="--from:-466.6px;animation-delay:0.30s"><circle cx="755.2" cy="221.1" r="7.6" fill="#4892dc" stroke="#0f1e3d" stroke-width="2"/></g>
-<g class="slide" style="--from:19.6px;animation-delay:0.30s"><rect x="829.7" y="214.9" width="12.3" height="12.3" fill="#0f1e3d" stroke="#d45fb0" stroke-width="2.4" transform="rotate(45 835.9 221.1)"/></g>
-<text x="936.0" y="227.8" font-size="17.1" fill="#dbe3f5">platinum $29,717</text>
+<g class="slide" style="--from:29.9px;animation-delay:0.30s"><rect x="810.5" y="214.9" width="12.3" height="12.3" fill="#0f1e3d" stroke="#d45fb0" stroke-width="2.4" transform="rotate(45 816.7 221.1)"/></g>
+<text x="936.0" y="227.8" font-size="17.1" fill="#dbe3f5">platinum $16,259</text>
 <text x="40" y="267.8" font-size="19" fill="#b9c6e4">GTO</text>
 <line x1="259.4" y1="261.1" x2="909.4" y2="261.1" stroke="#2a3b63" stroke-width="1"/>
 <g class="slide" style="--from:-236.8px;animation-delay:0.40s"><rect x="702.2" y="254.6" width="12.9" height="12.9" fill="#d4743c" stroke="#0f1e3d" stroke-width="2"/></g>
 <g class="slide" style="--from:-483.0px;animation-delay:0.40s"><circle cx="771.5" cy="261.1" r="7.6" fill="#4892dc" stroke="#0f1e3d" stroke-width="2"/></g>
-<g class="slide" style="--from:19.1px;animation-delay:0.40s"><rect x="830.3" y="254.9" width="12.3" height="12.3" fill="#0f1e3d" stroke="#d45fb0" stroke-width="2.4" transform="rotate(45 836.4 261.1)"/></g>
-<text x="936.0" y="267.8" font-size="17.1" fill="#dbe3f5">platinum $30,255</text>
+<g class="slide" style="--from:28.9px;animation-delay:0.40s"><rect x="811.6" y="254.9" width="12.3" height="12.3" fill="#0f1e3d" stroke="#d45fb0" stroke-width="2.4" transform="rotate(45 817.7 261.1)"/></g>
+<text x="936.0" y="267.8" font-size="17.1" fill="#dbe3f5">platinum $16,797</text>
 <text x="40" y="307.8" font-size="19" fill="#b9c6e4">GEO</text>
 <line x1="259.4" y1="301.1" x2="909.4" y2="301.1" stroke="#2a3b63" stroke-width="1"/>
 <g class="slide" style="--from:-257.3px;animation-delay:0.50s"><rect x="722.7" y="294.6" width="12.9" height="12.9" fill="#d4743c" stroke="#0f1e3d" stroke-width="2"/></g>
 <g class="slide" style="--from:-499.3px;animation-delay:0.50s"><circle cx="787.8" cy="301.1" r="7.6" fill="#4892dc" stroke="#0f1e3d" stroke-width="2"/></g>
-<g class="slide" style="--from:30.1px;animation-delay:0.50s"><rect x="819.2" y="294.9" width="12.3" height="12.3" fill="#0f1e3d" stroke="#d45fb0" stroke-width="2.4" transform="rotate(45 825.3 301.1)"/></g>
-<text x="936.0" y="307.8" font-size="17.1" fill="#dbe3f5">platinum $21,352</text>
+<g class="slide" style="--from:52.9px;animation-delay:0.50s"><rect x="787.5" y="294.9" width="12.3" height="12.3" fill="#0f1e3d" stroke="#d45fb0" stroke-width="2.4" transform="rotate(45 793.7 301.1)"/></g>
+<text x="936.0" y="307.8" font-size="17.1" fill="#dbe3f5">platinum $7,894</text>
 <text x="40" y="347.8" font-size="19" fill="#b9c6e4">Cislunar</text>
 <line x1="259.4" y1="341.1" x2="909.4" y2="341.1" stroke="#2a3b63" stroke-width="1"/>
 <g class="slide" style="--from:-306.2px;animation-delay:0.60s"><rect x="771.6" y="334.6" width="12.9" height="12.9" fill="#d4743c" stroke="#0f1e3d" stroke-width="2"/></g>
 <g class="slide" style="--from:-501.5px;animation-delay:0.60s"><circle cx="790.0" cy="341.1" r="7.6" fill="#4892dc" stroke="#0f1e3d" stroke-width="2"/></g>
-<g class="slide" style="--from:21.6px;animation-delay:0.60s"><rect x="827.7" y="334.9" width="12.3" height="12.3" fill="#0f1e3d" stroke="#d45fb0" stroke-width="2.4" transform="rotate(45 833.9 341.1)"/></g>
-<text x="936.0" y="347.8" font-size="17.1" fill="#dbe3f5">platinum $27,926</text>
+<g class="slide" style="--from:33.6px;animation-delay:0.60s"><rect x="806.8" y="334.9" width="12.3" height="12.3" fill="#0f1e3d" stroke="#d45fb0" stroke-width="2.4" transform="rotate(45 813.0 341.1)"/></g>
+<text x="936.0" y="347.8" font-size="17.1" fill="#dbe3f5">platinum $14,467</text>
 <text x="40" y="387.8" font-size="19" fill="#b9c6e4">Lunar surface</text>
 <line x1="259.4" y1="381.1" x2="909.4" y2="381.1" stroke="#2a3b63" stroke-width="1"/>
 <g class="slide" style="--from:-353.6px;animation-delay:0.70s"><rect x="819.1" y="374.6" width="12.9" height="12.9" fill="#d4743c" stroke="#0f1e3d" stroke-width="2"/></g>
 <g class="slide" style="--from:-546.2px;animation-delay:0.70s"><circle cx="834.8" cy="381.1" r="7.6" fill="#4892dc" stroke="#0f1e3d" stroke-width="2"/></g>
-<g class="slide" style="--from:49.7px;animation-delay:0.70s"><rect x="799.7" y="374.9" width="12.3" height="12.3" fill="#0f1e3d" stroke="#d45fb0" stroke-width="2.4" transform="rotate(45 805.8 381.1)"/></g>
+<g class="slide" style="--from:623.3px;animation-delay:0.70s"><rect x="217.1" y="374.9" width="12.3" height="12.3" fill="#0f1e3d" stroke="#d45fb0" stroke-width="2.4" transform="rotate(45 223.3 381.1)"/></g>
 <text x="936.0" y="387.8" font-size="17.1" fill="#dbe3f5">water $28,733</text>
 <text x="40" y="427.8" font-size="19" fill="#b9c6e4">Mars orbit</text>
 <line x1="259.4" y1="421.1" x2="909.4" y2="421.1" stroke="#2a3b63" stroke-width="1"/>
 <g class="slide" style="--from:-314.0px;animation-delay:0.80s"><rect x="779.4" y="414.6" width="12.9" height="12.9" fill="#d4743c" stroke="#0f1e3d" stroke-width="2"/></g>
 <g class="slide" style="--from:-509.1px;animation-delay:0.80s"><circle cx="797.7" cy="421.1" r="7.6" fill="#4892dc" stroke="#0f1e3d" stroke-width="2"/></g>
-<g class="slide" style="--from:24.8px;animation-delay:0.80s"><rect x="824.5" y="414.9" width="12.3" height="12.3" fill="#0f1e3d" stroke="#d45fb0" stroke-width="2.4" transform="rotate(45 830.7 421.1)"/></g>
-<text x="936.0" y="427.8" font-size="17.1" fill="#dbe3f5">platinum $25,264</text>
+<g class="slide" style="--from:40.1px;animation-delay:0.80s"><rect x="800.3" y="414.9" width="12.3" height="12.3" fill="#0f1e3d" stroke="#d45fb0" stroke-width="2.4" transform="rotate(45 806.5 421.1)"/></g>
+<text x="936.0" y="427.8" font-size="17.1" fill="#dbe3f5">platinum $11,806</text>
 <text x="40" y="467.8" font-size="19" fill="#b9c6e4">Mars surface</text>
 <line x1="259.4" y1="461.1" x2="909.4" y2="461.1" stroke="#2a3b63" stroke-width="1"/>
 <g class="slide" style="--from:-393.1px;animation-delay:0.90s"><rect x="858.5" y="454.6" width="12.9" height="12.9" fill="#d4743c" stroke="#0f1e3d" stroke-width="2"/></g>
 <g class="slide" style="--from:-561.5px;animation-delay:0.90s"><circle cx="850.0" cy="461.1" r="7.6" fill="#4892dc" stroke="#0f1e3d" stroke-width="2"/></g>
-<g class="slide" style="--from:632.2px;animation-delay:0.90s"><rect x="217.1" y="454.9" width="12.3" height="12.3" fill="#0f1e3d" stroke="#d45fb0" stroke-width="2.4" transform="rotate(45 223.3 461.1)"/></g>
+<g class="slide" style="--from:623.3px;animation-delay:0.90s"><rect x="217.1" y="454.9" width="12.3" height="12.3" fill="#0f1e3d" stroke="#d45fb0" stroke-width="2.4" transform="rotate(45 223.3 461.1)"/></g>
 <text x="936.0" y="467.8" font-size="17.1" fill="#dbe3f5">iron $74,293</text>
 <circle cx="47.6" cy="540.5" r="7.6" fill="#4892dc" stroke="#0f1e3d" stroke-width="2"/>
 <text x="62.8" y="546.2" font-size="16.7" fill="#7d8fb3">water</text>
