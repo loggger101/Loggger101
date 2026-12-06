@@ -36,7 +36,7 @@ ACTIVITY = json.loads((Path(__file__).parent / "counts.json").read_text(encoding
 # The README's sections, in its order, and the repos in each.
 SECTIONS = {
     "Space economics": ["economicspace", "AsteroidCatalog", "spacevalue", "spacecost", "General_Research", "starred-repos"],
-    "Planetary science": ["asteroid-belt-gradient", "Mars_Terrestrial_GlobalMosaic_GIS-Data"],
+    "Planetary science": ["asteroid-belt-gradient", "Mars_Terrestrial_GlobalMosaic_GIS-Data", "The-Mars-Papers"],
     "Deep learning": ["star-spectral-classifier", "drone-target-id"],
     "Simulation": ["Satellite-Space-Flight"],
     "Rare-disease work": ["aspirecures", "SistersHopeFoundation"],
