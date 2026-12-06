@@ -26,7 +26,8 @@ TeX, data, config and logs. It leaves out:
   EXCLUDE, linguist-generated and linguist-vendored; linguist-documentation still counts);
 - TOTAL_EXCLUDE: other people's text (licences, a downloaded survey table, the AAS LaTeX
   template, fetched paper abstracts) and machine output (ArcGIS metadata, generated
-  sitemaps and feeds, lock files).
+  sitemaps and feeds, lock files), and the Mars report The Mars Papers keeps a frozen copy
+  of, which the coursework repo already counts.
 Identical files count once.
 
 Writes tools/counts.json ("loc", "lines", and "languages": each repo's lines of code split
@@ -71,6 +72,7 @@ REPOS = {
     "starred-repos": ("https://github.com/loggger101/starred-repos", False, []),
     "asteroid-belt-gradient": ("https://github.com/loggger101/asteroid-belt-gradient", False, []),
     "Mars_Terrestrial_GlobalMosaic_GIS-Data": ("https://github.com/loggger101/Mars_Terrestrial_GlobalMosaic_GIS-Data", False, []),
+    "The-Mars-Papers": ("https://github.com/loggger101/The-Mars-Papers", False, []),
     "star-spectral-classifier": ("https://github.com/loggger101/star-spectral-classifier", False, []),
     "drone-target-id": ("https://github.com/loggger101/drone-target-id", False, []),
     "Satellite-Space-Flight": ("https://github.com/loggger101/Satellite-Space-Flight", False, []),
@@ -85,7 +87,8 @@ REPOS = {
     "SistersHopeFoundation": ("https://www.sistershopefoundation.org", True, ["archive/*", "content/*", "*.html", "!templates/*"]),
 }
 # The name a repo's README row shows, where it isn't the repo's own (the panels use it).
-README_NAMES = {"Mars_Terrestrial_GlobalMosaic_GIS-Data": "Mars Global Mosaic", "aspirecures": "AspireCURES",
+README_NAMES = {"Mars_Terrestrial_GlobalMosaic_GIS-Data": "Mars Global Mosaic", "The-Mars-Papers": "The Mars Papers",
+                "aspirecures": "AspireCURES",
                 "SistersHopeFoundation": "Sisters Hope Foundation"}
 # Patterns match the whole path (fnmatch's * crosses "/"); a "!" pattern keeps what it matches.
 EXCLUDE = ["*node_modules/*", "*vendor/*", "*third_party/*", "*.min.js", "*.min.css"]
@@ -104,6 +107,9 @@ TOTAL_EXCLUDE = {
     # Plus the PDS label that came with a downloaded Mars mosaic.
     "Mars_Terrestrial_GlobalMosaic_GIS-Data": ["*/LabeledObjects/*", "*.aux.xml", "*.tif.xml", "*.tfw",
                                                "*/GpMessages/*", "*/aprx_live/*", "*.gdb/*", "*.lbl"],
+    # source/ is a byte-exact copy of the coursework repo's report (its TeX, bibliography and
+    # .bbl), counted there; only its README is this repo's own.
+    "The-Mars-Papers": ["source/*", "!source/README.md"],
     # Natural Earth coastlines.
     "Satellite-Space-Flight": ["assets/coastlines.json"],
     # The weekly research feed's output (paper titles and abstracts fetched from PubMed and
