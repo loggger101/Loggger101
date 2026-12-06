@@ -295,7 +295,8 @@ TeX, data, config and logs. Binary files don't count, nor does anything lines of
 out for being built, archived, hosted or vendored (notebooks marked documentation do count).
 `TOTAL_EXCLUDE` in `loc.py` lists the rest that's left out, with the reason beside each:
 other people's text (licences, a downloaded SDSS table, the AAS LaTeX template, fetched
-paper abstracts) and machine output (ArcGIS metadata, generated sitemaps and feeds, lock files).
+paper abstracts), machine output (ArcGIS metadata, generated sitemaps and feeds, lock files),
+and the frozen copy of the Mars report The Mars Papers keeps, which the coursework repo counts.
 
 Hermes_Skills has no count, because many of its skills were ported from other repos. The
 workflow runs `loc.py` with `--public-only`, since its token can't clone aspirecures or

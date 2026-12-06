@@ -11,6 +11,7 @@
     "starred-repos": 3864,
     "asteroid-belt-gradient": 3170,
     "Mars_Terrestrial_GlobalMosaic_GIS-Data": 36704,
+    "The-Mars-Papers": 635,
     "star-spectral-classifier": 2946,
     "drone-target-id": 1509,
     "Satellite-Space-Flight": 34091,
@@ -30,6 +31,7 @@
     "starred-repos": 11530,
     "asteroid-belt-gradient": 6981,
     "Mars_Terrestrial_GlobalMosaic_GIS-Data": 1691132,
+    "The-Mars-Papers": 4886,
     "star-spectral-classifier": 7333,
     "drone-target-id": 4779,
     "Satellite-Space-Flight": 56617,
@@ -77,6 +79,9 @@
       "HTML": 654,
       "PowerShell": 446,
       "Batchfile": 89
+    },
+    "The-Mars-Papers": {
+      "Python": 635
     },
     "star-spectral-classifier": {
       "Python": 2946
@@ -397,6 +402,30 @@
             "919d0a219f411b490b486a6982c53b0f1096782e",
             "2026-12-05",
             "The deck, passes of 12-04 and 12-05: every chart and legend drawn as slide shapes and text, the prospectus's questions added (KB \u00a769.200\u2013\u00a769.210)"
+          ]
+        ]
+      },
+      "The-Mars-Papers": {
+        "first": "2026-12-05",
+        "last": "2026-12-05",
+        "weeks": {
+          "2026-11-30": 8
+        },
+        "recent": [
+          [
+            "758b42f756c39f5573f1bde3c1cec89ba9e35faa",
+            "2026-12-05",
+            "Paper II condensation, step 1: what belongs to Papers I and III leaves Paper II (#12)"
+          ],
+          [
+            "e78966b576e6d4eed6bc2d30f9a8e0cc888c14ca",
+            "2026-12-05",
+            "Paper II's appendices move to a supplement; Paper III gets its own predictions appendix (#11)"
+          ],
+          [
+            "295160b08eaeba4e43c233f7c1d2967c94d216a1",
+            "2026-12-05",
+            "Paper III: crater, closed-depression and channel detection split out of Paper II (#10)"
           ]
         ]
       },

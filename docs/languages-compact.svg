@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 504" width="680" height="504" role="img" aria-label="163,905 lines of code in 12 languages: Python 131,262 (80.1%), MATLAB 8,572 (5.2%), Perl 6,705 (4.1%), JavaScript 5,453 (3.3%), HTML 4,686 (2.9%), Rust 2,809 (1.7%), CSS, Shell, PowerShell, Batchfile, VBScript and Dockerfile 4,418 (2.7%).">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 504" width="680" height="504" role="img" aria-label="164,540 lines of code in 12 languages: Python 131,897 (80.2%), MATLAB 8,572 (5.2%), Perl 6,705 (4.1%), JavaScript 5,453 (3.3%), HTML 4,686 (2.8%), Rust 2,809 (1.7%), CSS, Shell, PowerShell, Batchfile, VBScript and Dockerfile 4,418 (2.7%).">
 <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1020"/><stop offset="0.6" stop-color="#0f1e3d"/><stop offset="1" stop-color="#112650"/></linearGradient></defs>
 <style>
   .tw { animation: tw 4s ease-in-out infinite; }
@@ -14,14 +14,14 @@
 <circle class="tw" cx="181.9" cy="431.9" r="1.1" fill="#dbe7ff" style="animation-delay:-0.90s;animation-duration:4.59s"/><circle class="tw" cx="460.8" cy="287.6" r="1.1" fill="#dbe7ff" style="animation-delay:-2.44s;animation-duration:3.72s"/>
 
 <g font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">
-<text x="44" y="92.0" font-size="60" font-weight="700" fill="#5ba3dc">163,905</text>
+<text x="44" y="92.0" font-size="60" font-weight="700" fill="#5ba3dc">164,540</text>
 <text x="44" y="129.5" font-size="25" fill="#dbe3f5">lines of code in 12 languages</text>
 <text x="44" y="180.1" font-size="25" fill="#b9c6e4">Python</text>
 <rect x="234" y="164.6" width="200" height="15.0" rx="7.5" fill="#13213f"/>
 <rect class="grow" x="234" y="164.6" width="200.0" height="15.0" rx="7.5" fill="#5ba3dc" style="animation-delay:0.20s"/>
 <g class="fade" style="animation-delay:0.20s">
-<text x="544.0" y="180.1" text-anchor="end" font-size="25" fill="#dbe3f5">131,262</text>
-<text x="559.0" y="180.1" font-size="25" fill="#7d8fb3">80.1%</text>
+<text x="544.0" y="180.1" text-anchor="end" font-size="25" fill="#dbe3f5">131,897</text>
+<text x="559.0" y="180.1" font-size="25" fill="#7d8fb3">80.2%</text>
 </g>
 <text x="44" y="226.1" font-size="25" fill="#b9c6e4">MATLAB</text>
 <rect x="234" y="210.6" width="200" height="15.0" rx="7.5" fill="#13213f"/>
@@ -49,7 +49,7 @@
 <rect class="grow" x="234" y="348.6" width="15.0" height="15.0" rx="7.5" fill="#5ba3dc" style="animation-delay:0.68s"/>
 <g class="fade" style="animation-delay:0.68s">
 <text x="544.0" y="364.1" text-anchor="end" font-size="25" fill="#dbe3f5">4,686</text>
-<text x="559.0" y="364.1" font-size="25" fill="#7d8fb3">2.9%</text>
+<text x="559.0" y="364.1" font-size="25" fill="#7d8fb3">2.8%</text>
 </g>
 <text x="44" y="410.1" font-size="25" fill="#b9c6e4">Rust</text>
 <rect x="234" y="394.6" width="200" height="15.0" rx="7.5" fill="#13213f"/>
