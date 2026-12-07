@@ -299,7 +299,7 @@ FACTS = [
     ("which runs 51 pages", "The-Mars-Papers", "the final report (51 pages"),
     ("8-bit products stretched region by region", "The-Mars-Papers", "8-bit products stretched region by"),
     ("track calibrated thermal inertia only weakly", "The-Mars-Papers", "track calibrated thermal inertia only weakly"),
-    ("No journal is chosen yet", "The-Mars-Papers", "Neither venue is chosen yet"),
+    ("All three go to Icarus together", "The-Mars-Papers", "All three go to *Icarus* together"),
     ("fails any number in a paper that the report doesn't state", "The-Mars-Papers",
      "every number in a paper's text is one the report states"),
     ("On 14k held-out cutouts", "star-spectral-classifier", "14,406"),
