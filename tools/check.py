@@ -286,7 +286,7 @@ FACTS = [
      "Lava flows are not separable in these bands"),
     ("three of the project's four hypotheses aren't supported", "Mars_Terrestrial_GlobalMosaic_GIS-Data",
      "Three of the prospectus' four hypotheses are not supported"),
-    ("The work is finished", "Mars_Terrestrial_GlobalMosaic_GIS-Data", "The work is finished."),
+    ("The work is finished", "Mars_Terrestrial_GlobalMosaic_GIS-Data", "The project is complete"),
     ("the maps, data, paper and deck are all final", "Mars_Terrestrial_GlobalMosaic_GIS-Data",
      "The maps and data are final"),
     ("a larger third label set", "Mars_Terrestrial_GlobalMosaic_GIS-Data", "On a third label set of 10,269 training polygons"),
