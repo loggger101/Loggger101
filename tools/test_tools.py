@@ -281,6 +281,10 @@ eq("water over platinum, platinum worth nothing", va.finding(priced(("earth_surf
                                                                     ("mars_surface", 46374, 0))),
    "Water is worth more than platinum on the Moon's surface and on the surface of Mars; on the surface of Mars, "
    "platinum is worth nothing, since the trip home costs more than it sells for.")
+eq("the same places named once", va.finding(priced(("earth_surface", 0.001, 55087), ("lunar_surface", 28733, 0),
+                                                   ("mars_surface", 46374, 0))),
+   "Water is worth more than platinum on the Moon's surface and on the surface of Mars, where "
+   "platinum is worth nothing, since the trip home costs more than it sells for.")
 eq("platinum everywhere", va.finding(priced(("earth_surface", 0.001, 55087), ("leo", 2352, 29717))),
    "Platinum is worth more than water everywhere.")
 eq("prices as read", [va.usd(x) for x in (0, 0.001, 0.319, 15.44, 2351.96, 46373.7)],
@@ -370,7 +374,9 @@ eq("two weeks on: all three flagged", len(ck.problems), 3)
 ck.problems.clear()
 ck.check_catalog_counted, ck.check_belt_pinned = hand_counted
 # A dated phrase is fine through its last day and flagged the day after, unless it's gone.
-phrase, last = next(iter(ck.DATED.items()))
+dated = dict(ck.DATED)
+phrase, last = "due 8 December", "2026-12-08"
+ck.DATED[phrase] = last
 last = dt.date.fromisoformat(last)
 ck.check_fresh(today=last, readme=f"the paper, {phrase}.")
 eq("dated phrase on its day", [p for p in ck.problems if phrase in p], [])
@@ -381,6 +387,8 @@ ck.problems.clear()
 ck.check_fresh(today=last + dt.timedelta(days=1), readme="the paper, handed in.")
 eq("dated phrase rewritten", [p for p in ck.problems if "true only until" in p], [])
 ck.problems.clear()
+ck.DATED.clear()
+ck.DATED.update(dated)
 # The coverage chart, counted by hand, is flagged once the catalog has a newer release.
 ck.check_catalog_counted("data-2026-11-13", counted="data-2026-11-13")
 eq("coverage counts the latest release", ck.problems, [])
