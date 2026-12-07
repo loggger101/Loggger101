@@ -77,7 +77,9 @@ def finding(rows):
     said = (f"Water is worth more than platinum {listed(over)}" if over
             else "Platinum is worth more than water everywhere")
     if zero:
-        said += f"; {listed(zero)}, platinum is worth nothing, since the trip home costs more than it sells for"
+        # Where the two lists name the same places, name them once.
+        said += ", where" if zero == over else f"; {listed(zero)},"
+        said += " platinum is worth nothing, since the trip home costs more than it sells for"
     return said + "."
 
 

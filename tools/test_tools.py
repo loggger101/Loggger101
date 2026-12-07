@@ -281,6 +281,10 @@ eq("water over platinum, platinum worth nothing", va.finding(priced(("earth_surf
                                                                     ("mars_surface", 46374, 0))),
    "Water is worth more than platinum on the Moon's surface and on the surface of Mars; on the surface of Mars, "
    "platinum is worth nothing, since the trip home costs more than it sells for.")
+eq("the same places named once", va.finding(priced(("earth_surface", 0.001, 55087), ("lunar_surface", 28733, 0),
+                                                   ("mars_surface", 46374, 0))),
+   "Water is worth more than platinum on the Moon's surface and on the surface of Mars, where "
+   "platinum is worth nothing, since the trip home costs more than it sells for.")
 eq("platinum everywhere", va.finding(priced(("earth_surface", 0.001, 55087), ("leo", 2352, 29717))),
    "Platinum is worth more than water everywhere.")
 eq("prices as read", [va.usd(x) for x in (0, 0.001, 0.319, 15.44, 2351.96, 46373.7)],
