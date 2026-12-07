@@ -84,7 +84,8 @@ which is allowed to fail, can't fail week after week unnoticed), and every figur
 profile quotes from another repo (`FACTS` in `check.py`: 84.3%, 161,659, "fifteen real
 launch complexes" and the rest) is still in that repo's README. When a project changes a
 result, that job turns red until the profile catches up. So does a phrase that is true only
-until a date (`DATED` in `check.py`, such as the Mars final being "due 8 December"), the day after.
+until a date (`DATED` in `check.py`, such as a deadline: "due 8 December"), the day after.
+The rows describe what each project does and found, so `DATED` is best left empty.
 
 A refresh can't leave the profile half-changed. Each fetch script checks what it read before
 writing anything, then writes `README.md` and `counts.json` through `safe_write.py`: every

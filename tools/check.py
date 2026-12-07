@@ -29,7 +29,7 @@ every push (.github/workflows/check.yml).
 11. With --fresh (the weekly workflow): the week-by-week data was refreshed within FRESH_DAYS.
    The flyby step may fail without stopping the others, so this is what notices if it
    keeps failing; a week the whole refresh missed shows here too. And no phrase in DATED
-   is still in the README after its last day, so "due 8 December" can't outlive December.
+   is still in the README after its last day, so a "due 8 December" can't outlive its day.
    And the coverage chart, counted by hand, counts AsteroidCatalog's latest release.
 
 Prints each problem and exits 1 if there are any.
@@ -286,20 +286,19 @@ FACTS = [
      "Lava flows are not separable in these bands"),
     ("three of the project's four hypotheses aren't supported", "Mars_Terrestrial_GlobalMosaic_GIS-Data",
      "Three of the prospectus' four hypotheses are not supported"),
-    ("the maps went final on 12 November", "Mars_Terrestrial_GlobalMosaic_GIS-Data", "final as of 12 November 2026"),
-    ("the paper on 17 November", "Mars_Terrestrial_GlobalMosaic_GIS-Data", "the paper as of 17 November"),
-    ("the deck on 29 November", "Mars_Terrestrial_GlobalMosaic_GIS-Data", "the deck as of 29 November"),
-    ("closed on 29 November with its final release", "Mars_Terrestrial_GlobalMosaic_GIS-Data",
-     "closed on 29 November with the tag and release"),
+    ("The work is finished", "Mars_Terrestrial_GlobalMosaic_GIS-Data", "The work is finished."),
+    ("the maps, data, paper and deck are all final", "Mars_Terrestrial_GlobalMosaic_GIS-Data",
+     "The maps and data are final"),
     ("a larger third label set", "Mars_Terrestrial_GlobalMosaic_GIS-Data", "On a third label set of 10,269 training polygons"),
     ("scores 87.6% on the held-out areas","Mars_Terrestrial_GlobalMosaic_GIS-Data", "a U-Net scores 87.6 %, κ 0.844 on the 237 held-out polygons"),
     ("against 39.1% for the SVM", "Mars_Terrestrial_GlobalMosaic_GIS-Data", "the SVM there scores 39.1 %"),
     ("only 49.6% on a random sample", "Mars_Terrestrial_GlobalMosaic_GIS-Data", "49.6 % on a probability sample"),
-    ("due 8 December", "Mars_Terrestrial_GlobalMosaic_GIS-Data", "8 December 2026"),
     ("which runs 51 pages", "The-Mars-Papers", "the final report (51 pages"),
     ("8-bit products stretched region by region", "The-Mars-Papers", "8-bit products stretched region by"),
     ("track calibrated thermal inertia only weakly", "The-Mars-Papers", "track calibrated thermal inertia only weakly"),
     ("All three go to Icarus together", "The-Mars-Papers", "All three go to *Icarus* together"),
+    ("papers](https://github.com/loggger101/The-Mars-Papers) for *Icarus*", "The-Mars-Papers",
+     "All three go to *Icarus* together"),
     ("fails any number in a paper that the report doesn't state", "The-Mars-Papers",
      "every number in a paper's text is one the report states"),
     ("On 14k held-out cutouts", "star-spectral-classifier", "14,406"),
@@ -368,9 +367,9 @@ def check_facts(fetch=readme_of):
 FRESH_DAYS = 8
 
 # phrase in the README: the last day it's true. FACTS checks a phrase is still backed;
-# this checks it hasn't simply come and gone.
+# this checks it hasn't simply come and gone. Best kept empty: the rows describe projects,
+# not deadlines.
 DATED = {
-    "due 8 December": "2026-12-08",   # the Mars project's final; then say how it went
 }
 
 
