@@ -10,8 +10,8 @@
     "General_Research": 2595,
     "starred-repos": 3864,
     "asteroid-belt-gradient": 3170,
-    "Mars_Terrestrial_GlobalMosaic_GIS-Data": 36704,
-    "The-Mars-Papers": 635,
+    "Mars_Terrestrial_GlobalMosaic_GIS-Data": 36731,
+    "The-Mars-Papers": 1415,
     "star-spectral-classifier": 2946,
     "drone-target-id": 1509,
     "Satellite-Space-Flight": 34091,
@@ -30,8 +30,8 @@
     "General_Research": 95660,
     "starred-repos": 11530,
     "asteroid-belt-gradient": 6981,
-    "Mars_Terrestrial_GlobalMosaic_GIS-Data": 1691132,
-    "The-Mars-Papers": 4886,
+    "Mars_Terrestrial_GlobalMosaic_GIS-Data": 1691186,
+    "The-Mars-Papers": 6191,
     "star-spectral-classifier": 7333,
     "drone-target-id": 4779,
     "Satellite-Space-Flight": 56617,
@@ -75,13 +75,13 @@
       "Python": 3170
     },
     "Mars_Terrestrial_GlobalMosaic_GIS-Data": {
-      "Python": 35515,
+      "Python": 35542,
       "HTML": 654,
       "PowerShell": 446,
       "Batchfile": 89
     },
     "The-Mars-Papers": {
-      "Python": 635
+      "Python": 1415
     },
     "star-spectral-classifier": {
       "Python": 2946
@@ -130,7 +130,7 @@
     }
   },
   "activity": {
-    "as_of": "2026-12-06",
+    "as_of": "2026-12-07",
     "repos": {
       "economicspace": {
         "first": "2026-08-05",
@@ -375,7 +375,7 @@
       },
       "Mars_Terrestrial_GlobalMosaic_GIS-Data": {
         "first": "2026-10-06",
-        "last": "2026-12-05",
+        "last": "2026-12-07",
         "weeks": {
           "2026-10-05": 37,
           "2026-10-12": 19,
@@ -385,47 +385,48 @@
           "2026-11-09": 76,
           "2026-11-16": 21,
           "2026-11-23": 14,
-          "2026-11-30": 11
+          "2026-11-30": 12,
+          "2026-12-07": 1
         },
         "recent": [
+          [
+            "32bca812a659f57c6afb753c0d82995e4afd96be",
+            "2026-12-07",
+            "The deck, pass of 12-06: cell text at 4.5:1, every slide titled (KB \u00a769.222)"
+          ],
+          [
+            "f861641065e37eb2c6dbf1d2b83a6e44259bfb77",
+            "2026-12-06",
+            "The deck, readiness audit of 12-06: slide 14's axis minus; the release's deck to be replaced (KB \u00a769.221)"
+          ],
           [
             "48cf014613726fe407c9eed131743687463fa545",
             "2026-12-05",
             "The deck, passes of 12-05: dividers track the parts, backups linked, sections and alt text; the release's deck replaced (KB \u00a769.213\u2013\u00a769.220)"
-          ],
-          [
-            "9a65ec088a1acc4d8ff5f155e08e1684451a7d69",
-            "2026-12-05",
-            "The deck, passes of 12-05: the last baked legends, titles and scale bars set as slide text, colours shown as keys (KB \u00a769.211\u2013\u00a769.212)"
-          ],
-          [
-            "919d0a219f411b490b486a6982c53b0f1096782e",
-            "2026-12-05",
-            "The deck, passes of 12-04 and 12-05: every chart and legend drawn as slide shapes and text, the prospectus's questions added (KB \u00a769.200\u2013\u00a769.210)"
           ]
         ]
       },
       "The-Mars-Papers": {
         "first": "2026-12-05",
-        "last": "2026-12-05",
+        "last": "2026-12-06",
         "weeks": {
-          "2026-11-30": 8
+          "2026-11-30": 21
         },
         "recent": [
           [
-            "758b42f756c39f5573f1bde3c1cec89ba9e35faa",
-            "2026-12-05",
-            "Paper II condensation, step 1: what belongs to Papers I and III leaves Paper II (#12)"
+            "9cf0e8911500952b4dfbf633c2aecb7acec37ff4",
+            "2026-12-06",
+            "Bibliography checked; supplement mended; cover letter; twenty figures at print resolution (#25)"
           ],
           [
-            "e78966b576e6d4eed6bc2d30f9a8e0cc888c14ca",
-            "2026-12-05",
-            "Paper II's appendices move to a supplement; Paper III gets its own predictions appendix (#11)"
+            "d0ab49b763552dafac03c71a7c83c3441fb385a3",
+            "2026-12-06",
+            "The stack is described once, in Paper II; each paper keeps only its own results (#24)"
           ],
           [
-            "295160b08eaeba4e43c233f7c1d2967c94d216a1",
-            "2026-12-05",
-            "Paper III: crater, closed-depression and channel detection split out of Paper II (#10)"
+            "609bfe3a0e6e37c85cda6a0c64863b90ee97aa0f",
+            "2026-12-06",
+            "Point the data statements at data-2026-12-06, the one release holding every file the papers cite (#23)"
           ]
         ]
       },
@@ -790,24 +791,40 @@
     }
   ],
   "flybys": {
-    "from": "2026-12-06",
-    "to": "2026-12-13",
+    "from": "2026-12-07",
+    "to": "2026-12-14",
     "source": "NASA/JPL SBDB Close Approach Data API",
     "rows": [
       {
         "des": "2026 XF1",
-        "time": "2026-Dec-07 03:36",
-        "dist_au": 0.00130607567762583,
-        "v_kms": 10.4344941763423,
-        "h": 28.487,
+        "time": "2026-Dec-07 03:34",
+        "dist_au": 0.00130592868165572,
+        "v_kms": 10.4459029300735,
+        "h": 28.569,
         "diameter_km": null
       },
       {
-        "des": "2026 XH",
-        "time": "2026-Dec-06 13:29",
-        "dist_au": 0.00754154031467485,
-        "v_kms": 8.88951003007549,
-        "h": 26.811,
+        "des": "2026 XV1",
+        "time": "2026-Dec-07 22:44",
+        "dist_au": 0.00193100267269627,
+        "v_kms": 10.9577460212805,
+        "h": 29.501,
+        "diameter_km": null
+      },
+      {
+        "des": "2026 WH6",
+        "time": "2026-Dec-08 05:54",
+        "dist_au": 0.00421944325966112,
+        "v_kms": 11.3856061989594,
+        "h": 26.5,
+        "diameter_km": null
+      },
+      {
+        "des": "2026 QQ8",
+        "time": "2026-Dec-13 13:41",
+        "dist_au": 0.0090369005698778,
+        "v_kms": 0.796699979692635,
+        "h": 31.367,
         "diameter_km": null
       },
       {
@@ -820,18 +837,26 @@
       },
       {
         "des": "2026 XP",
-        "time": "2026-Dec-10 19:31",
-        "dist_au": 0.0118295793097987,
-        "v_kms": 11.9779717085902,
-        "h": 25.313,
+        "time": "2026-Dec-10 20:02",
+        "dist_au": 0.0118540804516672,
+        "v_kms": 11.9359376582273,
+        "h": 25.211,
         "diameter_km": null
       },
       {
-        "des": "2026 XK",
-        "time": "2026-Dec-06 14:14",
-        "dist_au": 0.016337182329801,
-        "v_kms": 5.51058397616025,
-        "h": 27.784,
+        "des": "2026 XS1",
+        "time": "2026-Dec-08 09:00",
+        "dist_au": 0.0147707396113607,
+        "v_kms": 7.03013021932281,
+        "h": 26.828,
+        "diameter_km": null
+      },
+      {
+        "des": "2026 XS",
+        "time": "2026-Dec-13 05:14",
+        "dist_au": 0.016656137370762,
+        "v_kms": 10.6620229829913,
+        "h": 25.897,
         "diameter_km": null
       },
       {
@@ -853,9 +878,9 @@
       {
         "des": "2026 XV",
         "time": "2026-Dec-07 09:30",
-        "dist_au": 0.0198801088249304,
-        "v_kms": 7.5739071108897,
-        "h": 25.658,
+        "dist_au": 0.0198789100515298,
+        "v_kms": 7.5734138620617,
+        "h": 25.668,
         "diameter_km": null
       },
       {
@@ -869,33 +894,41 @@
       {
         "des": "2026 WQ4",
         "time": "2026-Dec-10 01:44",
-        "dist_au": 0.0303988577916378,
-        "v_kms": 13.8980361712504,
-        "h": 25.015,
+        "dist_au": 0.0304013667554926,
+        "v_kms": 13.8986401701303,
+        "h": 24.959,
+        "diameter_km": null
+      },
+      {
+        "des": "2026 XO1",
+        "time": "2026-Dec-13 09:27",
+        "dist_au": 0.0333890750874535,
+        "v_kms": 5.68499630651737,
+        "h": 26.686,
         "diameter_km": null
       },
       {
         "des": "2016 NV",
         "time": "2026-Dec-08 18:43",
-        "dist_au": 0.036618263018656,
-        "v_kms": 10.4160214495306,
+        "dist_au": 0.0366182818600467,
+        "v_kms": 10.4160223791391,
         "h": 19.86,
         "diameter_km": null
       },
       {
         "des": "2020 XC3",
         "time": "2026-Dec-08 00:44",
-        "dist_au": 0.0371476991191766,
-        "v_kms": 14.2984368957449,
+        "dist_au": 0.0371476997858104,
+        "v_kms": 14.2984394358287,
         "h": 22.55,
         "diameter_km": null
       },
       {
-        "des": "2023 XH3",
-        "time": "2026-Dec-06 19:09",
-        "dist_au": 0.0478012298502166,
-        "v_kms": 16.4857689880392,
-        "h": 27.02,
+        "des": "2026 XT1",
+        "time": "2026-Dec-09 02:57",
+        "dist_au": 0.0381620915178732,
+        "v_kms": 14.828471336975,
+        "h": 24.609,
         "diameter_km": null
       }
     ]
@@ -1213,7 +1246,7 @@
     }
   ],
   "badges": {
-    "as_of": "2026-12-06"
+    "as_of": "2026-12-07"
   },
   "value": {
     "release": "prices-2026-12-02",

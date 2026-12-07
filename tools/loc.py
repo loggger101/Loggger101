@@ -108,8 +108,10 @@ TOTAL_EXCLUDE = {
     "Mars_Terrestrial_GlobalMosaic_GIS-Data": ["*/LabeledObjects/*", "*.aux.xml", "*.tif.xml", "*.tfw",
                                                "*/GpMessages/*", "*/aprx_live/*", "*.gdb/*", "*.lbl"],
     # source/ is a byte-exact copy of the coursework repo's report (its TeX, bibliography and
-    # .bbl), counted there; only its README is this repo's own.
-    "The-Mars-Papers": ["source/*", "!source/README.md"],
+    # .bbl), counted there; only its README is this repo's own. Each paper's Icarus manuscript
+    # (papers/*/icarus/*.tex) is generated from its AASTeX paper by tools/make_icarus.py; the
+    # highlights and keywords beside it are written by hand and count.
+    "The-Mars-Papers": ["source/*", "!source/README.md", "papers/*/icarus/*.tex"],
     # Natural Earth coastlines.
     "Satellite-Space-Flight": ["assets/coastlines.json"],
     # The weekly research feed's output (paper titles and abstracts fetched from PubMed and
