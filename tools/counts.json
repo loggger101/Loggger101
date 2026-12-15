@@ -3,7 +3,7 @@
   "skills": 256,
   "skill_categories": 23,
   "loc": {
-    "economicspace": 28042,
+    "economicspace": 35693,
     "AsteroidCatalog": 8695,
     "spacevalue": 4742,
     "spacecost": 10099,
@@ -23,18 +23,18 @@
     "SistersHopeFoundation": 5219
   },
   "lines": {
-    "economicspace": 104895,
-    "AsteroidCatalog": 21784,
+    "economicspace": 118775,
+    "AsteroidCatalog": 21787,
     "spacevalue": 11539,
     "spacecost": 20670,
-    "General_Research": 95660,
+    "General_Research": 95153,
     "starred-repos": 11530,
-    "asteroid-belt-gradient": 6981,
-    "Mars_Terrestrial_GlobalMosaic_GIS-Data": 1691186,
+    "asteroid-belt-gradient": 6985,
+    "Mars_Terrestrial_GlobalMosaic_GIS-Data": 1691201,
     "The-Mars-Papers": 6191,
     "star-spectral-classifier": 7333,
     "drone-target-id": 4779,
-    "Satellite-Space-Flight": 56617,
+    "Satellite-Space-Flight": 56675,
     "website": 10272,
     "quietlaunch": 2359,
     "quietqueue": 1714,
@@ -44,9 +44,9 @@
   },
   "languages": {
     "economicspace": {
-      "Python": 25123,
-      "Rust": 2220,
-      "Shell": 402,
+      "Python": 28447,
+      "Rust": 6427,
+      "Shell": 522,
       "Batchfile": 228,
       "VBScript": 39,
       "Dockerfile": 19,
@@ -130,11 +130,11 @@
     }
   },
   "activity": {
-    "as_of": "2026-12-07",
+    "as_of": "2026-12-15",
     "repos": {
       "economicspace": {
         "first": "2026-08-05",
-        "last": "2026-11-23",
+        "last": "2026-12-11",
         "weeks": {
           "2026-08-03": 54,
           "2026-08-10": 22,
@@ -152,29 +152,30 @@
           "2026-11-02": 20,
           "2026-11-09": 23,
           "2026-11-16": 45,
-          "2026-11-23": 4
+          "2026-11-23": 4,
+          "2026-12-07": 79
         },
         "recent": [
           [
-            "cd53ee5a72eb43615b1f66a045a92e1abe08985c",
-            "2026-11-23",
-            "Rust shadow verdict judges each path by whether it was due (master 1.87.1)"
+            "d707095c7a57708d3d0a482e420a2489e05055bd",
+            "2026-12-11",
+            "master 1.99.4: gate row (91 steps, 0 bad, plants still hit)"
           ],
           [
-            "c2efb18187132dbb2c87f1cda6a22f3f84eacbdb",
-            "2026-11-23",
-            "Rust for Stage 4 by default; sizing loop ports separate_ep_units (master 1.86.1, 1.87.0)"
+            "f6f38e70230b745108453e484e47ccdfa98b6db0",
+            "2026-12-11",
+            "master 1.99.4 docs: M10; A/B and verify rows"
           ],
           [
-            "525478e92cde4e6555c768bc8041decd8d71b54a",
-            "2026-11-20",
-            "Worked calculation: document the calc 1.47.0 gap (separate_ep_units, entry-speed shield) and name it on every report about such a row"
+            "2ba50956e0519b4fc1f0d0783cfcf25db5f62f98",
+            "2026-12-11",
+            "M10 (performance, no arithmetic moves): the knapsack's mix moved into the shape, sold names borrowed, the ladder's native sale terms borrowed"
           ]
         ]
       },
       "AsteroidCatalog": {
         "first": "2026-09-22",
-        "last": "2026-12-03",
+        "last": "2026-12-11",
         "weeks": {
           "2026-09-21": 16,
           "2026-09-28": 5,
@@ -185,23 +186,24 @@
           "2026-11-02": 2,
           "2026-11-09": 6,
           "2026-11-16": 22,
-          "2026-11-30": 23
+          "2026-11-30": 23,
+          "2026-12-07": 4
         },
         "recent": [
           [
-            "3ac9f9e847d4be5fc91e12c0b99e393e2e85e225",
-            "2026-12-03",
-            "0.20.0: binary rows describe the system; a measured period outranks a known bound; mass_method column (data contract 1.18.0)"
+            "b08123643459d6ca3d35fb0daded3e0a9f36201d",
+            "2026-12-11",
+            "Update README"
           ],
           [
-            "0c3f4aa302a95f7d8b89498d50e6e5e4c29ce878",
-            "2026-12-03",
-            "CITATIONS: what the binaries' rows describe; point periods beside three bounds"
+            "1be2a55cd8f46d8bbb9e1d33dddc0b24983f2d38",
+            "2026-12-09",
+            "Words in place of emoji in the docs, comments and docstrings (no release)"
           ],
           [
-            "90d066f9facd01f0338f7d50f55a14e3ced66989",
-            "2026-12-03",
-            "0.19.0: cited body records for 2018 DT's class, Daphne's 3-sigma mass bar and three lower-limit periods (data contract 1.17.0)"
+            "36ae0527edf1c95ca57a948af70453f82b07e47e",
+            "2026-12-09",
+            "derive.py: name economicspace, not its notes file, as where IN_SPACE_UTILITY's rule lives"
           ]
         ]
       },
@@ -280,7 +282,7 @@
       },
       "General_Research": {
         "first": "2026-09-17",
-        "last": "2026-12-03",
+        "last": "2026-12-08",
         "weeks": {
           "2026-09-14": 42,
           "2026-09-21": 53,
@@ -293,9 +295,15 @@
           "2026-11-09": 17,
           "2026-11-16": 57,
           "2026-11-23": 4,
-          "2026-11-30": 20
+          "2026-11-30": 20,
+          "2026-12-07": 2
         },
         "recent": [
+          [
+            "ef4aebfcd775776234b6be3470fb5cd459aa3260",
+            "2026-12-08",
+            "Round 1213: repo cleanup - 79 open candidates re-checked, docs condensed"
+          ],
           [
             "d654f3bdb7b5968ec8db0acdc6474a8c5e7382ee",
             "2026-12-03",
@@ -305,11 +313,6 @@
             "cbe0a1cd4e502a974d3f5026ce44d1c00b9bdc84",
             "2026-12-03",
             "Round 1211: rc-878 and rc-1023 closed as applied in AsteroidCatalog 0.19.0; six re-checked, still open"
-          ],
-          [
-            "649e8bb7f267571f25ca5cf6a53142decb4559cb",
-            "2026-12-03",
-            "Rounds 1208-1210: 41 AsteroidCatalog candidates closed as applied, 9 partly applied"
           ]
         ]
       },
@@ -345,7 +348,7 @@
       },
       "asteroid-belt-gradient": {
         "first": "2026-09-23",
-        "last": "2026-11-29",
+        "last": "2026-12-11",
         "weeks": {
           "2026-09-21": 16,
           "2026-09-28": 1,
@@ -353,23 +356,24 @@
           "2026-10-26": 1,
           "2026-11-02": 4,
           "2026-11-16": 3,
-          "2026-11-23": 2
+          "2026-11-23": 2,
+          "2026-12-07": 3
         },
         "recent": [
           [
-            "70756035be8b980cc448dbaa60a02d752040a1e4",
-            "2026-11-29",
-            "README: the paper's text is CC BY 4.0; the code stays MIT"
+            "4862ac5bac2be4c057a7726b2dd0e0b1d456e5f3",
+            "2026-12-11",
+            "Update README"
           ],
           [
-            "0b6634271d4c4f9f5cbddaa1edaacd7bed454931",
-            "2026-11-24",
-            "Paper: drop the \"Draft version\" line; Figure 3 says only the albedo labels are unused"
+            "ea24a7189434f1afaea55eeb571d67c68b016d41",
+            "2026-12-11",
+            "Update README"
           ],
           [
-            "d90738349df11071f95f1c29c227a1f49480909c",
-            "2026-11-16",
-            "Paper: state the FU Orionis accretion rate as the source does; keep Data availability on one page"
+            "b30b465c655416d13787b528bbcc3248c791f57c",
+            "2026-12-11",
+            "Update README"
           ]
         ]
       },
@@ -386,23 +390,23 @@
           "2026-11-16": 21,
           "2026-11-23": 14,
           "2026-11-30": 12,
-          "2026-12-07": 1
+          "2026-12-07": 4
         },
         "recent": [
           [
-            "32bca812a659f57c6afb753c0d82995e4afd96be",
+            "3589881f49a33b3cc20232013776e336ee5e39ef",
             "2026-12-07",
-            "The deck, pass of 12-06: cell text at 4.5:1, every slide titled (KB \u00a769.222)"
+            "README and backup.md at the close: data-2026-12-06, the restore, The Mars Papers (KB \u00a769.223)"
           ],
           [
-            "f861641065e37eb2c6dbf1d2b83a6e44259bfb77",
-            "2026-12-06",
-            "The deck, readiness audit of 12-06: slide 14's axis minus; the release's deck to be replaced (KB \u00a769.221)"
+            "8277472ca49367f55f087315600ae63cbdcb8c0d",
+            "2026-12-07",
+            "KB \u00a769.223: the merged branches had already been deleted on GitHub"
           ],
           [
-            "48cf014613726fe407c9eed131743687463fa545",
-            "2026-12-05",
-            "The deck, passes of 12-05: dividers track the parts, backups linked, sections and alt text; the release's deck replaced (KB \u00a769.213\u2013\u00a769.220)"
+            "3d7afdac943666cfc1c85052ac35d17be0c86066",
+            "2026-12-07",
+            "The project marked complete, 12-07: README status, plan banners, KB \u00a769.223"
           ]
         ]
       },
@@ -484,7 +488,7 @@
       },
       "Satellite-Space-Flight": {
         "first": "2026-09-29",
-        "last": "2026-11-26",
+        "last": "2026-12-07",
         "weeks": {
           "2026-09-28": 59,
           "2026-10-05": 6,
@@ -492,23 +496,24 @@
           "2026-11-02": 22,
           "2026-11-09": 5,
           "2026-11-16": 35,
-          "2026-11-23": 53
+          "2026-11-23": 53,
+          "2026-12-07": 3
         },
         "recent": [
+          [
+            "8e403d676a15825634439d08746e646c5996cb4b",
+            "2026-12-07",
+            "Give every design spec and the physics audit a final status"
+          ],
+          [
+            "da86e4d60bcba72d53b30d39c8db230a81b74592",
+            "2026-12-07",
+            "Finish the project: name its three parts in the README, SCOPE and MATLAB README"
+          ],
           [
             "3a17bc073fe18ef78eeafea8589d9597b0f9309e",
             "2026-11-26",
             "Close out the Sentinel-1A/1C phasing project in the README and SCOPE"
-          ],
-          [
-            "15243638f997099d390cb7a13412147505f4408d",
-            "2026-11-26",
-            "selfcheck --quick leaves the slow scenario builders out, by name"
-          ],
-          [
-            "7de2e8f0fabe86c3425286ff8c577aafd4a09cbf",
-            "2026-11-26",
-            "Ground-track keeping, the Vandenberg launch, and MATLAB's phasing section"
           ]
         ]
       },
@@ -749,186 +754,104 @@
   "economics": [
     {
       "dest": "mars_surface",
-      "best": 1.0914,
-      "winner": "2015 DS (X)",
-      "median": 2.0246
+      "best": 1.2117,
+      "winner": "2005 QP87 (X)",
+      "median": 2.7913
     },
     {
       "dest": "lunar_surface",
-      "best": 2.9353,
-      "winner": "2005 QP87 (X)",
-      "median": 8.2537
+      "best": 2.7873,
+      "winner": "2018 DT (M)",
+      "median": 19.8774
     },
     {
       "dest": "mars_orbit",
-      "best": 4.5908,
+      "best": 4.6076,
       "winner": "350751 (B)",
-      "median": 13.941
+      "median": 16.3661
     },
     {
       "dest": "cislunar",
-      "best": 4.8379,
+      "best": 4.9024,
       "winner": "2018 DT (M)",
-      "median": 20.9073
+      "median": 31.7599
     },
     {
       "dest": "geo",
-      "best": 6.8572,
-      "winner": "2016 GS2 (D)",
-      "median": 92.9549
+      "best": 6.9883,
+      "winner": "2021 CX5 (D)",
+      "median": 153.109
+    },
+    {
+      "dest": "gto",
+      "best": 9.4187,
+      "winner": "2021 CX5 (D)",
+      "median": 179.8635
     },
     {
       "dest": "leo",
-      "best": 17.0106,
-      "winner": "2005 QP87 (X)",
-      "median": 60.478
+      "best": 17.4172,
+      "winner": "2018 DT (M)",
+      "median": 93.7232
     },
     {
       "dest": "earth_surface",
-      "best": 6154.06,
-      "winner": "2018 DT (M)",
-      "median": 24301.21
+      "best": 5482.6,
+      "winner": "2014 YN (M)",
+      "median": 40448.2
     }
   ],
   "flybys": {
-    "from": "2026-12-07",
-    "to": "2026-12-14",
+    "from": "2026-12-15",
+    "to": "2026-12-22",
     "source": "NASA/JPL SBDB Close Approach Data API",
     "rows": [
       {
-        "des": "2026 XF1",
-        "time": "2026-Dec-07 03:34",
-        "dist_au": 0.00130592868165572,
-        "v_kms": 10.4459029300735,
-        "h": 28.569,
+        "des": "2026 XY",
+        "time": "2026-Dec-16 05:17",
+        "dist_au": 0.0198842536747734,
+        "v_kms": 16.1301852441112,
+        "h": 24.966,
         "diameter_km": null
       },
       {
-        "des": "2026 XV1",
-        "time": "2026-Dec-07 22:44",
-        "dist_au": 0.00193100267269627,
-        "v_kms": 10.9577460212805,
-        "h": 29.501,
+        "des": "2026 XE5",
+        "time": "2026-Dec-18 01:07",
+        "dist_au": 0.0233235195237913,
+        "v_kms": 7.72036926979846,
+        "h": 25.978,
         "diameter_km": null
       },
       {
-        "des": "2026 WH6",
-        "time": "2026-Dec-08 05:54",
-        "dist_au": 0.00421944325966112,
-        "v_kms": 11.3856061989594,
-        "h": 26.5,
+        "des": "2026 XW2",
+        "time": "2026-Dec-20 05:32",
+        "dist_au": 0.0340348055589678,
+        "v_kms": 13.0425279991268,
+        "h": 25.199,
         "diameter_km": null
       },
       {
-        "des": "2026 QQ8",
-        "time": "2026-Dec-13 13:41",
-        "dist_au": 0.0090369005698778,
-        "v_kms": 0.796699979692635,
-        "h": 31.367,
+        "des": "2026 WD4",
+        "time": "2026-Dec-15 02:04",
+        "dist_au": 0.0355486894728551,
+        "v_kms": 6.81642448221679,
+        "h": 24.623,
         "diameter_km": null
       },
       {
-        "des": "2010 VQ",
-        "time": "2026-Dec-12 04:54",
-        "dist_au": 0.0117164462365114,
-        "v_kms": 4.29952557456944,
-        "h": 27.72,
+        "des": "2018 FQ4",
+        "time": "2026-Dec-19 00:36",
+        "dist_au": 0.0428612578924717,
+        "v_kms": 10.4139120904863,
+        "h": 27.08,
         "diameter_km": null
       },
       {
-        "des": "2026 XP",
-        "time": "2026-Dec-10 20:02",
-        "dist_au": 0.0118540804516672,
-        "v_kms": 11.9359376582273,
-        "h": 25.211,
-        "diameter_km": null
-      },
-      {
-        "des": "2026 XS1",
-        "time": "2026-Dec-08 09:00",
-        "dist_au": 0.0147707396113607,
-        "v_kms": 7.03013021932281,
-        "h": 26.828,
-        "diameter_km": null
-      },
-      {
-        "des": "2026 XS",
-        "time": "2026-Dec-13 05:14",
-        "dist_au": 0.016656137370762,
-        "v_kms": 10.6620229829913,
-        "h": 25.897,
-        "diameter_km": null
-      },
-      {
-        "des": "2025 XN6",
-        "time": "2026-Dec-12 22:26",
-        "dist_au": 0.0177433448411245,
-        "v_kms": 12.2255754751232,
-        "h": 29.2,
-        "diameter_km": null
-      },
-      {
-        "des": "2026 WB4",
-        "time": "2026-Dec-11 16:01",
-        "dist_au": 0.0190973698372769,
-        "v_kms": 3.10106456476987,
-        "h": 26.807,
-        "diameter_km": null
-      },
-      {
-        "des": "2026 XV",
-        "time": "2026-Dec-07 09:30",
-        "dist_au": 0.0198789100515298,
-        "v_kms": 7.5734138620617,
-        "h": 25.668,
-        "diameter_km": null
-      },
-      {
-        "des": "2026 WG",
-        "time": "2026-Dec-08 03:32",
-        "dist_au": 0.0294316569928916,
-        "v_kms": 6.25146190698964,
-        "h": 25.225,
-        "diameter_km": null
-      },
-      {
-        "des": "2026 WQ4",
-        "time": "2026-Dec-10 01:44",
-        "dist_au": 0.0304013667554926,
-        "v_kms": 13.8986401701303,
-        "h": 24.959,
-        "diameter_km": null
-      },
-      {
-        "des": "2026 XO1",
-        "time": "2026-Dec-13 09:27",
-        "dist_au": 0.0333890750874535,
-        "v_kms": 5.68499630651737,
-        "h": 26.686,
-        "diameter_km": null
-      },
-      {
-        "des": "2016 NV",
-        "time": "2026-Dec-08 18:43",
-        "dist_au": 0.0366182818600467,
-        "v_kms": 10.4160223791391,
-        "h": 19.86,
-        "diameter_km": null
-      },
-      {
-        "des": "2020 XC3",
-        "time": "2026-Dec-08 00:44",
-        "dist_au": 0.0371476997858104,
-        "v_kms": 14.2984394358287,
-        "h": 22.55,
-        "diameter_km": null
-      },
-      {
-        "des": "2026 XT1",
-        "time": "2026-Dec-09 02:57",
-        "dist_au": 0.0381620915178732,
-        "v_kms": 14.828471336975,
-        "h": 24.609,
+        "des": "2025 YN",
+        "time": "2026-Dec-18 06:29",
+        "dist_au": 0.0468909929130219,
+        "v_kms": 13.1099995333454,
+        "h": 26.16,
         "diameter_km": null
       }
     ]
@@ -1246,7 +1169,7 @@
     }
   ],
   "badges": {
-    "as_of": "2026-12-07"
+    "as_of": "2026-12-15"
   },
   "value": {
     "release": "prices-2026-12-02",

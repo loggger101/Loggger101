@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 48" width="240" height="48" aria-hidden="true">
 <style>
-  .draw { stroke-dasharray: 270; animation: draw 1.6s ease-out both; }
-  @keyframes draw { from { stroke-dashoffset: 270; } to { stroke-dashoffset: 0; } }
+  .draw { stroke-dasharray: 283; animation: draw 1.6s ease-out both; }
+  @keyframes draw { from { stroke-dashoffset: 283; } to { stroke-dashoffset: 0; } }
   .fade { animation: fade 0.6s ease-out 1.2s both; }
   @keyframes fade { from { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .draw, .fade { animation: none; } }
 </style>
 <line x1="7" y1="41" x2="233" y2="41" stroke="#2a3b63" stroke-width="1.5"/>
-<polygon class="fade" points="7.0,41 7.0,7.0 20.3,19.3 33.6,20.3 46.9,15.7 60.2,16.1 73.5,19.3 86.8,7.0 100.1,25.0 113.4,29.7 126.6,21.4 139.9,25.7 153.2,17.4 166.5,20.8 179.8,20.3 193.1,18.8 206.4,10.0 219.7,31.7 233.0,41.0 233.0,41" fill="#5ba3dc" fill-opacity="0.3"/>
-<polyline class="draw" points="7.0,7.0 20.3,19.3 33.6,20.3 46.9,15.7 60.2,16.1 73.5,19.3 86.8,7.0 100.1,25.0 113.4,29.7 126.6,21.4 139.9,25.7 153.2,17.4 166.5,20.8 179.8,20.3 193.1,18.8 206.4,10.0 219.7,31.7 233.0,41.0" fill="none" stroke="#5ba3dc" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<circle class="fade" cx="219.7" cy="31.7" r="5" fill="#e8c27a" stroke="#5ba3dc" stroke-width="2"/>
+<polygon class="fade" points="7.0,41 7.0,12.9 19.6,23.1 32.1,23.9 44.7,20.0 57.2,20.4 69.8,23.1 82.3,12.9 94.9,27.7 107.4,31.6 120.0,24.8 132.6,28.3 145.1,21.5 157.7,24.3 170.2,23.9 182.8,22.7 195.3,15.3 207.9,33.3 220.4,41.0 233.0,7.0 233.0,41" fill="#5ba3dc" fill-opacity="0.3"/>
+<polyline class="draw" points="7.0,12.9 19.6,23.1 32.1,23.9 44.7,20.0 57.2,20.4 69.8,23.1 82.3,12.9 94.9,27.7 107.4,31.6 120.0,24.8 132.6,28.3 145.1,21.5 157.7,24.3 170.2,23.9 182.8,22.7 195.3,15.3 207.9,33.3 220.4,41.0 233.0,7.0" fill="none" stroke="#5ba3dc" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="fade" cx="233.0" cy="7.0" r="5" fill="#e8c27a" stroke="#5ba3dc" stroke-width="2"/>
 </svg>
