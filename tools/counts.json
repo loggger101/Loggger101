@@ -3,7 +3,7 @@
   "skills": 256,
   "skill_categories": 23,
   "loc": {
-    "economicspace": 35693,
+    "economicspace": 40454,
     "AsteroidCatalog": 8695,
     "spacevalue": 4742,
     "spacecost": 10099,
@@ -23,7 +23,7 @@
     "SistersHopeFoundation": 5219
   },
   "lines": {
-    "economicspace": 118775,
+    "economicspace": 127931,
     "AsteroidCatalog": 21787,
     "spacevalue": 11539,
     "spacecost": 20670,
@@ -44,10 +44,10 @@
   },
   "languages": {
     "economicspace": {
-      "Python": 28447,
-      "Rust": 6427,
-      "Shell": 522,
-      "Batchfile": 228,
+      "Python": 32392,
+      "Rust": 7220,
+      "Shell": 544,
+      "Batchfile": 229,
       "VBScript": 39,
       "Dockerfile": 19,
       "PowerShell": 11
@@ -130,11 +130,11 @@
     }
   },
   "activity": {
-    "as_of": "2026-12-15",
+    "as_of": "2026-12-21",
     "repos": {
       "economicspace": {
         "first": "2026-08-05",
-        "last": "2026-12-11",
+        "last": "2026-12-20",
         "weeks": {
           "2026-08-03": 54,
           "2026-08-10": 22,
@@ -153,23 +153,24 @@
           "2026-11-09": 23,
           "2026-11-16": 45,
           "2026-11-23": 4,
-          "2026-12-07": 79
+          "2026-12-07": 84,
+          "2026-12-14": 56
         },
         "recent": [
           [
-            "d707095c7a57708d3d0a482e420a2489e05055bd",
-            "2026-12-11",
-            "master 1.99.4: gate row (91 steps, 0 bad, plants still hit)"
+            "74040e6f52f10920520b1bb00757800b70f806a6",
+            "2026-12-20",
+            "verification sheet: the calendar charge divides the rig credit by W on the page; master v1.99.15 measurements"
           ],
           [
-            "f6f38e70230b745108453e484e47ccdfa98b6db0",
-            "2026-12-11",
-            "master 1.99.4 docs: M10; A/B and verify rows"
+            "6f3efeb94ccce60882605747391d6da3c1935c86",
+            "2026-12-20",
+            "verification sheet: every operand is in a row or table its step cites; tables tagged; Stage 2's downleg and the last solve's state worked out"
           ],
           [
-            "2ba50956e0519b4fc1f0d0783cfcf25db5f62f98",
-            "2026-12-11",
-            "M10 (performance, no arithmetic moves): the knapsack's mix moved into the shape, sold names borrowed, the ladder's native sale terms borrowed"
+            "a6fc423c340de7f6b8e1978e02550b297a349f8a",
+            "2026-12-20",
+            "docs: the rust workflow (es_core on Linux x86-64 and arm64), its first run, and es_core in the Spark setup"
           ]
         ]
       },
@@ -754,104 +755,168 @@
   "economics": [
     {
       "dest": "mars_surface",
-      "best": 1.2117,
+      "best": 1.6042,
       "winner": "2005 QP87 (X)",
-      "median": 2.7913
+      "median": 3.7083
     },
     {
       "dest": "lunar_surface",
-      "best": 2.7873,
+      "best": 2.7878,
       "winner": "2018 DT (M)",
-      "median": 19.8774
+      "median": 19.8543
     },
     {
       "dest": "mars_orbit",
-      "best": 4.6076,
+      "best": 4.6088,
       "winner": "350751 (B)",
-      "median": 16.3661
+      "median": 16.3851
     },
     {
       "dest": "cislunar",
-      "best": 4.9024,
+      "best": 4.903,
       "winner": "2018 DT (M)",
-      "median": 31.7599
+      "median": 31.7741
     },
     {
       "dest": "geo",
-      "best": 6.9883,
+      "best": 6.9903,
       "winner": "2021 CX5 (D)",
-      "median": 153.109
+      "median": 152.6598
     },
     {
       "dest": "gto",
       "best": 9.4187,
       "winner": "2021 CX5 (D)",
-      "median": 179.8635
+      "median": 179.6321
     },
     {
       "dest": "leo",
-      "best": 17.4172,
+      "best": 17.4186,
       "winner": "2018 DT (M)",
-      "median": 93.7232
+      "median": 93.8083
     },
     {
       "dest": "earth_surface",
-      "best": 5482.6,
+      "best": 5935.04,
       "winner": "2014 YN (M)",
-      "median": 40448.2
+      "median": 43060.35
     }
   ],
   "flybys": {
-    "from": "2026-12-15",
-    "to": "2026-12-22",
+    "from": "2026-12-21",
+    "to": "2026-12-28",
     "source": "NASA/JPL SBDB Close Approach Data API",
     "rows": [
       {
-        "des": "2026 XY",
-        "time": "2026-Dec-16 05:17",
-        "dist_au": 0.0198842536747734,
-        "v_kms": 16.1301852441112,
-        "h": 24.966,
+        "des": "2026 YP",
+        "time": "2026-Dec-27 10:05",
+        "dist_au": 0.00363128811550881,
+        "v_kms": 2.32212392172884,
+        "h": 29.404,
         "diameter_km": null
       },
       {
-        "des": "2026 XE5",
-        "time": "2026-Dec-18 01:07",
-        "dist_au": 0.0233235195237913,
-        "v_kms": 7.72036926979846,
-        "h": 25.978,
+        "des": "2026 YO1",
+        "time": "2026-Dec-23 18:44",
+        "dist_au": 0.00640819304211868,
+        "v_kms": 5.98549807655872,
+        "h": 28.168,
         "diameter_km": null
       },
       {
-        "des": "2026 XW2",
-        "time": "2026-Dec-20 05:32",
-        "dist_au": 0.0340348055589678,
-        "v_kms": 13.0425279991268,
-        "h": 25.199,
+        "des": "2026 YV",
+        "time": "2026-Dec-21 10:02",
+        "dist_au": 0.00681707342884292,
+        "v_kms": 8.83720824536672,
+        "h": 23.934,
         "diameter_km": null
       },
       {
-        "des": "2026 WD4",
-        "time": "2026-Dec-15 02:04",
-        "dist_au": 0.0355486894728551,
-        "v_kms": 6.81642448221679,
-        "h": 24.623,
+        "des": "2026 YG",
+        "time": "2026-Dec-23 22:39",
+        "dist_au": 0.0209371159042915,
+        "v_kms": 7.43422735269698,
+        "h": 27.123,
         "diameter_km": null
       },
       {
-        "des": "2018 FQ4",
-        "time": "2026-Dec-19 00:36",
-        "dist_au": 0.0428612578924717,
-        "v_kms": 10.4139120904863,
-        "h": 27.08,
+        "des": "2026 YF",
+        "time": "2026-Dec-21 09:21",
+        "dist_au": 0.0214496434784237,
+        "v_kms": 9.37511894556138,
+        "h": 27.44,
         "diameter_km": null
       },
       {
-        "des": "2025 YN",
-        "time": "2026-Dec-18 06:29",
-        "dist_au": 0.0468909929130219,
-        "v_kms": 13.1099995333454,
-        "h": 26.16,
+        "des": "2026 XT6",
+        "time": "2026-Dec-23 11:21",
+        "dist_au": 0.0341545101825987,
+        "v_kms": 7.20413568942725,
+        "h": 26.117,
+        "diameter_km": null
+      },
+      {
+        "des": "2026 YD",
+        "time": "2026-Dec-27 13:57",
+        "dist_au": 0.0349476741027227,
+        "v_kms": 8.23117566410464,
+        "h": 25.638,
+        "diameter_km": null
+      },
+      {
+        "des": "2026 XF3",
+        "time": "2026-Dec-25 19:07",
+        "dist_au": 0.0349636635464721,
+        "v_kms": 6.21767809142187,
+        "h": 26.107,
+        "diameter_km": null
+      },
+      {
+        "des": "2026 XJ9",
+        "time": "2026-Dec-24 00:22",
+        "dist_au": 0.0392756869118233,
+        "v_kms": 7.47909334390325,
+        "h": 25.432,
+        "diameter_km": null
+      },
+      {
+        "des": "2021 PF7",
+        "time": "2026-Dec-26 19:18",
+        "dist_au": 0.0397311205479323,
+        "v_kms": 7.67157289378591,
+        "h": 27.81,
+        "diameter_km": null
+      },
+      {
+        "des": "2026 XW4",
+        "time": "2026-Dec-23 00:43",
+        "dist_au": 0.0426964060765044,
+        "v_kms": 9.88294299038692,
+        "h": 25.527,
+        "diameter_km": null
+      },
+      {
+        "des": "2026 XB3",
+        "time": "2026-Dec-22 14:56",
+        "dist_au": 0.0474109241135815,
+        "v_kms": 11.2310086124034,
+        "h": 25.387,
+        "diameter_km": null
+      },
+      {
+        "des": "2026 YE1",
+        "time": "2026-Dec-26 05:35",
+        "dist_au": 0.0479432413638647,
+        "v_kms": 4.84317313000903,
+        "h": 25.559,
+        "diameter_km": null
+      },
+      {
+        "des": "2026 YO",
+        "time": "2026-Dec-24 08:15",
+        "dist_au": 0.0494688026700588,
+        "v_kms": 19.9805172144608,
+        "h": 22.018,
         "diameter_km": null
       }
     ]
@@ -1169,7 +1234,7 @@
     }
   ],
   "badges": {
-    "as_of": "2026-12-15"
+    "as_of": "2026-12-21"
   },
   "value": {
     "release": "prices-2026-12-02",

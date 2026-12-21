@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 48" width="240" height="48" aria-hidden="true">
 <style>
-  .draw { stroke-dasharray: 364; animation: draw 1.6s ease-out both; }
-  @keyframes draw { from { stroke-dashoffset: 364; } to { stroke-dashoffset: 0; } }
+  .draw { stroke-dasharray: 366; animation: draw 1.6s ease-out both; }
+  @keyframes draw { from { stroke-dashoffset: 366; } to { stroke-dashoffset: 0; } }
   .fade { animation: fade 0.6s ease-out 1.2s both; }
   @keyframes fade { from { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .draw, .fade { animation: none; } }
 </style>
 <line x1="7" y1="41" x2="233" y2="41" stroke="#2a3b63" stroke-width="1.5"/>
-<polygon class="fade" points="7.0,41 7.0,31.8 15.7,13.7 24.4,14.9 33.1,9.9 41.8,13.0 50.5,21.2 59.2,36.9 67.8,7.0 76.5,36.9 85.2,24.0 93.9,22.1 102.6,36.9 111.3,36.9 120.0,22.1 128.7,36.9 137.4,36.9 146.1,20.8 154.8,30.1 163.5,20.8 172.2,41.0 180.8,35.2 189.5,41.0 198.2,41.0 206.9,41.0 215.6,41.0 224.3,41.0 233.0,41.0 233.0,41" fill="#5ba3dc" fill-opacity="0.3"/>
-<polyline class="draw" points="7.0,31.8 15.7,13.7 24.4,14.9 33.1,9.9 41.8,13.0 50.5,21.2 59.2,36.9 67.8,7.0 76.5,36.9 85.2,24.0 93.9,22.1 102.6,36.9 111.3,36.9 120.0,22.1 128.7,36.9 137.4,36.9 146.1,20.8 154.8,30.1 163.5,20.8 172.2,41.0 180.8,35.2 189.5,41.0 198.2,41.0 206.9,41.0 215.6,41.0 224.3,41.0 233.0,41.0" fill="none" stroke="#5ba3dc" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<circle class="fade" cx="180.8" cy="35.2" r="5" fill="#e8c27a" stroke="#5ba3dc" stroke-width="2"/>
+<polygon class="fade" points="7.0,41 7.0,31.8 15.4,13.7 23.7,14.9 32.1,9.9 40.5,13.0 48.9,21.2 57.2,36.9 65.6,7.0 74.0,36.9 82.3,24.0 90.7,22.1 99.1,36.9 107.4,36.9 115.8,22.1 124.2,36.9 132.6,36.9 140.9,20.8 149.3,30.1 157.7,20.8 166.0,41.0 174.4,35.2 182.8,41.0 191.1,41.0 199.5,41.0 207.9,41.0 216.3,41.0 224.6,41.0 233.0,41.0 233.0,41" fill="#5ba3dc" fill-opacity="0.3"/>
+<polyline class="draw" points="7.0,31.8 15.4,13.7 23.7,14.9 32.1,9.9 40.5,13.0 48.9,21.2 57.2,36.9 65.6,7.0 74.0,36.9 82.3,24.0 90.7,22.1 99.1,36.9 107.4,36.9 115.8,22.1 124.2,36.9 132.6,36.9 140.9,20.8 149.3,30.1 157.7,20.8 166.0,41.0 174.4,35.2 182.8,41.0 191.1,41.0 199.5,41.0 207.9,41.0 216.3,41.0 224.6,41.0 233.0,41.0" fill="none" stroke="#5ba3dc" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="fade" cx="174.4" cy="35.2" r="5" fill="#e8c27a" stroke="#5ba3dc" stroke-width="2"/>
 </svg>

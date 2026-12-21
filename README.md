@@ -43,7 +43,7 @@ The first five repos work together to estimate whether an uncrewed asteroid mini
 
 <table>
   <tr>
-    <td width="24%" valign="top"><b><a href="https://github.com/loggger101/economicspace">economicspace</a></b><br/><sub>the pipeline</sub><br/><sub>35,693 lines of code</sub><br/><sub>118,775 total lines</sub><br/><picture><img src="docs/sparks/economicspace.svg" width="120" alt="My commits to economicspace each week since August 2026: 494 in all, 79 in the busiest week"></picture></td>
+    <td width="24%" valign="top"><b><a href="https://github.com/loggger101/economicspace">economicspace</a></b><br/><sub>the pipeline</sub><br/><sub>40,454 lines of code</sub><br/><sub>127,931 total lines</sub><br/><picture><img src="docs/sparks/economicspace.svg" width="120" alt="My commits to economicspace each week since August 2026: 555 in all, 84 in the busiest week"></picture></td>
     <td valign="top"><p>The main pipeline. It installs a pinned catalog release from AsteroidCatalog and pinned prices from spacevalue, costs the transport with spacecost, then runs the rocket equation and a cost cascade to rank targets by profit. That ranking stage, Stage 4, runs in Rust by default where it's installed, answering bit for bit as the Python does but faster; the Python stays as the fallback.</p><picture><img src="docs/badges/python.svg" alt="Python"></picture> <picture><img src="docs/badges/rust.svg" alt="Rust"></picture> <picture><img src="docs/badges/pandas.svg" alt="pandas"></picture> <picture><img src="docs/badges/docker.svg" alt="Docker"></picture></td>
   </tr>
   <tr>
@@ -95,7 +95,7 @@ The first five repos work together to estimate whether an uncrewed asteroid mini
 **Where it stands.** One row for each place the pipeline can deliver to, from its latest full-catalog runs: what the best mission costs for each dollar its cargo earns (filled dot) and what the median asteroid's does (open dot). Left of the dashed line, a mission pays for itself; none does yet.
 
 <p align="center">
-  <picture><source media="(max-width: 600px)" srcset="docs/breakeven-compact.svg"><img src="docs/breakeven.svg" width="100%" alt="Where the asteroid-mining pipeline stands: no destination breaks even yet. Cost per dollar earned, best mission and median asteroid, from economicspace's latest full-catalog runs: Mars surface 1.21× (2005 QP87 (X)), median 2.79×; Lunar surface 2.79× (2018 DT (M)), median 19.9×; Mars orbit 4.61× (350751 (B)), median 16.4×; Cislunar 4.90× (2018 DT (M)), median 31.8×; GEO 6.99× (2021 CX5 (D)), median 153×; GTO 9.42× (2021 CX5 (D)), median 180×; LEO 17.4× (2018 DT (M)), median 93.7×; Earth surface 5,483× (2014 YN (M)), median 40,448×."></picture>
+  <picture><source media="(max-width: 600px)" srcset="docs/breakeven-compact.svg"><img src="docs/breakeven.svg" width="100%" alt="Where the asteroid-mining pipeline stands: no destination breaks even yet. Cost per dollar earned, best mission and median asteroid, from economicspace's latest full-catalog runs: Mars surface 1.60× (2005 QP87 (X)), median 3.71×; Lunar surface 2.79× (2018 DT (M)), median 19.9×; Mars orbit 4.61× (350751 (B)), median 16.4×; Cislunar 4.90× (2018 DT (M)), median 31.8×; GEO 6.99× (2021 CX5 (D)), median 153×; GTO 9.42× (2021 CX5 (D)), median 180×; LEO 17.4× (2018 DT (M)), median 93.8×; Earth surface 5,935× (2014 YN (M)), median 43,060×."></picture>
 </p>
 
 **What it rests on.** The 2,061 sources in General_Research, in 30 domains, one bar for each, split by authority: T1 peer-reviewed papers, T2 NASA, ESA and AIAA reports, T3 government data with a DOI, and T4 grey sources such as company documents, price pages and my own audit records of pinned code. 41% are T1 or T2. The biggest, launch economics with 358, is mostly grey sources (267).
@@ -235,14 +235,14 @@ Both repos are private, but the sites are public.
 Every commit I've made to the repos above, from the first to this week. Each ring is one section of this page, the outermost the first; time runs clockwise from twelve o'clock, and a bigger dot is a busier week. Bots' commits aren't counted.
 
 <p align="center">
-  <picture><source media="(max-width: 600px)" srcset="docs/activity-compact.svg"><img src="docs/activity.svg" width="100%" alt="Every commit I've made to these repos, from the first on 23 Nov 2025 to 15 Dec 2026, drawn as one orbit per section of this page: 4,176 in all, Space economics 1,180, Planetary science 392, Deep learning 15, Simulation 185, Rare-disease work 493, Elsewhere 1,911. Busiest week: 356 commits, the week of 5 Oct 2026. Latest: economicspace, 11 Dec 2026."></picture>
+  <picture><source media="(max-width: 600px)" srcset="docs/activity-compact.svg"><img src="docs/activity.svg" width="100%" alt="Every commit I've made to these repos, from the first on 23 Nov 2025 to 21 Dec 2026, drawn as one orbit per section of this page: 4,237 in all, Space economics 1,241, Planetary science 392, Deep learning 15, Simulation 185, Rare-disease work 493, Elsewhere 1,911. Busiest week: 356 commits, the week of 5 Oct 2026. Latest: economicspace, 20 Dec 2026."></picture>
 </p>
 
 My latest commits:
 
 <!-- latest commits -->
-- 11 Dec · [economicspace](https://github.com/loggger101/economicspace/commit/d707095c7a57708d3d0a482e420a2489e05055bd): master 1.99.4: gate row (91 steps, 0 bad, plants still hit)
-- 11 Dec · [economicspace](https://github.com/loggger101/economicspace/commit/f6f38e70230b745108453e484e47ccdfa98b6db0): master 1.99.4 docs: M10; A/B and verify rows
+- 20 Dec · [economicspace](https://github.com/loggger101/economicspace/commit/74040e6f52f10920520b1bb00757800b70f806a6): verification sheet: the calendar charge divides the rig credit by W on the page; master v1.99.15…
+- 20 Dec · [economicspace](https://github.com/loggger101/economicspace/commit/6f3efeb94ccce60882605747391d6da3c1935c86): verification sheet: every operand is in a row or table its step cites; tables tagged; Stage 2's…
 - 11 Dec · [asteroid-belt-gradient](https://github.com/loggger101/asteroid-belt-gradient/commit/4862ac5bac2be4c057a7726b2dd0e0b1d456e5f3): Update README
 - 11 Dec · [asteroid-belt-gradient](https://github.com/loggger101/asteroid-belt-gradient/commit/ea24a7189434f1afaea55eeb571d67c68b016d41): Update README
 - 11 Dec · [AsteroidCatalog](https://github.com/loggger101/AsteroidCatalog/commit/b08123643459d6ca3d35fb0daded3e0a9f36201d): Update README
@@ -254,7 +254,7 @@ My latest commits:
 The lines of code under each repo's name, added up by language.
 
 <p align="center">
-  <picture><source media="(max-width: 600px)" srcset="docs/languages-compact.svg"><img src="docs/languages.svg" width="100%" alt="172,998 lines of code in 12 languages: Python 136,028 (78.6%), MATLAB 8,572 (5.0%), Rust 7,016 (4.1%), Perl 6,705 (3.9%), JavaScript 5,453 (3.2%), HTML 4,686 (2.7%), CSS, Shell, PowerShell, Batchfile, VBScript and Dockerfile 4,538 (2.6%)."></picture>
+  <picture><source media="(max-width: 600px)" srcset="docs/languages-compact.svg"><img src="docs/languages.svg" width="100%" alt="177,759 lines of code in 12 languages: Python 139,973 (78.7%), MATLAB 8,572 (4.8%), Rust 7,809 (4.4%), Perl 6,705 (3.8%), JavaScript 5,453 (3.1%), HTML 4,686 (2.6%), CSS, Shell, PowerShell, Batchfile, VBScript and Dockerfile 4,561 (2.6%)."></picture>
 </p>
 
 ### <picture><img src="docs/icons/flybys.svg" width="24" height="24" align="top" alt=""></picture> Passing Earth this week
@@ -262,7 +262,7 @@ The lines of code under each repo's name, added up by language.
 The asteroids coming within 20 lunar distances of Earth in the week ahead, from NASA/JPL's close-approach data, refreshed every Monday. On the dial, each one sits at the day and distance of its closest approach. The sizes are estimates from each body's brightness, as almost none has been measured.
 
 <p align="center">
-  <picture><source media="(max-width: 600px)" srcset="docs/flybys-compact.svg"><img src="docs/flybys.svg" width="100%" alt="Asteroids passing Earth within 20 lunar distances, 15–21 Dec 2026 (NASA/JPL close-approach data): 6 in all. 2026 XY, 7.7 lunar distances on Wed 16 Dec, 27–60 m, 16.1 km/s; 2026 XE5, 9.1 lunar distances on Fri 18 Dec, 17–38 m, 7.7 km/s; 2026 XW2, 13.2 lunar distances on Sun 20 Dec, 24–54 m, 13.0 km/s; 2026 WD4, 13.8 lunar distances on Tue 15 Dec, 32–71 m, 6.8 km/s; 2018 FQ4, 16.7 lunar distances on Sat 19 Dec, 10–23 m, 10.4 km/s; 2025 YN, 18.2 lunar distances on Fri 18 Dec, 16–35 m, 13.1 km/s."></picture>
+  <picture><source media="(max-width: 600px)" srcset="docs/flybys-compact.svg"><img src="docs/flybys.svg" width="100%" alt="Asteroids passing Earth within 20 lunar distances, 21–27 Dec 2026 (NASA/JPL close-approach data): 14 in all. 2026 YP, 1.4 lunar distances on Sun 27 Dec, 3–8 m, 2.3 km/s; 2026 YO1, 2.5 lunar distances on Wed 23 Dec, 6–14 m, 6.0 km/s; 2026 YV, 2.7 lunar distances on Mon 21 Dec, 43–97 m, 8.8 km/s; 2026 YG, 8.1 lunar distances on Wed 23 Dec, 10–22 m, 7.4 km/s; 2026 YF, 8.3 lunar distances on Mon 21 Dec, 9–19 m, 9.4 km/s; 2026 XT6, 13.3 lunar distances on Wed 23 Dec, 16–36 m, 7.2 km/s; 2026 YD, 13.6 lunar distances on Sun 27 Dec, 20–44 m, 8.2 km/s; 2026 XF3, 13.6 lunar distances on Fri 25 Dec, 16–36 m, 6.2 km/s; and 6 more farther out."></picture>
 </p>
 
 ### <picture><img src="docs/icons/contact.svg" width="24" height="24" align="top" alt=""></picture> Get in touch
