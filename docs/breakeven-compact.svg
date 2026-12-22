@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 666" width="680" height="666" role="img" aria-label="Where the asteroid-mining pipeline stands: no destination breaks even yet. Cost per dollar earned, best mission and median asteroid, from economicspace&#x27;s latest full-catalog runs: Mars surface 1.60× (2005 QP87 (X)), median 3.71×; Lunar surface 2.79× (2018 DT (M)), median 19.9×; Mars orbit 4.61× (350751 (B)), median 16.4×; Cislunar 4.90× (2018 DT (M)), median 31.8×; GEO 6.99× (2021 CX5 (D)), median 153×; GTO 9.42× (2021 CX5 (D)), median 180×; LEO 17.4× (2018 DT (M)), median 93.8×; Earth surface 5,935× (2014 YN (M)), median 43,060×.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 666" width="680" height="666" role="img" aria-label="Where the asteroid-mining pipeline stands: no destination breaks even yet. Cost per dollar earned, best mission and median asteroid, from economicspace&#x27;s latest full-catalog runs: Mars surface 1.60× (2005 QP87 (X)), median 3.78×; Lunar surface 2.79× (2018 DT (M)), median 21.0×; Mars orbit 4.61× (350751 (B)), median 16.6×; Cislunar 4.90× (2018 DT (M)), median 33.2×; GEO 6.99× (2021 CX5 (D)), median 158×; GTO 9.42× (2021 CX5 (D)), median 186×; LEO 17.6× (2018 DT (M)), median 97.1×; Earth surface 5,935× (2014 YN (M)), median 44,085×.">
 <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1020"/><stop offset="0.6" stop-color="#0f1e3d"/><stop offset="1" stop-color="#112650"/></linearGradient></defs>
 <style>
   .tw { animation: tw 4s ease-in-out infinite; }
@@ -32,46 +32,46 @@
 <text x="503.0" y="585.8" text-anchor="middle" font-size="21.1" fill="#7d8fb3">10k×</text>
 <text x="36" y="212.2" font-size="24" fill="#b9c6e4">Mars surface</text>
 <line x1="206.0" y1="203.8" x2="536.0" y2="203.8" stroke="#2a3b63" stroke-width="1"/>
-<line class="fade" x1="241.0" y1="203.8" x2="266.1" y2="203.8" stroke="#5ba3dc" stroke-opacity="0.45" stroke-width="6.0" stroke-linecap="round" style="animation-delay:0.20s"/>
-<circle cx="266.1" cy="203.8" r="7.2" fill="#0f1e3d" stroke="#7d8fb3" stroke-width="2"/>
-<circle class="slide" cx="241.0" cy="203.8" r="8.6" fill="#5ba3dc" style="--from:25.1px;animation-delay:0.20s"/>
+<line class="fade" x1="241.0" y1="203.8" x2="266.6" y2="203.8" stroke="#5ba3dc" stroke-opacity="0.45" stroke-width="6.0" stroke-linecap="round" style="animation-delay:0.20s"/>
+<circle cx="266.6" cy="203.8" r="7.2" fill="#0f1e3d" stroke="#7d8fb3" stroke-width="2"/>
+<circle class="slide" cx="241.0" cy="203.8" r="8.6" fill="#5ba3dc" style="--from:25.7px;animation-delay:0.20s"/>
 <text x="636.8" y="212.2" text-anchor="end" font-size="24" fill="#dbe3f5">1.60×</text>
 <text x="36" y="258.2" font-size="24" fill="#b9c6e4">Lunar surface</text>
 <line x1="206.0" y1="249.8" x2="536.0" y2="249.8" stroke="#2a3b63" stroke-width="1"/>
-<line class="fade" x1="257.5" y1="249.8" x2="316.4" y2="249.8" stroke="#5ba3dc" stroke-opacity="0.45" stroke-width="6.0" stroke-linecap="round" style="animation-delay:0.30s"/>
-<circle cx="316.4" cy="249.8" r="7.2" fill="#0f1e3d" stroke="#7d8fb3" stroke-width="2"/>
-<circle class="slide" cx="257.5" cy="249.8" r="8.6" fill="#5ba3dc" style="--from:58.9px;animation-delay:0.30s"/>
+<line class="fade" x1="257.5" y1="249.8" x2="318.1" y2="249.8" stroke="#5ba3dc" stroke-opacity="0.45" stroke-width="6.0" stroke-linecap="round" style="animation-delay:0.30s"/>
+<circle cx="318.1" cy="249.8" r="7.2" fill="#0f1e3d" stroke="#7d8fb3" stroke-width="2"/>
+<circle class="slide" cx="257.5" cy="249.8" r="8.6" fill="#5ba3dc" style="--from:60.5px;animation-delay:0.30s"/>
 <text x="636.8" y="258.2" text-anchor="end" font-size="24" fill="#dbe3f5">2.79×</text>
 <text x="36" y="304.2" font-size="24" fill="#b9c6e4">Mars orbit</text>
 <line x1="206.0" y1="295.8" x2="536.0" y2="295.8" stroke="#2a3b63" stroke-width="1"/>
-<line class="fade" x1="272.6" y1="295.8" x2="310.7" y2="295.8" stroke="#5ba3dc" stroke-opacity="0.45" stroke-width="6.0" stroke-linecap="round" style="animation-delay:0.40s"/>
-<circle cx="310.7" cy="295.8" r="7.2" fill="#0f1e3d" stroke="#7d8fb3" stroke-width="2"/>
-<circle class="slide" cx="272.6" cy="295.8" r="8.6" fill="#5ba3dc" style="--from:38.0px;animation-delay:0.40s"/>
+<line class="fade" x1="272.6" y1="295.8" x2="311.0" y2="295.8" stroke="#5ba3dc" stroke-opacity="0.45" stroke-width="6.0" stroke-linecap="round" style="animation-delay:0.40s"/>
+<circle cx="311.0" cy="295.8" r="7.2" fill="#0f1e3d" stroke="#7d8fb3" stroke-width="2"/>
+<circle class="slide" cx="272.6" cy="295.8" r="8.6" fill="#5ba3dc" style="--from:38.4px;animation-delay:0.40s"/>
 <text x="636.8" y="304.2" text-anchor="end" font-size="24" fill="#dbe3f5">4.61×</text>
 <text x="36" y="350.2" font-size="24" fill="#b9c6e4">Cislunar</text>
 <line x1="206.0" y1="341.8" x2="536.0" y2="341.8" stroke="#2a3b63" stroke-width="1"/>
-<line class="fade" x1="274.5" y1="341.8" x2="330.5" y2="341.8" stroke="#5ba3dc" stroke-opacity="0.45" stroke-width="6.0" stroke-linecap="round" style="animation-delay:0.50s"/>
-<circle cx="330.5" cy="341.8" r="7.2" fill="#0f1e3d" stroke="#7d8fb3" stroke-width="2"/>
-<circle class="slide" cx="274.5" cy="341.8" r="8.6" fill="#5ba3dc" style="--from:56.1px;animation-delay:0.50s"/>
+<line class="fade" x1="274.5" y1="341.8" x2="331.9" y2="341.8" stroke="#5ba3dc" stroke-opacity="0.45" stroke-width="6.0" stroke-linecap="round" style="animation-delay:0.50s"/>
+<circle cx="331.9" cy="341.8" r="7.2" fill="#0f1e3d" stroke="#7d8fb3" stroke-width="2"/>
+<circle class="slide" cx="274.5" cy="341.8" r="8.6" fill="#5ba3dc" style="--from:57.4px;animation-delay:0.50s"/>
 <text x="636.8" y="350.2" text-anchor="end" font-size="24" fill="#dbe3f5">4.90×</text>
 <text x="36" y="396.2" font-size="24" fill="#b9c6e4">GEO</text>
 <line x1="206.0" y1="387.8" x2="536.0" y2="387.8" stroke="#2a3b63" stroke-width="1"/>
-<line class="fade" x1="285.1" y1="387.8" x2="377.6" y2="387.8" stroke="#5ba3dc" stroke-opacity="0.45" stroke-width="6.0" stroke-linecap="round" style="animation-delay:0.60s"/>
-<circle cx="377.6" cy="387.8" r="7.2" fill="#0f1e3d" stroke="#7d8fb3" stroke-width="2"/>
-<circle class="slide" cx="285.1" cy="387.8" r="8.6" fill="#5ba3dc" style="--from:92.5px;animation-delay:0.60s"/>
+<line class="fade" x1="285.1" y1="387.8" x2="378.6" y2="387.8" stroke="#5ba3dc" stroke-opacity="0.45" stroke-width="6.0" stroke-linecap="round" style="animation-delay:0.60s"/>
+<circle cx="378.6" cy="387.8" r="7.2" fill="#0f1e3d" stroke="#7d8fb3" stroke-width="2"/>
+<circle class="slide" cx="285.1" cy="387.8" r="8.6" fill="#5ba3dc" style="--from:93.5px;animation-delay:0.60s"/>
 <text x="636.8" y="396.2" text-anchor="end" font-size="24" fill="#dbe3f5">6.99×</text>
 <text x="36" y="442.2" font-size="24" fill="#b9c6e4">GTO</text>
 <line x1="206.0" y1="433.8" x2="536.0" y2="433.8" stroke="#2a3b63" stroke-width="1"/>
-<line class="fade" x1="294.1" y1="433.8" x2="382.5" y2="433.8" stroke="#5ba3dc" stroke-opacity="0.45" stroke-width="6.0" stroke-linecap="round" style="animation-delay:0.70s"/>
-<circle cx="382.5" cy="433.8" r="7.2" fill="#0f1e3d" stroke="#7d8fb3" stroke-width="2"/>
-<circle class="slide" cx="294.1" cy="433.8" r="8.6" fill="#5ba3dc" style="--from:88.4px;animation-delay:0.70s"/>
+<line class="fade" x1="294.1" y1="433.8" x2="383.5" y2="433.8" stroke="#5ba3dc" stroke-opacity="0.45" stroke-width="6.0" stroke-linecap="round" style="animation-delay:0.70s"/>
+<circle cx="383.5" cy="433.8" r="7.2" fill="#0f1e3d" stroke="#7d8fb3" stroke-width="2"/>
+<circle class="slide" cx="294.1" cy="433.8" r="8.6" fill="#5ba3dc" style="--from:89.4px;animation-delay:0.70s"/>
 <text x="636.8" y="442.2" text-anchor="end" font-size="24" fill="#dbe3f5">9.42×</text>
 <text x="36" y="488.2" font-size="24" fill="#b9c6e4">LEO</text>
 <line x1="206.0" y1="479.8" x2="536.0" y2="479.8" stroke="#2a3b63" stroke-width="1"/>
-<line class="fade" x1="312.5" y1="479.8" x2="363.0" y2="479.8" stroke="#5ba3dc" stroke-opacity="0.45" stroke-width="6.0" stroke-linecap="round" style="animation-delay:0.80s"/>
-<circle cx="363.0" cy="479.8" r="7.2" fill="#0f1e3d" stroke="#7d8fb3" stroke-width="2"/>
-<circle class="slide" cx="312.5" cy="479.8" r="8.6" fill="#5ba3dc" style="--from:50.5px;animation-delay:0.80s"/>
-<text x="636.8" y="488.2" text-anchor="end" font-size="24" fill="#dbe3f5">17.4×</text>
+<line class="fade" x1="312.7" y1="479.8" x2="364.0" y2="479.8" stroke="#5ba3dc" stroke-opacity="0.45" stroke-width="6.0" stroke-linecap="round" style="animation-delay:0.80s"/>
+<circle cx="364.0" cy="479.8" r="7.2" fill="#0f1e3d" stroke="#7d8fb3" stroke-width="2"/>
+<circle class="slide" cx="312.7" cy="479.8" r="8.6" fill="#5ba3dc" style="--from:51.3px;animation-delay:0.80s"/>
+<text x="636.8" y="488.2" text-anchor="end" font-size="24" fill="#dbe3f5">17.6×</text>
 <text x="36" y="534.2" font-size="24" fill="#b9c6e4">Earth surface</text>
 <line x1="206.0" y1="525.8" x2="536.0" y2="525.8" stroke="#2a3b63" stroke-width="1"/>
 <line class="fade" x1="487.4" y1="525.8" x2="536.0" y2="525.8" stroke="#5ba3dc" stroke-opacity="0.45" stroke-width="6.0" stroke-linecap="round" style="animation-delay:0.90s"/>

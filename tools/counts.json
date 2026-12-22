@@ -3,10 +3,10 @@
   "skills": 256,
   "skill_categories": 23,
   "loc": {
-    "economicspace": 40454,
+    "economicspace": 41942,
     "AsteroidCatalog": 8695,
     "spacevalue": 4742,
-    "spacecost": 10099,
+    "spacecost": 10123,
     "General_Research": 2595,
     "starred-repos": 3864,
     "asteroid-belt-gradient": 3170,
@@ -19,14 +19,14 @@
     "quietlaunch": 1094,
     "quietqueue": 653,
     "samebytes": 2057,
-    "aspirecures": 10683,
+    "aspirecures": 11309,
     "SistersHopeFoundation": 5219
   },
   "lines": {
-    "economicspace": 127931,
+    "economicspace": 132454,
     "AsteroidCatalog": 21787,
     "spacevalue": 11539,
-    "spacecost": 20670,
+    "spacecost": 20734,
     "General_Research": 95153,
     "starred-repos": 11530,
     "asteroid-belt-gradient": 6985,
@@ -39,14 +39,14 @@
     "quietlaunch": 2359,
     "quietqueue": 1714,
     "samebytes": 4453,
-    "aspirecures": 20805,
+    "aspirecures": 21967,
     "SistersHopeFoundation": 11270
   },
   "languages": {
     "economicspace": {
-      "Python": 32392,
-      "Rust": 7220,
-      "Shell": 544,
+      "Python": 33408,
+      "Rust": 7680,
+      "Shell": 556,
       "Batchfile": 229,
       "VBScript": 39,
       "Dockerfile": 19,
@@ -62,7 +62,7 @@
       "Shell": 19
     },
     "spacecost": {
-      "Python": 10080,
+      "Python": 10104,
       "Shell": 19
     },
     "General_Research": {
@@ -116,9 +116,9 @@
       "Shell": 19
     },
     "aspirecures": {
-      "Perl": 6705,
-      "JavaScript": 3488,
-      "Shell": 385,
+      "Perl": 7112,
+      "JavaScript": 3680,
+      "Shell": 412,
       "CSS": 105
     },
     "SistersHopeFoundation": {
@@ -130,11 +130,11 @@
     }
   },
   "activity": {
-    "as_of": "2026-12-21",
+    "as_of": "2026-12-22",
     "repos": {
       "economicspace": {
         "first": "2026-08-05",
-        "last": "2026-12-20",
+        "last": "2026-12-22",
         "weeks": {
           "2026-08-03": 54,
           "2026-08-10": 22,
@@ -154,23 +154,24 @@
           "2026-11-16": 45,
           "2026-11-23": 4,
           "2026-12-07": 84,
-          "2026-12-14": 56
+          "2026-12-14": 56,
+          "2026-12-21": 41
         },
         "recent": [
           [
-            "74040e6f52f10920520b1bb00757800b70f806a6",
-            "2026-12-20",
-            "verification sheet: the calendar charge divides the rig credit by W on the page; master v1.99.15 measurements"
+            "089608ee0e6fcb5cb2cb91d47da85b4f478f6b58",
+            "2026-12-22",
+            "Docs for calc 1.49.16 / master 1.100.4: rows by column, a winner evaluated once"
           ],
           [
-            "6f3efeb94ccce60882605747391d6da3c1935c86",
-            "2026-12-20",
-            "verification sheet: every operand is in a row or table its step cites; tables tagged; Stage 2's downleg and the last solve's state worked out"
+            "2765e71f16c05128aac2e5cf85c276f69ac946ac",
+            "2026-12-22",
+            "versions: the furthest mover flown at six tank weights"
           ],
           [
-            "a6fc423c340de7f6b8e1978e02550b297a349f8a",
-            "2026-12-20",
-            "docs: the rust workflow (es_core on Linux x86-64 and arm64), its first run, and es_core in the Spark setup"
+            "b594e72bd7721cc6ad235d52eeea993dfe452e6d",
+            "2026-12-22",
+            "run13: the xenon tank's full default cells recorded at all eight destinations (master v1.100.3)"
           ]
         ]
       },
@@ -248,7 +249,7 @@
       },
       "spacecost": {
         "first": "2026-09-07",
-        "last": "2026-12-02",
+        "last": "2026-12-21",
         "weeks": {
           "2026-09-07": 6,
           "2026-09-14": 6,
@@ -261,9 +262,15 @@
           "2026-11-02": 4,
           "2026-11-09": 7,
           "2026-11-16": 26,
-          "2026-11-30": 8
+          "2026-11-30": 8,
+          "2026-12-21": 2
         },
         "recent": [
+          [
+            "6d48802172dff8b7e4a129124b9faf8cecf6d323",
+            "2026-12-21",
+            "0.24.0 (contract 1.32.0): xenon's tank is the one Dawn flew"
+          ],
           [
             "9780c86d3e3eba2c7beb868d14a68e63f87846e5",
             "2026-12-02",
@@ -273,11 +280,6 @@
             "a570bbf203ff89db1538de2a71aaf4c3859f3986",
             "2026-12-02",
             "0.22.0 (contract 1.31.0): three propulsion rows move, ~50 notes scoped"
-          ],
-          [
-            "08894bebfcf682c4f0968bea821e751c4dec309b",
-            "2026-12-02",
-            "0.21.0 (contract 1.30.0): thirteen General_Research candidates move values"
           ]
         ]
       },
@@ -678,7 +680,7 @@
       },
       "aspirecures": {
         "first": "2026-06-14",
-        "last": "2026-10-26",
+        "last": "2026-12-21",
         "weeks": {
           "2026-06-08": 5,
           "2026-06-15": 44,
@@ -699,7 +701,10 @@
           "2026-09-28": 24,
           "2026-10-05": 7,
           "2026-10-12": 24,
-          "2026-10-26": 2
+          "2026-10-26": 2,
+          "2026-12-07": 6,
+          "2026-12-14": 72,
+          "2026-12-21": 3
         }
       },
       "SistersHopeFoundation": {
@@ -757,54 +762,54 @@
       "dest": "mars_surface",
       "best": 1.6042,
       "winner": "2005 QP87 (X)",
-      "median": 3.7083
+      "median": 3.776
     },
     {
       "dest": "lunar_surface",
       "best": 2.7878,
       "winner": "2018 DT (M)",
-      "median": 19.8543
+      "median": 20.9825
     },
     {
       "dest": "mars_orbit",
       "best": 4.6088,
       "winner": "350751 (B)",
-      "median": 16.3851
+      "median": 16.587
     },
     {
       "dest": "cislunar",
       "best": 4.903,
       "winner": "2018 DT (M)",
-      "median": 31.7741
+      "median": 33.2472
     },
     {
       "dest": "geo",
       "best": 6.9903,
       "winner": "2021 CX5 (D)",
-      "median": 152.6598
+      "median": 157.6972
     },
     {
       "dest": "gto",
       "best": 9.4187,
       "winner": "2021 CX5 (D)",
-      "median": 179.6321
+      "median": 185.6148
     },
     {
       "dest": "leo",
-      "best": 17.4186,
+      "best": 17.5554,
       "winner": "2018 DT (M)",
-      "median": 93.8083
+      "median": 97.1006
     },
     {
       "dest": "earth_surface",
       "best": 5935.04,
       "winner": "2014 YN (M)",
-      "median": 43060.35
+      "median": 44085.41
     }
   ],
   "flybys": {
-    "from": "2026-12-21",
-    "to": "2026-12-28",
+    "from": "2026-12-22",
+    "to": "2026-12-29",
     "source": "NASA/JPL SBDB Close Approach Data API",
     "rows": [
       {
@@ -824,27 +829,11 @@
         "diameter_km": null
       },
       {
-        "des": "2026 YV",
-        "time": "2026-Dec-21 10:02",
-        "dist_au": 0.00681707342884292,
-        "v_kms": 8.83720824536672,
-        "h": 23.934,
-        "diameter_km": null
-      },
-      {
         "des": "2026 YG",
         "time": "2026-Dec-23 22:39",
         "dist_au": 0.0209371159042915,
         "v_kms": 7.43422735269698,
         "h": 27.123,
-        "diameter_km": null
-      },
-      {
-        "des": "2026 YF",
-        "time": "2026-Dec-21 09:21",
-        "dist_au": 0.0214496434784237,
-        "v_kms": 9.37511894556138,
-        "h": 27.44,
         "diameter_km": null
       },
       {
@@ -872,6 +861,14 @@
         "diameter_km": null
       },
       {
+        "des": "2026 XD5",
+        "time": "2026-Dec-28 08:19",
+        "dist_au": 0.0383640972902854,
+        "v_kms": 6.63305111825413,
+        "h": 25.93,
+        "diameter_km": null
+      },
+      {
         "des": "2026 XJ9",
         "time": "2026-Dec-24 00:22",
         "dist_au": 0.0392756869118233,
@@ -885,6 +882,14 @@
         "dist_au": 0.0397311205479323,
         "v_kms": 7.67157289378591,
         "h": 27.81,
+        "diameter_km": null
+      },
+      {
+        "des": "2024 XH2",
+        "time": "2026-Dec-28 06:47",
+        "dist_au": 0.0414412302788231,
+        "v_kms": 8.3950350350406,
+        "h": 23.86,
         "diameter_km": null
       },
       {
@@ -1234,7 +1239,7 @@
     }
   ],
   "badges": {
-    "as_of": "2026-12-21"
+    "as_of": "2026-12-22"
   },
   "value": {
     "release": "prices-2026-12-02",
@@ -1346,7 +1351,7 @@
     ]
   },
   "launch": {
-    "version": "0.23.0",
+    "version": "0.24.0",
     "rows": [
       {
         "name": "New Glenn",

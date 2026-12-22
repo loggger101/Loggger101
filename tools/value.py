@@ -1,6 +1,6 @@
 """Generate the value chart (docs/value.svg, docs/value-compact.svg): what a kilogram is
-worth at each place spacevalue prices it, from its price tables. That is one more place
-than the break-even chart has rows (GTO), since economicspace has no full-catalog run there.
+worth at each place spacevalue prices it, from its price tables: the same eight places as
+the break-even chart's rows.
 
 One row for each destination, Earth's surface first, and on each a mark for each of three
 things an asteroid holds: water (a circle), iron (a square) and platinum (a diamond), on a
