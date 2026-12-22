@@ -123,6 +123,25 @@ def delay(k, after=0.0):
     return f"animation-delay:{0.2 + after + 0.15 * k:.2f}s"
 
 
+def moon_spot(cx, cy, ring, font, taken):
+    """Where "Moon" goes beside its ring: (x, baseline y, text-anchor). Three o'clock, or, if an
+    asteroid or its number (taken: (x, y, radius) each) is there, the first clear place of
+    the rest; with none clear, the one with the most room. Twelve o'clock is the other rings'."""
+    def room(spot):
+        x, y, anchor = spot
+        wide = font * 2.7
+        left = x - {"start": 0, "middle": wide / 2, "end": wide}[anchor]
+        top = y - font * 0.8
+        return min((math.hypot(max(left - tx, 0, tx - left - wide), max(top - ty, 0, ty - y)) - r
+                    for tx, ty, r in taken), default=math.inf)
+    spots = []
+    for degrees in (0, 180, 45, 135, 90, -45, -135):        # clockwise from three o'clock
+        a = math.radians(degrees)
+        anchor = "middle" if degrees == 90 else "start" if math.cos(a) > 0 else "end"
+        spots.append((cx + (ring + 4) * math.cos(a), cy + (ring + 4) * math.sin(a) + font * (0.4 + 0.5 * math.sin(a)), anchor))
+    return next((s for s in spots if room(s) >= 3), max(spots, key=room))
+
+
 def dial(cx, cy, r_max, size, full):
     """The week round Earth, and each asteroid at its moment and distance."""
     r_min = size * 1.5
@@ -147,8 +166,8 @@ def dial(cx, cy, r_max, size, full):
         parts.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{rad(v):.1f}" fill="none" {style} stroke-width="1.2"/>')
     for v in (5, 10, MAX_LD):
         parts.append(f'<text x="{cx + 4:.1f}" y="{cy - rad(v) - 4:.1f}" font-size="{size * SMALL:.1f}" fill="{DIM}" {HALO}>{v} LD</text>')
-    parts.append(f'<text x="{cx + rad(1) + 4:.1f}" y="{cy + size * 0.3:.1f}" font-size="{size * SMALL:.1f}" fill="{GOLD}" {HALO}>Moon</text>')
     biggest = max((size_m(r)[1] for r in ROWS if size_m(r)), default=1)
+    marks, taken = [], []
     for k, r in enumerate(ROWS):
         a = turn(moment(r))
         x, y = pt(a, rad(ld(r)))
@@ -156,14 +175,18 @@ def dial(cx, cy, r_max, size, full):
         # Dot area follows the likely width (the middle of the range), from a speck to a marble.
         radius = size * (0.25 + 0.4 * math.sqrt(math.sqrt(s[0] * s[1]) / biggest)) if s else size * 0.25
         ox, oy = pt(a, r_max + size * 2)
-        parts.append(f'<circle class="fly" cx="{x:.1f}" cy="{y:.1f}" r="{radius:.1f}" fill="url(#rock)" '
+        marks.append(f'<circle class="fly" cx="{x:.1f}" cy="{y:.1f}" r="{radius:.1f}" fill="url(#rock)" '
                      f'style="--dx:{ox - x:.1f}px;--dy:{oy - y:.1f}px;{delay(k)}"/>')
         # Its number beside it, clockwise of it (out of the day names' way), once it has arrived.
         off = radius + size * 0.55
-        parts.append(f'<text class="fade" x="{x - math.sin(a) * off:.1f}" y="{y + math.cos(a) * off + size * 0.3:.1f}" '
+        nx, ny = x - math.sin(a) * off, y + math.cos(a) * off
+        taken += [(x, y, radius), (nx, ny, size * 0.4)]
+        marks.append(f'<text class="fade" x="{nx:.1f}" y="{ny + size * 0.3:.1f}" '
                      f'text-anchor="middle" font-size="{size * 0.8:.1f}" font-weight="700" fill="{TEXT}" {HALO} '
                      f'style="{delay(k, 1.0)}">{k + 1}</text>')
-    return parts
+    mx, my, anchor = moon_spot(cx, cy, rad(1), size * SMALL, taken)
+    parts.append(f'<text x="{mx:.1f}" y="{my:.1f}" text-anchor="{anchor}" font-size="{size * SMALL:.1f}" fill="{GOLD}" {HALO}>Moon</text>')
+    return parts + marks
 
 
 # A dark outline drawn under a label on the dial, so a spoke or ring passing behind it

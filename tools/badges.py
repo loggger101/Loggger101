@@ -88,7 +88,7 @@ BADGES = {
     "dataset": labeled("Dataset", "Kaggle", "kaggle"),
     "release-AsteroidCatalog": release("AsteroidCatalog"),
     "release-spacevalue": release("spacevalue"),
-    "release-spacecost": release("spacecost"),
+    "release-spacecost": release("spacecost", kind="tag"),   # tagged, not released, since v0.14.0
     "release-asteroid-belt-gradient": release("asteroid-belt-gradient"),
     "release-Mars_Terrestrial_GlobalMosaic_GIS-Data": release("Mars_Terrestrial_GlobalMosaic_GIS-Data"),
     "release-quietlaunch": release("quietlaunch"),

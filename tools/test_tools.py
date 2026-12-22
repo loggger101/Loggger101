@@ -120,6 +120,12 @@ eq("alt counts the rows left off", fb.alt_text([ROW] * (fb.MAX_ROWS + 2)).endswi
 eq("alt leaves nothing off", "farther out" in fb.alt_text([ROW] * fb.MAX_ROWS), False)
 eq("alt for a quiet week", fb.alt_text([]).endswith("none this week."), True)
 
+# "Moon" stands at three o'clock beside its ring, and moves if an asteroid is there.
+clear = fb.moon_spot(0, 0, 60, 16, [(0, 150, 8)])
+eq("Moon at three o'clock", (clear[0], clear[2]), (64, "start"))
+eq("Moon makes way for an asteroid", fb.moon_spot(0, 0, 60, 16, [(80, 0, 6)])[2], "end")
+eq("Moon makes way on both sides", fb.moon_spot(0, 0, 60, 16, [(80, 0, 6), (-80, 0, 6)])[1] > 30, True)
+
 # The break-even verdict (breakeven.py) follows the numbers, so the chart, its alt text and
 # the README's sentence can't say none breaks even once one does.
 be = load("breakeven")

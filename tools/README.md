@@ -223,8 +223,8 @@ refresh reads names a newer release than the JSON counts.
 
 `value.py` draws what spacevalue's price tables say a kilogram is worth at each place they
 price it, from Earth's surface out to the surface of Mars, for three things an asteroid
-holds: water, iron and platinum (`MATERIALS` in `refresh_counts.py`). That is eight rows, one
-more than the break-even chart, since economicspace has never run GTO on the full catalog. Each
+holds: water, iron and platinum (`MATERIALS` in `refresh_counts.py`). That is eight rows, the
+same places as the break-even chart. Each
 material has a colour and a shape of its own, so they read apart without colour; a filled
 mark is sold or used where it is, and an open one is flown home, less the trip. Prices run
 on a log scale with a slot of its own for $0, where platinum lands on the surface of Mars:
