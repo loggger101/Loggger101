@@ -269,7 +269,9 @@ out. Private repos' commit messages are never fetched into `counts.json`.
 
 `refresh_activity.py` counts the commits whose author name or email holds
 `loggger101`, which leaves out the bots (the website's deploy workflow, General_Research's
-cron), from a commit-only clone of each repo. The panel's rings follow `SECTIONS` in
+cron), from a commit-only clone of each repo. The repos split out of
+economicspace with its history (`INHERITED` in `refresh_activity.py`) are counted from the split,
+since economicspace still has the commits before it. The panel's rings follow `SECTIONS` in
 `activity.py`; a repo added to the README goes there too, or `activity.py` stops with an
 error. The orbit runs from my first commit to the week `refresh_activity.py` last ran, so
 the weekly workflow commits a new panel every Monday. Past 60 weeks a dot takes in several
@@ -297,7 +299,8 @@ out for being built, archived, hosted or vendored (notebooks marked documentatio
 `TOTAL_EXCLUDE` in `loc.py` lists the rest that's left out, with the reason beside each:
 other people's text (licences, a downloaded SDSS table, the AAS LaTeX template, fetched
 paper abstracts), machine output (ArcGIS metadata, generated sitemaps and feeds, lock files),
-and the frozen copy of the Mars report The Mars Papers keeps, which the coursework repo counts.
+the frozen copy of the Mars report The Mars Papers keeps, which the coursework repo counts,
+and what the asteroid pipeline's runs wrote (logs, records, frozen tables).
 
 Hermes_Skills has no count, because many of its skills were ported from other repos. The
 workflow runs `loc.py` with `--public-only`, since its token can't clone aspirecures or

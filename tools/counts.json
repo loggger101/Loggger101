@@ -3,11 +3,14 @@
   "skills": 256,
   "skill_categories": 23,
   "loc": {
-    "economicspace": 41942,
+    "economicspace": 5741,
     "AsteroidCatalog": 8695,
-    "spacevalue": 4742,
-    "spacecost": 10123,
-    "General_Research": 2595,
+    "spacevalue": 4749,
+    "spacecost": 10143,
+    "spacemission": 20960,
+    "spaceruns": 5234,
+    "spacesheet": 17352,
+    "General_Research": 2605,
     "starred-repos": 3864,
     "asteroid-belt-gradient": 3170,
     "Mars_Terrestrial_GlobalMosaic_GIS-Data": 36731,
@@ -15,7 +18,7 @@
     "star-spectral-classifier": 2946,
     "drone-target-id": 1509,
     "Satellite-Space-Flight": 34091,
-    "website": 7742,
+    "website": 10923,
     "quietlaunch": 1094,
     "quietqueue": 653,
     "samebytes": 2057,
@@ -23,50 +26,64 @@
     "SistersHopeFoundation": 5219
   },
   "lines": {
-    "economicspace": 132454,
+    "economicspace": 15737,
     "AsteroidCatalog": 21787,
-    "spacevalue": 11539,
-    "spacecost": 20734,
-    "General_Research": 95153,
-    "starred-repos": 11530,
+    "spacevalue": 11575,
+    "spacecost": 20764,
+    "spacemission": 38845,
+    "spaceruns": 8770,
+    "spacesheet": 27266,
+    "General_Research": 95236,
+    "starred-repos": 11532,
     "asteroid-belt-gradient": 6985,
     "Mars_Terrestrial_GlobalMosaic_GIS-Data": 1691201,
     "The-Mars-Papers": 6191,
     "star-spectral-classifier": 7333,
     "drone-target-id": 4779,
     "Satellite-Space-Flight": 56675,
-    "website": 10272,
+    "website": 14279,
     "quietlaunch": 2359,
-    "quietqueue": 1714,
+    "quietqueue": 1713,
     "samebytes": 4453,
     "aspirecures": 21967,
     "SistersHopeFoundation": 11270
   },
   "languages": {
     "economicspace": {
-      "Python": 33408,
-      "Rust": 7680,
-      "Shell": 556,
-      "Batchfile": 229,
+      "Python": 5260,
+      "Shell": 215,
+      "Batchfile": 211,
       "VBScript": 39,
-      "Dockerfile": 19,
-      "PowerShell": 11
+      "Dockerfile": 16
     },
     "AsteroidCatalog": {
       "Python": 8676,
       "Shell": 19
     },
     "spacevalue": {
-      "Python": 4134,
+      "Python": 4141,
       "Rust": 589,
       "Shell": 19
     },
     "spacecost": {
-      "Python": 10104,
+      "Python": 10124,
+      "Shell": 19
+    },
+    "spacemission": {
+      "Python": 12477,
+      "Rust": 8120,
+      "Shell": 363
+    },
+    "spaceruns": {
+      "Python": 5215,
+      "Shell": 19
+    },
+    "spacesheet": {
+      "Python": 17333,
       "Shell": 19
     },
     "General_Research": {
-      "Python": 2595
+      "Python": 2605
     },
     "starred-repos": {
       "Python": 3864
@@ -96,11 +113,11 @@
       "Shell": 23
     },
     "website": {
-      "HTML": 3901,
-      "CSS": 1847,
-      "JavaScript": 1500,
+      "HTML": 4405,
+      "JavaScript": 3984,
+      "CSS": 2029,
       "Python": 302,
-      "PowerShell": 192
+      "PowerShell": 203
     },
     "quietlaunch": {
       "Python": 1075,
@@ -130,11 +147,11 @@
     }
   },
   "activity": {
-    "as_of": "2026-12-22",
+    "as_of": "2026-12-25",
     "repos": {
       "economicspace": {
         "first": "2026-08-05",
-        "last": "2026-12-22",
+        "last": "2026-12-24",
         "weeks": {
           "2026-08-03": 54,
           "2026-08-10": 22,
@@ -155,23 +172,23 @@
           "2026-11-23": 4,
           "2026-12-07": 84,
           "2026-12-14": 56,
-          "2026-12-21": 41
+          "2026-12-21": 106
         },
         "recent": [
           [
-            "089608ee0e6fcb5cb2cb91d47da85b4f478f6b58",
-            "2026-12-22",
-            "Docs for calc 1.49.16 / master 1.100.4: rows by column, a winner evaluated once"
+            "fc7e7e7d6ac8b0a281da2009a0768abbb5b39dfb",
+            "2026-12-24",
+            "Point to spacemission for the output's columns, and hold the progress line"
           ],
           [
-            "2765e71f16c05128aac2e5cf85c276f69ac946ac",
-            "2026-12-22",
-            "versions: the furthest mover flown at six tank weights"
+            "ce8abf13cbb778b7360edc2b99e25f1f25c17769",
+            "2026-12-24",
+            "Move the runtime log out, and correct what the split left behind"
           ],
           [
-            "b594e72bd7721cc6ad235d52eeea993dfe452e6d",
-            "2026-12-22",
-            "run13: the xenon tank's full default cells recorded at all eight destinations (master v1.100.3)"
+            "9afa70309b3ba20140e8a2cbcd4a2fc5e62af349",
+            "2026-12-24",
+            "Keep the designs, plans and decisions of the split into repositories"
           ]
         ]
       },
@@ -211,7 +228,7 @@
       },
       "spacevalue": {
         "first": "2026-08-05",
-        "last": "2026-12-03",
+        "last": "2026-12-24",
         "weeks": {
           "2026-08-03": 18,
           "2026-08-17": 4,
@@ -227,29 +244,30 @@
           "2026-11-02": 7,
           "2026-11-09": 10,
           "2026-11-16": 23,
-          "2026-11-30": 14
+          "2026-11-30": 14,
+          "2026-12-21": 4
         },
         "recent": [
+          [
+            "a3d9b55fe65473fab421207c27e75f86d1e84e8d",
+            "2026-12-24",
+            "List what spacemission and spacesheet read, and bring 0.9.2's pin to main"
+          ],
+          [
+            "ac7a060fa54ba7fa13d7cda9923df71c5753a0b9",
+            "2026-12-24",
+            "Comments: gold, rhodium and iridium clear Mars's downleg, and GEO is the smallest orbital market, not the smallest market"
+          ],
           [
             "042414aaae4ae42a795439a9346ff78eb48c2200",
             "2026-12-03",
             "Comments: GEO water compatibility sensitivity and cislunar nickel-iron delivered form (rc-1028, rc-1033)"
-          ],
-          [
-            "c9ac62c44ca8f92d3e7a41d045f1ac0e64121a3b",
-            "2026-12-03",
-            "0.10.0 (contract 1.25.0): ammonia ceiling in NH3 mass; in-space allocations and Earth product routes labelled beside their comparators"
-          ],
-          [
-            "a2f3f3be4cb32e555cf854b9db331a0359b71838",
-            "2026-12-03",
-            "0.10.0 (contract 1.24.0): six prices and six world-production ceilings re-pinned to USGS MCS 2026 (2025e)"
           ]
         ]
       },
       "spacecost": {
         "first": "2026-09-07",
-        "last": "2026-12-21",
+        "last": "2026-12-24",
         "weeks": {
           "2026-09-07": 6,
           "2026-09-14": 6,
@@ -263,29 +281,101 @@
           "2026-11-09": 7,
           "2026-11-16": 26,
           "2026-11-30": 8,
-          "2026-12-21": 2
+          "2026-12-21": 6
         },
         "recent": [
+          [
+            "aa89dbe8bcd7f4d91455aa935cf3fe208415fd1d",
+            "2026-12-24",
+            "List what spacesheet and spacemission read from here"
+          ],
+          [
+            "4e682fe2734a2e6ed173475a1bc133e71d7135d8",
+            "2026-12-24",
+            "Open economicspace's older notes at the tag that holds them"
+          ],
           [
             "6d48802172dff8b7e4a129124b9faf8cecf6d323",
             "2026-12-21",
             "0.24.0 (contract 1.32.0): xenon's tank is the one Dawn flew"
+          ]
+        ]
+      },
+      "spacemission": {
+        "first": "2026-12-24",
+        "last": "2026-12-24",
+        "weeks": {
+          "2026-12-21": 24
+        },
+        "recent": [
+          [
+            "866d2b7353bcd55b06692cd125d62a7a8825cd49",
+            "2026-12-24",
+            "Take in the guide to the output's columns, and hold the line the dashboard reads"
           ],
           [
-            "9780c86d3e3eba2c7beb868d14a68e63f87846e5",
-            "2026-12-02",
-            "0.23.0 (contract 1.31.1): Mars surface chain gets one EDL boundary"
+            "94addc8e459ee426eced5c43c0bb6bbeefc1d9e4",
+            "2026-12-24",
+            "Test the log reader beside its check: the contract file also runs without a checkout"
           ],
           [
-            "a570bbf203ff89db1538de2a71aaf4c3859f3986",
-            "2026-12-02",
-            "0.22.0 (contract 1.31.0): three propulsion rows move, ~50 notes scoped"
+            "221ed8cdcdd35e692f1935b7e57e1d1cd543852e",
+            "2026-12-24",
+            "Hold every measured runtime to the log of the run that took it"
+          ]
+        ]
+      },
+      "spaceruns": {
+        "first": "2026-12-24",
+        "last": "2026-12-24",
+        "weeks": {
+          "2026-12-21": 21
+        },
+        "recent": [
+          [
+            "5cc3a496d585c1758cb69ff523b452b4cea9fa04",
+            "2026-12-24",
+            "Hold the records to spacemission's reader, where the runtimes are"
+          ],
+          [
+            "5324a0b48693180816c6b3cbfbcab015cd3b6af3",
+            "2026-12-24",
+            "Open economicspace's older notes at the tag that holds them"
+          ],
+          [
+            "94623483f01729af79277190ee0ae64b47119147",
+            "2026-12-24",
+            "Stop a result on three more warnings, hold a resumed run to its archives folder, and name a file that cannot be read"
+          ]
+        ]
+      },
+      "spacesheet": {
+        "first": "2026-12-23",
+        "last": "2026-12-24",
+        "weeks": {
+          "2026-12-21": 20
+        },
+        "recent": [
+          [
+            "58082b9e232031b2df35476d125cce60c90a46b7",
+            "2026-12-24",
+            "Say where the model's own constants are cited"
+          ],
+          [
+            "1f83bcdce40b328a2355ef7a73438616d6eacd0b",
+            "2026-12-24",
+            "Name an installed package's file as one wherever it is, take a printed label back, and say where the frozen tables' files are"
+          ],
+          [
+            "a689549ceee251b064d0a5a103789ef5b81964fe",
+            "2026-12-24",
+            "Cite the model's lines in the file that holds them, package or checkout"
           ]
         ]
       },
       "General_Research": {
         "first": "2026-09-17",
-        "last": "2026-12-08",
+        "last": "2026-12-24",
         "weeks": {
           "2026-09-14": 42,
           "2026-09-21": 53,
@@ -299,29 +389,30 @@
           "2026-11-16": 57,
           "2026-11-23": 4,
           "2026-11-30": 20,
-          "2026-12-07": 2
+          "2026-12-07": 2,
+          "2026-12-21": 9
         },
         "recent": [
           [
-            "ef4aebfcd775776234b6be3470fb5cd459aa3260",
-            "2026-12-08",
-            "Round 1213: repo cleanup - 79 open candidates re-checked, docs condensed"
+            "c84f47263feed2e7838f88bc9c840a7e50c33808",
+            "2026-12-24",
+            "Round 1217: rc-993 reopened, the quarter-fairing hold share still has no citation entry"
           ],
           [
-            "d654f3bdb7b5968ec8db0acdc6474a8c5e7382ee",
-            "2026-12-03",
-            "Round 1212: rc-895, rc-903, rc-904 closed as applied in AsteroidCatalog 0.20.0; rc-1014 partly applied"
+            "bfa44d38e19d1a7da2f10c6bf86b810818b9e8e8",
+            "2026-12-24",
+            "Round 1216: 48 economicspace candidates re-checked where their code lives; nine closed as applied"
           ],
           [
-            "cbe0a1cd4e502a974d3f5026ce44d1c00b9bdc84",
-            "2026-12-03",
-            "Round 1211: rc-878 and rc-1023 closed as applied in AsteroidCatalog 0.19.0; six re-checked, still open"
+            "85c6cfe87c621a684a7c23c5a13e9805943a4df1",
+            "2026-12-24",
+            "Tools: accept spacemission, spacesheet and spaceruns as upstream repositories"
           ]
         ]
       },
       "starred-repos": {
         "first": "2026-09-03",
-        "last": "2026-11-04",
+        "last": "2026-12-24",
         "weeks": {
           "2026-08-31": 2,
           "2026-09-14": 1,
@@ -329,23 +420,24 @@
           "2026-10-12": 2,
           "2026-10-19": 5,
           "2026-10-26": 7,
-          "2026-11-02": 4
+          "2026-11-02": 4,
+          "2026-12-21": 8
         },
         "recent": [
           [
-            "c847645465da9d480711e9b36153238f142e14e8",
-            "2026-11-04",
-            "Register: seven more candidates from a sweep of the notes"
+            "9e53bc77957870bd4afd2de625bf0e3670fd024d",
+            "2026-12-24",
+            "Pin the AsteroidCatalog rows to commits that are on its main branch"
           ],
           [
-            "92035179073f5c0f594276ec53d69062598d3294",
-            "2026-11-04",
-            "F20: JPL's outbound legs, a Lambert solver fix, and a revision register"
+            "4e517905996c2bae18772a055dc494d312117de2",
+            "2026-12-24",
+            "Point five open candidates at spacemission, where their targets are"
           ],
           [
-            "8573cac9a80d2c39ba3d8bf30bc342de5c4a18dd",
-            "2026-10-29",
-            "README: where each finding now stands in the pipeline"
+            "33324adfb64a54e0db8226818c6b28d5aefb236b",
+            "2026-12-24",
+            "Open economicspace's older notes at the tag that holds them"
           ]
         ]
       },
@@ -522,7 +614,7 @@
       },
       "website": {
         "first": "2025-11-23",
-        "last": "2026-11-29",
+        "last": "2026-12-23",
         "weeks": {
           "2025-11-17": 11,
           "2025-11-24": 5,
@@ -569,23 +661,24 @@
           "2026-10-05": 19,
           "2026-10-12": 2,
           "2026-11-09": 1,
-          "2026-11-23": 2
+          "2026-11-23": 2,
+          "2026-12-21": 14
         },
         "recent": [
           [
-            "8f9145b85355bad2c222229ee0f9fe2a265b60c4",
-            "2026-11-29",
-            "Run every check with one Node command and stop timestamp-only Kaggle commits"
+            "4151f1cb92d7ff45b69438e506db05f7a790fe1f",
+            "2026-12-23",
+            "Fix the contact form losing messages, high contrast, and four misspelled game lines"
           ],
           [
-            "189f6ebf59790bd1d3b08a910ba79a812f6cbc21",
-            "2026-11-14",
-            "polish: refresh the resume and CV with the latest versions"
+            "a695176765323d79abd33193ed6cbec755472a6a",
+            "2026-12-23",
+            "Make text easier to read over the galaxy, fix printing, and correct page figures"
           ],
           [
-            "5fab61eba4292a7f4857827878e244fbc1e1882e",
-            "2026-10-13",
-            "Paint text before the sky: hold the sky layers for the first frame"
+            "8c615fa00db034dd9fe65c39928b93f39944543f",
+            "2026-12-22",
+            "Add the asteroid belt paper page, rewrite the README, and fix large text and print"
           ]
         ]
       },
@@ -620,16 +713,22 @@
       },
       "quietqueue": {
         "first": "2026-08-24",
-        "last": "2026-10-27",
+        "last": "2026-12-24",
         "weeks": {
           "2026-08-24": 1,
           "2026-08-31": 3,
           "2026-09-07": 4,
           "2026-10-12": 3,
           "2026-10-19": 9,
-          "2026-10-26": 6
+          "2026-10-26": 6,
+          "2026-12-21": 2
         },
         "recent": [
+          [
+            "36498653f9eca79acea41808c7a9137c69698e7b",
+            "2026-12-24",
+            "Name spaceruns as the consumer"
+          ],
           [
             "742d481eff53de32541bc53ef92ccc65a4b5c824",
             "2026-10-27",
@@ -639,17 +738,12 @@
             "403ad6351381ebd08ae70056bbcd9335b158b137",
             "2026-10-27",
             "Tests: samebytes v0.5.0; every git pin at one ref"
-          ],
-          [
-            "a84b1c70933fae9fc0dde5a17a23582de97ef583",
-            "2026-10-26",
-            "Tests: the house rules run through samebytes v0.3.0 (docs, source) (#6)"
           ]
         ]
       },
       "samebytes": {
         "first": "2026-08-05",
-        "last": "2026-10-27",
+        "last": "2026-12-24",
         "weeks": {
           "2026-08-03": 1,
           "2026-08-24": 2,
@@ -658,9 +752,15 @@
           "2026-09-14": 2,
           "2026-10-12": 2,
           "2026-10-19": 7,
-          "2026-10-26": 17
+          "2026-10-26": 17,
+          "2026-12-21": 2
         },
         "recent": [
+          [
+            "9b30ef90af853503808fee27c60484dc6ad486b2",
+            "2026-12-24",
+            "Comments: verify.py is spacemission's"
+          ],
           [
             "d81df0927049689c3c810df0c6f719138c1a4cd9",
             "2026-10-27",
@@ -670,11 +770,6 @@
             "e556a2a1ed494be0b5d291a72fab6de6f474be39",
             "2026-10-27",
             "samebytes 0.5.0: docs.pins and source.field_docs / missing_help"
-          ],
-          [
-            "1347bf1136928ddaef26ea6b4d232c7405ba03f9",
-            "2026-10-26",
-            "README: the docs module's summary names pairs and transfer"
           ]
         ]
       },
@@ -723,7 +818,7 @@
       },
       "Hermes_Skills": {
         "first": "2026-08-23",
-        "last": "2026-10-26",
+        "last": "2026-12-24",
         "weeks": {
           "2026-08-17": 6,
           "2026-08-24": 62,
@@ -735,23 +830,24 @@
           "2026-10-05": 195,
           "2026-10-12": 1,
           "2026-10-19": 1,
-          "2026-10-26": 1
+          "2026-10-26": 1,
+          "2026-12-21": 5
         },
         "recent": [
           [
-            "db359c3c6b9d2a9379d0848ff3e2d19c1a6c52e7",
-            "2026-10-06",
-            "diagram-design: say verify-geometry/verify-motion live upstream, not in this skill"
+            "abd712a0ee1068f0179866f1f735c8d712b5c2c9",
+            "2026-12-24",
+            "economicspace-pipeline: drop a remark about a sentence since corrected"
           ],
           [
-            "9d7b772381ed3175778027b06833a444afb7b3be",
-            "2026-10-05",
-            "round-255: promote eight more reference clusters into skills (245 -> 253)"
+            "976d4eca31d43e6af3fcf0d66caf258af469601d",
+            "2026-12-24",
+            "Date the dependency list by the day it was read"
           ],
           [
-            "c2d7e8e158813777e30c4878890ae24c4cbfa568",
-            "2026-10-05",
-            "round-254: promote five more reference clusters into skills (240 -> 245)"
+            "edca0bfc0e3d87710effa6e57cc53105f1b37813",
+            "2026-12-24",
+            "economicspace-pipeline: describe the repositories as they are after the split (v0.14.0)"
           ]
         ]
       }

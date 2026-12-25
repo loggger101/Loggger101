@@ -257,16 +257,19 @@ def check_conflict_copies():
 # README must still say). The source's wording is often more exact ("84.30%" for "84.3%").
 # A repo given with a path ("repo/paper/main.tex") is checked against that file instead.
 FACTS = [
-    ("runs in Rust by default where it's installed", "economicspace/rust/es_core/README.md",
+    ("runs in Rust by default where it's installed", "spacemission/rust/es_core/README.md",
      "the default wherever it is installed"),
-    ("answering bit for bit as the Python does but faster", "economicspace/rust/es_core/README.md",
+    ("answering bit for bit as the Python does but faster", "spacemission/rust/es_core/README.md",
      "It answers bit-identically to the Python and is"),
-    ("every input cited and every step written out", "economicspace/campaign/verification_sheet.py",
+    ("every input cited and every step written out", "spacesheet/verification_sheet.py",
      "every input is TAGGED and CITED"),
+    ("holds every figure to what the pipeline computed", "spacesheet", "holds every figure to"),
+    ("Runs Stage 4 on the whole catalog and keeps the record", "spaceruns", "a tool that starts, checks and records them"),
+    ("how much ore and how far to concentrate it", "spacemission", "how much ore and how far to"),
     ("six reference tables for mission cost and mass", "spacecost", "Six tables,"),
     ("which fills a mission's hold by dollars per kilogram", "spacevalue", "fills the hold greedily by dollars per kilogram"),
     ("also has a Rust port, tested against the Python here", "spacevalue/rust/README.md", "the cargo knapsack in Rust"),
-    ("which economicspace's Rust links", "spacevalue/rust/README.md", "which links it directly"),
+    ("which spacemission's Rust links", "spacevalue/rust/README.md", "which links it directly"),
     ("The code is MIT-licensed and the paper's text CC BY 4.0", "asteroid-belt-gradient",
      "Creative Commons Attribution 4.0 International (CC BY 4.0)"),
     ("An audit of 17 repos I'd starred", "starred-repos", "17 starred repositories"),
