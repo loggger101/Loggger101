@@ -27,7 +27,8 @@ TeX, data, config and logs. It leaves out:
 - TOTAL_EXCLUDE: other people's text (licences, a downloaded survey table, the AAS LaTeX
   template, fetched paper abstracts) and machine output (ArcGIS metadata, generated
   sitemaps and feeds, lock files), and the Mars report The Mars Papers keeps a frozen copy
-  of, which the coursework repo already counts.
+  of, which the coursework repo already counts, and what the pipeline's runs wrote (logs,
+  records, frozen tables).
 Identical files count once.
 
 Writes tools/counts.json ("loc", "lines", and "languages": each repo's lines of code split
@@ -68,6 +69,9 @@ REPOS = {
     "AsteroidCatalog": ("https://github.com/loggger101/AsteroidCatalog", False, []),
     "spacevalue": ("https://github.com/loggger101/spacevalue", False, []),
     "spacecost": ("https://github.com/loggger101/spacecost", False, []),
+    "spacemission": ("https://github.com/loggger101/spacemission", False, []),
+    "spaceruns": ("https://github.com/loggger101/spaceruns", False, []),
+    "spacesheet": ("https://github.com/loggger101/spacesheet", False, []),
     "General_Research": ("https://github.com/loggger101/General_Research", False, ["*/full_texts/*"]),
     "starred-repos": ("https://github.com/loggger101/starred-repos", False, []),
     "asteroid-belt-gradient": ("https://github.com/loggger101/asteroid-belt-gradient", False, []),
@@ -98,6 +102,11 @@ EXCLUDE = ["*node_modules/*", "*vendor/*", "*third_party/*", "*.min.js", "*.min.
 TOTAL_EXCLUDE = {
     # Standard licence texts, and lock files pip and npm write.
     "*": ["LICENSE*", "*/LICENSE*", "requirements-lock.txt", "*package-lock.json"],
+    # What runs wrote: a log kept beside the runtimes it backs, the records of the runs before
+    # the run tool, and the price and cost tables old results were computed from.
+    "spacemission": ["runtimes/*"],
+    "spaceruns": ["*.log", "history/*.json", "history/*.csv", "runs/*/record.json"],
+    "spacesheet": ["frozen/*.csv"],
     # The SDSS asteroid taxonomy table, downloaded for a probe script.
     "starred-repos": ["sdsstax_ast.tab"],
     # The AAS journal class and bibliography styles the paper is set with.

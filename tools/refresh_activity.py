@@ -4,7 +4,8 @@
 Reads each repo's default branch on GitHub through a commit-only clone (no trees or files,
 so even General_Research comes down in seconds) and deletes it. A commit counts if its
 author's name or email holds "loggger101"; every name and address I commit under does,
-and the bots (the website's deploy workflow, General_Research's cron) don't. Weeks start
+and the bots (the website's deploy workflow, General_Research's cron) don't. Nor do the
+commits a repo inherited from economicspace when it was split out (INHERITED). Weeks start
 on Monday and are dated by the commit's author date.
 
 Writes "activity" in tools/counts.json: the date it ran, and for each repo the date of my
@@ -35,6 +36,13 @@ COUNTS = ROOT / "tools" / "counts.json"
 # but is still my work.
 ACTIVITY_REPOS = {name: private for name, (_, private, _) in REPOS.items()} | {"Hermes_Skills": False}
 AUTHOR = "loggger101"
+# Repos split out of economicspace that kept its history: the last commit each inherited.
+# economicspace still has those commits, so counting starts after them, or they count twice.
+INHERITED = {
+    "spacemission": "f9734caab30a8050207fa03f33c3a656ca12b4a8",
+    "spaceruns": "dbfb24ac780e2537dbe9a618bfe0ba448872b69a",
+    "spacesheet": "8c095b340ec4886bd58d52702dcc67e1fa4e567f",
+}
 RECENT = 3      # latest commits kept from each public repo
 
 
@@ -47,8 +55,9 @@ def repo_activity(name, private):
         url = f"https://github.com/loggger101/{name}.git"
         subprocess.run([*GIT, "clone", "--quiet", "--bare", "--filter=tree:0", url, "r"],
                        cwd=tmp, check=True, capture_output=True)
+        span = f"{INHERITED[name]}..HEAD" if name in INHERITED else "HEAD"
         # --author matches the name or the email.
-        log = lambda *a: subprocess.run([*GIT, "-C", "r", "log", f"--author={AUTHOR}", "--date=short", *a, "HEAD"],
+        log = lambda *a: subprocess.run([*GIT, "-C", "r", "log", f"--author={AUTHOR}", "--date=short", *a, span],
                                         cwd=tmp, check=True, capture_output=True, text=True, encoding="utf-8").stdout
         dates = log("--format=%ad").split()
         recent = [] if private else [line.split("\t", 2) for line in log("--no-merges", f"-n{RECENT}", "--format=%H%x09%ad%x09%s").splitlines()]
