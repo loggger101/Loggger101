@@ -74,7 +74,6 @@ LINKS = {
     ("sc", "es"): ("its cost tables", "economicspace/modules/transportation.py", "this module is the adapter that drives it"),
     ("sm", "es"): ("its mission search", "economicspace/modules/calc.py", "THE MODEL IS NOT IN THIS FILE ANY MORE"),
     ("sc", "sv"): ("its delivery costs", "spacevalue/spacevalue/catalog.py", "delivered_cost_usd_per_kg = spacecost.delivered_cost_usd_per_kg"),
-    ("sv", "sm"): ("its cargo values", "spacemission/spacemission/calc.py", "from spacevalue.cargo import ("),
     ("ql", "es"): ("its launcher", "economicspace/requirements-ui.txt", PIN("quietlaunch")),
     ("es", "targets"): ("the ranking", "economicspace", "to produce a ranked"),
     ("es", "ru"): ("the pipeline", "spaceruns", "A checkout of economicspace"),
@@ -120,12 +119,14 @@ INSTALLS = [f"{repo}/{file}" for repo, files in {
     "starred-repos": ("requirements.txt",),
     "spacemission": ("pyproject.toml", "requirements-rust.txt", "requirements-verify.txt"),
 }.items() for file in files]
+# (from, to): the words an install stands under where only a check of that repo needs it, so it has no arrow.
+CHECK_ONLY = {("spacecost", "spacemission"): "spacecost for check_docs.py"}
 
 ALT = (
     "How the space economics repos relate. economicspace is the pipeline. It runs four stages, each a repo of its own at a pinned "
     f"version: AsteroidCatalog, a catalog of {millions(COUNTS['catalog_rows'])}M asteroids; spacevalue, mineral prices; spacecost, mission "
-    "costs; and spacemission, which finds the best mission to each asteroid. spacevalue also takes delivery costs from spacecost, and "
-    "spacemission takes cargo values from spacevalue. quietlaunch opens economicspace's dashboard. economicspace ranks the mining "
+    "costs; and spacemission, which finds the best mission to each asteroid. spacevalue also takes delivery costs from spacecost. "
+    "quietlaunch opens economicspace's dashboard. economicspace ranks the mining "
     f"targets; the best so far spends ${BEST:,.2f} to earn $1. spaceruns runs it on the whole catalog, on quietqueue, and spacesheet works "
     "one mission out by hand from economicspace's inputs and spaceruns' records. AsteroidCatalog also feeds asteroid-belt-gradient, which "
     f"tests whether asteroids formed where they are now and builds the paper. General_Research's {COUNTS['sources']:,} sources are cited by the four stages, economicspace and spacesheet, and the "
@@ -288,7 +289,7 @@ def wide_paths(b):
     down = [start, (left, start[1]), (left, under - 4), (first, under - 4)]     # General_Research's, as far as the stages
     paths = {e: across(b, *e) for e in (("gr", "ac"), ("ac", "abg"), ("abg", "paper"))}
     paths |= {e: across(b, *e, 0.36) for e in (("sr", "sm"), ("sm", "es"), ("es", "targets"))}
-    paths |= {e: upright(b, *e) for e in (("sc", "sv"), ("sv", "sm"), ("ql", "es"), ("ru", "ss"))}
+    paths |= {e: upright(b, *e) for e in (("sc", "sv"), ("ql", "es"), ("ru", "ss"))}
     paths |= {("gr", key): down + [(first, y(key, "left", f)), into(b[key], "left", f)] for key, f in (("sm", 0.76), ("sv", 0.5), ("sc", 0.5))}
     up, tip = out(b["sr"], "top", 0.8), into(b["ac"], "bottom", 0.3)
     return paths | {
@@ -320,7 +321,7 @@ def tall_paths(b):
     y = lambda key, side, f: out(b[key], side, f)[1]
     foot, under = b["sc"][1] + PH + 25, b["es"][1] + PH + 27       # under spacecost, and under economicspace
     start = out(b["gr"], "left")
-    paths = {e: upright(b, *e) for e in (("gr", "ac"), ("sr", "ac"), ("sr", "sm"), ("sc", "sv"), ("sv", "sm"), ("abg", "paper"),
+    paths = {e: upright(b, *e) for e in (("gr", "ac"), ("sr", "ac"), ("sr", "sm"), ("sc", "sv"), ("abg", "paper"),
                                          ("es", "targets"), ("ql", "es"), ("ru", "ss"))}
     paths |= {("gr", key): [start, (edge, start[1]), (edge, y(key, "left", 0.5)), into(b[key], "left")] for key in ("sm", "sv", "sc")}
     paths |= {("es", key): [out(b["es"], "right", 0.6), (right, y("es", "right", 0.6)), (right, y(key, "right", 0.5)), into(b[key], "right")]

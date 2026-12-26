@@ -891,13 +891,13 @@
       "dest": "mars_orbit",
       "best": 4.6088,
       "winner": "350751 (B)",
-      "median": 17.0653
+      "median": 17.0652
     },
     {
       "dest": "cislunar",
       "best": 4.903,
       "winner": "2018 DT (M)",
-      "median": 33.5709
+      "median": 33.5707
     },
     {
       "dest": "geo",
@@ -909,19 +909,19 @@
       "dest": "gto",
       "best": 9.4187,
       "winner": "2021 CX5 (D)",
-      "median": 191.9546
+      "median": 191.9531
     },
     {
       "dest": "leo",
       "best": 17.5554,
       "winner": "2018 DT (M)",
-      "median": 100.131
+      "median": 100.128
     },
     {
       "dest": "earth_surface",
-      "best": 5935.04,
+      "best": 5887.41,
       "winner": "2014 YN (M)",
-      "median": 46017.8
+      "median": 45650.67
     }
   ],
   "flybys": {
@@ -1693,7 +1693,7 @@
     ]
   },
   "catalog": {
-    "release": "data-2026-12-03",
+    "release": "data-2026-12-03b",
     "rows": 1596882,
     "measured_diameters": 149717,
     "rejected_rows": 275,
