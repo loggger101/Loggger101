@@ -578,7 +578,7 @@ eq("economicspace takes all four stages", {"ac", "sv", "sc", "sm"} <= {a for a, 
 eq("each stage says its number, and the pipeline what it is", {key: pl.ROLE.match(node[1][0])[1] for key, node in pl.NODES.items() if pl.ROLE.match(node[1][0])},
    {"ac": "Stage 1", "sv": "Stage 2", "sc": "Stage 3", "sm": "Stage 4", "es": "the pipeline"})
 eq("a result feeds nothing", {pl.NODES[a][2] for a, _ in drawn}, {"repo"})
-eq("the alt text says how many carry samebytes' mark", ("nine of the repos" in pl.ALT, len(pl.MARKED)), (True, 9))
+eq("the alt text says how many carry samebytes' mark", ("ten of the repos" in pl.ALT, len(pl.MARKED)), (True, 10))
 eq("a card says each fact it is checked for", [words for words, *_ in pl.CARD_FACTS
                                                if not any(words in " ".join(node[1]) for node in pl.NODES.values())], [])
 eq("an arrow's evidence is in one of its repos", [(a, b) for (a, b), (*_, source, _) in [*pl.LINKS.items(), *pl.CITES.items()]
@@ -610,6 +610,14 @@ def crossings(boxes, paths):
             if any(overlap(a, (x + 3, y + 3, x + w - 3, y + h - 3)) for a in runs(paths[e])):
                 found.append((e, key))
     return found
+
+
+def under_marks(boxes, paths):
+    """Arrows that come within 3px of samebytes' mark on a card."""
+    marks = [(x + w - 22, y) for key, (x, y, w, h) in boxes.items() if key in pl.MARKED or key == "sb"]
+    near = pl.MARK + 3
+    return [e for e, p in paths.items() if any(overlap((x0 - 1, y0 - 1, x1 + 1, y1 + 1), (x - near, y - near, x + near, y + near))
+                                               for x0, y0, x1, y1 in runs(p) for x, y in marks)]
 
 
 def adrift(boxes, paths):
@@ -657,9 +665,10 @@ for size, name, boxes, paths, sizes, at in (
     eq(f"{size}: a path for every arrow", sorted(paths), sorted(drawn))
     eq(f"{size}: a head on every arrow but a branch, and one in the legend",
        (svg.count("url(#arrow)"), svg.count("url(#arrow-dim)")), (len(pl.LINKS) - len(pl.BRANCHES) + 1, len(pl.CITES) + 1))
-    eq(f"{size}: samebytes' mark on its nine, itself and the legend", svg.count(f'r="{pl.MARK}" fill="#13213f"'), len(pl.MARKED) + 2)
+    eq(f"{size}: samebytes' mark on its ten, itself and the legend", svg.count(f'r="{pl.MARK}" fill="#13213f"'), len(pl.MARKED) + 2)
     eq(f"{size}: nothing crosses", crossings(boxes, paths), [])
     eq(f"{size}: arrows join their cards", adrift(boxes, paths), [])
+    eq(f"{size}: arrows keep off samebytes' marks", under_marks(boxes, paths), [])
     eq(f"{size}: cards keep apart", [(a, b) for a, (x, y, w, h) in boxes.items() for b, (bx, by, bw, bh) in boxes.items()
                                      if a < b and overlap((x, y, x + w, y + h), (bx, by, bx + bw, by + bh))], [])
     eq(f"{size}: text fits its card", misfits(boxes, sizes), [])
@@ -675,6 +684,7 @@ for size, name, boxes, paths, sizes, at in (
 wide = pl.wide_paths(pl.WIDE)
 eq("a planted crossing is found", len(crossings(pl.WIDE, {**wide, ("sr", "sm"): [(100, 80), (1000, 80)]})) > 0, True)
 eq("an arrow that stops short is found", adrift(pl.WIDE, {**wide, ("ru", "ss"): [(1057, 510), (1057, 480)]}), [("ru", "ss")])
+eq("an arrow under a mark is found", under_marks(pl.WIDE, {**wide, ("vw", "es"): [(888, 508), (888, 307)]}), [("vw", "es")])
 eq("a branch that misses its line is found", adrift(pl.WIDE, {**wide, ("sv", "es"): [wide["sv", "es"][0], (570, wide["sv", "es"][0][1])]}), [("sv", "es")])
 eq("a card too narrow for its text is found", {key for key, _ in misfits({**pl.WIDE, "ss": (*pl.WIDE["ss"][:2], 100, pl.CH)}, pl.WIDE_SIZES)}, {"ss"})
 # check.py --facts reads that evidence: a dropped line, or an install that isn't shown, is reported.

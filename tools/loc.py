@@ -71,6 +71,7 @@ REPOS = {
     "spacecost": ("https://github.com/loggger101/spacecost", False, []),
     "spacemission": ("https://github.com/loggger101/spacemission", False, []),
     "spaceruns": ("https://github.com/loggger101/spaceruns", False, []),
+    "spaceview": ("https://github.com/loggger101/spaceview", False, []),
     "spacesheet": ("https://github.com/loggger101/spacesheet", False, []),
     "General_Research": ("https://github.com/loggger101/General_Research", False, ["*/full_texts/*"]),
     "starred-repos": ("https://github.com/loggger101/starred-repos", False, []),

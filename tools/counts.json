@@ -3,13 +3,14 @@
   "skills": 256,
   "skill_categories": 23,
   "loc": {
-    "economicspace": 5994,
-    "AsteroidCatalog": 8695,
-    "spacevalue": 4749,
+    "economicspace": 5634,
+    "AsteroidCatalog": 9050,
+    "spacevalue": 3399,
     "spacecost": 10247,
-    "spacemission": 20966,
-    "spaceruns": 5313,
-    "spacesheet": 17353,
+    "spacemission": 23523,
+    "spaceruns": 5956,
+    "spaceview": 1157,
+    "spacesheet": 17515,
     "General_Research": 2605,
     "starred-repos": 3864,
     "asteroid-belt-gradient": 3170,
@@ -26,13 +27,14 @@
     "SistersHopeFoundation": 5219
   },
   "lines": {
-    "economicspace": 14687,
-    "AsteroidCatalog": 21787,
-    "spacevalue": 11585,
+    "economicspace": 15661,
+    "AsteroidCatalog": 22313,
+    "spacevalue": 8863,
     "spacecost": 20993,
-    "spacemission": 38899,
-    "spaceruns": 8895,
-    "spacesheet": 27281,
+    "spacemission": 43394,
+    "spaceruns": 9893,
+    "spaceview": 2170,
+    "spacesheet": 27559,
     "General_Research": 95236,
     "starred-repos": 11532,
     "asteroid-belt-gradient": 6985,
@@ -50,19 +52,18 @@
   },
   "languages": {
     "economicspace": {
-      "Python": 5804,
-      "Shell": 85,
+      "Python": 5441,
+      "Shell": 86,
       "Batchfile": 50,
       "VBScript": 39,
-      "Dockerfile": 16
+      "Dockerfile": 18
     },
     "AsteroidCatalog": {
-      "Python": 8676,
+      "Python": 9031,
       "Shell": 19
     },
     "spacevalue": {
-      "Python": 4141,
-      "Rust": 589,
+      "Python": 3380,
       "Shell": 19
     },
     "spacecost": {
@@ -70,16 +71,20 @@
       "Shell": 19
     },
     "spacemission": {
-      "Python": 12483,
-      "Rust": 8120,
-      "Shell": 363
+      "Python": 14469,
+      "Rust": 8709,
+      "Shell": 345
     },
     "spaceruns": {
-      "Python": 5294,
+      "Python": 5937,
+      "Shell": 19
+    },
+    "spaceview": {
+      "Python": 1138,
       "Shell": 19
     },
     "spacesheet": {
-      "Python": 17334,
+      "Python": 17496,
       "Shell": 19
     },
     "General_Research": {
@@ -150,7 +155,7 @@
     "repos": {
       "economicspace": {
         "first": "2026-08-05",
-        "last": "2026-12-25",
+        "last": "2026-12-26",
         "weeks": {
           "2026-08-03": 54,
           "2026-08-10": 22,
@@ -171,30 +176,30 @@
           "2026-11-23": 4,
           "2026-12-07": 84,
           "2026-12-14": 56,
-          "2026-12-21": 117
+          "2026-12-21": 137
         },
-        "last_at": "2026-12-26T00:09:46+00:00",
+        "last_at": "2026-12-26T16:52:28+00:00",
         "recent": [
           [
-            "b5e5520a1b14125eb2fa211d82d77431527a1f65",
-            "2026-12-25T19:07:25-05:00",
-            "Master v1.108.0: one menu, and the Results page in its own file"
+            "10afd0d1ed6864aed9618903daa70c655f035e07",
+            "2026-12-26T11:50:16-05:00",
+            "v1.110.0's note: what was compared, and the sizes"
           ],
           [
-            "b7eb6719aa9b21e03030568937b6da1f58313df4",
-            "2026-12-25T18:59:10-05:00",
-            "One menu, menu.py, behind run.bat and run.sh"
+            "9f8fd9cdc49fb438d8a880a23a402ee7474508d3",
+            "2026-12-26T11:43:06-05:00",
+            "Master v1.110.0: the Results page is spaceview's, the model is spacemission 0.4.0, and the dashboard works on a newer Streamlit"
           ],
           [
-            "46ef111d948389238a992baf36f2aa9b649e54e4",
-            "2026-12-25T18:49:34-05:00",
-            "Master v1.107.1: Stage 2's check reads the whole installed table"
+            "ebb0f3e2cb70997477f252ae7e8c4ffba3d4a84d",
+            "2026-12-26T03:14:59-05:00",
+            "The smaller pieces' design and plan move to the tag notes-v1.109.0"
           ]
         ]
       },
       "AsteroidCatalog": {
         "first": "2026-09-22",
-        "last": "2026-12-25",
+        "last": "2026-12-26",
         "weeks": {
           "2026-09-21": 16,
           "2026-09-28": 5,
@@ -207,30 +212,30 @@
           "2026-11-16": 22,
           "2026-11-30": 23,
           "2026-12-07": 4,
-          "2026-12-21": 2
+          "2026-12-21": 5
         },
-        "last_at": "2026-12-25T17:14:01+00:00",
+        "last_at": "2026-12-26T06:45:29+00:00",
         "recent": [
+          [
+            "c42831791d6e0e79f243c800f5b7d00cabcf19f7",
+            "2026-12-26T00:41:48-05:00",
+            "The working catalog's test runs on Python 3.9 too"
+          ],
+          [
+            "e545466c552b7da9cef9a5414d4945f0406ddb83",
+            "2026-12-26T00:40:32-05:00",
+            "0.21.0: a release carries a working catalog a fifth of the size, and counts its labels"
+          ],
           [
             "757851779013c2a1ea9a0d1434a36024988eae7d",
             "2026-12-25T12:11:33-05:00",
             "samebytes v0.6.0, whose host check asks how pandas reads a decimal"
-          ],
-          [
-            "b08123643459d6ca3d35fb0daded3e0a9f36201d",
-            "2026-12-11T11:54:11-05:00",
-            "Update README"
-          ],
-          [
-            "1be2a55cd8f46d8bbb9e1d33dddc0b24983f2d38",
-            "2026-12-09T12:29:28-05:00",
-            "Words in place of emoji in the docs, comments and docstrings (no release)"
           ]
         ]
       },
       "spacevalue": {
         "first": "2026-08-05",
-        "last": "2026-12-25",
+        "last": "2026-12-26",
         "weeks": {
           "2026-08-03": 18,
           "2026-08-17": 4,
@@ -247,24 +252,24 @@
           "2026-11-09": 10,
           "2026-11-16": 23,
           "2026-11-30": 14,
-          "2026-12-21": 8
+          "2026-12-21": 13
         },
-        "last_at": "2026-12-25T19:37:39+00:00",
+        "last_at": "2026-12-26T05:21:56+00:00",
         "recent": [
           [
-            "71e6cbf66b7648af798404a07e5ce594e15a9a5b",
-            "2026-12-25T12:35:13-05:00",
-            "0.10.1: 0.10.0 on spacecost v0.24.0"
+            "8099238f6f88d9c32c5c7831b851a203657ab356",
+            "2026-12-25T21:28:49-05:00",
+            "0.11.0: freight held by its cost, and the cargo valuation is spacemission's"
           ],
           [
-            "2dbd4149a3ef4ccd8ac3ac7f3325dc41c054c7cc",
-            "2026-12-25T11:53:51-05:00",
-            "0.10.0: the prices of USGS's 2026 summaries, released"
+            "f37df01b2f7df2fdcb4d8483b02ec5c6263f278b",
+            "2026-12-25T21:25:15-05:00",
+            "Install a published price release from here, every byte checked"
           ],
           [
-            "a3d9b55fe65473fab421207c27e75f86d1e84e8d",
-            "2026-12-24T23:00:36-05:00",
-            "List what spacemission and spacesheet read, and bring 0.9.2's pin to main"
+            "75aaf9a531f93b7d979e6b5de14d26d36c7b5ac9",
+            "2026-12-25T19:15:08-05:00",
+            "PRICING.md: how the prices come out, every figure derived"
           ]
         ]
       },
@@ -307,76 +312,101 @@
       },
       "spacemission": {
         "first": "2026-12-24",
-        "last": "2026-12-25",
+        "last": "2026-12-26",
         "weeks": {
-          "2026-12-21": 30
+          "2026-12-21": 54
         },
-        "last_at": "2026-12-25T19:53:55+00:00",
+        "last_at": "2026-12-26T16:27:03+00:00",
         "recent": [
           [
-            "c2163a8d9f41b9b90cd1db8854c9dab9e1c04b6a",
-            "2026-12-25T13:19:17-05:00",
-            "0.1.2: spacevalue v0.10.1, whose prices are USGS's 2026 figures; calc 1.50.1"
+            "5932fef19f0ea16eecc3bfb8e6f1411b75d6cba1",
+            "2026-12-26T11:11:37-05:00",
+            "Release 0.4.0: loading, checking and writing are files beside calc.py"
           ],
           [
-            "d01e00a13b9d379dc371570825c7129ac238a143",
-            "2026-12-25T11:55:09-05:00",
-            "0.1.1: ask for the pandas the numbers were measured on, and record how it reads"
+            "d28c1ac77f8c418157e3368f75b52d45e716c9bc",
+            "2026-12-26T10:00:28-05:00",
+            "Reading the tables, checking them and writing the result leave calc.py"
           ],
           [
-            "1967cb28e8ea46f6c0b15532a8f55910c3e44879",
-            "2026-12-25T09:53:37-05:00",
-            "Ask for pandas below 3.1, whose CSV reader moves a run's last digits"
+            "69f75302ecb733af03bcae8ce8ebe1528956be7d",
+            "2026-12-26T03:31:05-05:00",
+            "CI runs economicspace on the engine it built, not the one economicspace fetches"
           ]
         ]
       },
       "spaceruns": {
         "first": "2026-12-24",
-        "last": "2026-12-25",
+        "last": "2026-12-26",
         "weeks": {
-          "2026-12-21": 26
+          "2026-12-21": 42
         },
-        "last_at": "2026-12-25T20:49:46+00:00",
+        "last_at": "2026-12-26T16:48:54+00:00",
         "recent": [
           [
-            "6531dcfee51c53fa2e66c6c0df0a5e7422fd5b00",
-            "2026-12-25T15:47:40-05:00",
-            "v0.2.3: a comparison waits for OneDrive"
+            "176810a7f7ec82ef9ebe1c99c6401f1e97eae1d0",
+            "2026-12-26T11:36:17-05:00",
+            "v0.3.1: a published run's text names the viewer that opens on a new computer"
           ],
           [
-            "ae87e46b01d1ee067b391efcd9b2f3cc125c0400",
-            "2026-12-25T12:29:41-05:00",
-            "Hold pandas below 3.1, as economicspace does"
+            "6f7f38cdeb99577b58251a8e99afcefe4ea1509b",
+            "2026-12-26T10:49:23-05:00",
+            "v0.3.0: publish puts a recorded run on GitHub, whole and as small copies spaceview opens"
           ],
           [
-            "a75ad92b6ad21414b672789d4dfc03cbf46e16f5",
-            "2026-12-25T12:11:45-05:00",
-            "samebytes v0.6.0, whose host check asks how pandas reads a decimal"
+            "a9a0f075450b9e275cd61f6563cbd3b8f0c81b8a",
+            "2026-12-26T01:01:16-05:00",
+            "v0.2.6: a split asteroid catalog is held and named like a whole one"
+          ]
+        ]
+      },
+      "spaceview": {
+        "first": "2026-12-26",
+        "last": "2026-12-26",
+        "weeks": {
+          "2026-12-21": 5
+        },
+        "last_at": "2026-12-26T16:41:14+00:00",
+        "recent": [
+          [
+            "f6cc9c0d587e0df3604b9d82590e4d5db6a89055",
+            "2026-12-26T11:39:45-05:00",
+            "v0.1.2: the two orbit charts wrap in a narrow window instead of overlapping"
+          ],
+          [
+            "92e8b126a4cf8e617fbd2de1de2ef8e2a0eebcc6",
+            "2026-12-26T11:34:12-05:00",
+            "v0.1.1: the first use of Streamlit on a computer no longer stops at a question"
+          ],
+          [
+            "972b7e40ece6267a1ac305b433c97c6890d4a865",
+            "2026-12-26T10:28:11-05:00",
+            "The Results page is a package of its own: it opens any results file, and a small copy of one"
           ]
         ]
       },
       "spacesheet": {
         "first": "2026-12-23",
-        "last": "2026-12-25",
+        "last": "2026-12-26",
         "weeks": {
-          "2026-12-21": 24
+          "2026-12-21": 31
         },
-        "last_at": "2026-12-25T20:00:39+00:00",
+        "last_at": "2026-12-26T06:55:56+00:00",
         "recent": [
           [
-            "fc2416efe2e8f8984399331b25f024bd5bea4596",
-            "2026-12-25T14:39:46-05:00",
-            "v0.2.4: checked at calc 1.50.1"
+            "e1a41baf921eb93039f4270f986c8ab5df4dd9ec",
+            "2026-12-26T01:54:00-05:00",
+            "A page of a whole catalog says that it read no table of compositions"
           ],
           [
-            "f77b69cfc5dfc8ab1330caed07a4768d04b22c5c",
-            "2026-12-25T12:35:37-05:00",
-            "v0.2.3: know the price release prices-2026-12-02c"
+            "745cf627e27d7810dc9f5fc92af3bb3aeb9c47e5",
+            "2026-12-26T01:07:28-05:00",
+            "Read a catalog that keeps its compositions in a table of their own"
           ],
           [
-            "58082b9e232031b2df35476d125cce60c90a46b7",
-            "2026-12-24T23:00:44-05:00",
-            "Say where the model's own constants are cited"
+            "933a2747925010a96f655724f85c777662886342",
+            "2026-12-25T20:31:27-05:00",
+            "v0.2.5: the model in more files than one, and the cargo code wherever it is"
           ]
         ]
       },
@@ -838,7 +868,7 @@
       },
       "Hermes_Skills": {
         "first": "2026-08-23",
-        "last": "2026-12-24",
+        "last": "2026-12-26",
         "weeks": {
           "2026-08-17": 6,
           "2026-08-24": 62,
@@ -851,10 +881,15 @@
           "2026-10-12": 1,
           "2026-10-19": 1,
           "2026-10-26": 1,
-          "2026-12-21": 5
+          "2026-12-21": 7
         },
-        "last_at": "2026-12-24T21:56:42+00:00",
+        "last_at": "2026-12-26T08:22:28+00:00",
         "recent": [
+          [
+            "ebe329d736f6ba47eeb2c51e65443acee655be59",
+            "2026-12-26T03:20:02-05:00",
+            "economicspace-pipeline: the smaller pieces, master v1.109.0"
+          ],
           [
             "abd712a0ee1068f0179866f1f735c8d712b5c2c9",
             "2026-12-24T16:54:14-05:00",
@@ -864,11 +899,6 @@
             "976d4eca31d43e6af3fcf0d66caf258af469601d",
             "2026-12-24T15:55:54-05:00",
             "Date the dependency list by the day it was read"
-          ],
-          [
-            "edca0bfc0e3d87710effa6e57cc53105f1b37813",
-            "2026-12-24T15:52:17-05:00",
-            "economicspace-pipeline: describe the repositories as they are after the split (v0.14.0)"
           ]
         ]
       }
