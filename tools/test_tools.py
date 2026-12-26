@@ -687,7 +687,7 @@ eq("a diagram that still holds", ck.problems, [])
 ck.check_arrows(fetch=lambda s: says[s].replace("quietqueue@", "quietqueue-old@"))
 eq("a dropped install, and one not shown", ["no longer says" in p for p in ck.problems], [True, False])
 for what, old, new, told in (
-        ("an arrow whose link is gone", "from spacevalue.cargo import (", "", "has spacevalue feeding spacemission its cargo values"),
+        ("an arrow whose link is gone", "IT INSTALLS PUBLISHED PRICES", "", "has spacevalue feeding economicspace its prices"),
         ("a citation that is gone", pl.STARRED, "", "has spacemission citing starred-repos"),
         ("a mark whose check is gone", "from samebytes.frames import", "", "marks spacesheet as running samebytes' checks"),
         ("a card's figure that changed", "Six tables,", "Seven tables,", "says 'six cited tables'")):
@@ -695,8 +695,16 @@ for what, old, new, told in (
     ck.check_arrows(fetch=lambda s: says[s].replace(old, new))
     eq(what, any(told in p for p in ck.problems), True)
 ck.problems.clear()
-ck.check_arrows(fetch=lambda s: says[s] + ("x @ git+https://github.com/loggger101/spacecost@v1\n" if s == "spacemission/pyproject.toml" else ""))
-eq("a new install is reported", ck.problems, ["spacemission/pyproject.toml installs spacecost, but the repo diagram doesn't show spacemission using spacecost"])
+def with_install(repo, words=""):
+    """What the files say with spacemission installing repo too."""
+    return lambda s: says[s] + (f"{words}\nx @ git+https://github.com/loggger101/{repo}@v1\n" if s == "spacemission/pyproject.toml" else "")
+ck.check_arrows(fetch=with_install("spacevalue"))
+eq("a new install is reported", ck.problems, ["spacemission/pyproject.toml installs spacevalue, but the repo diagram doesn't show spacemission using spacevalue"])
+ck.problems.clear()
+ck.check_arrows(fetch=with_install("spacecost", pl.CHECK_ONLY["spacecost", "spacemission"]))
+eq("a package only a check needs is let through", ck.problems, [])
+ck.check_arrows(fetch=with_install("spacecost"))
+eq("once it is for more than the check, it isn't", ck.problems, ["spacemission/pyproject.toml installs spacecost, but the repo diagram doesn't show spacemission using spacecost"])
 ck.problems.clear()
 
 # Link check (check.py --links): a busy server's 503 is asked again, a broken link isn't

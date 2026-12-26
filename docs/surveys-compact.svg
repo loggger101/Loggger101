@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 743" width="680" height="743" role="img" aria-label="What AsteroidCatalog&#x27;s data-2026-12-03 release is built from: 1,596,882 asteroids. The bodies each source survey supplies: JPL SBDB 1,596,882 (100%); SsODNet 1,563,656 (97.9%); MP3C 1,335,053 (83.6%); Gaia DR4 180,513 (11.3%); NEOWISE 143,015 (9.0%); AKARI 5,119 (0.3%). 149,717 (9.4%) have a measured diameter, the rest estimated from brightness; validation refused 275 rows.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 743" width="680" height="743" role="img" aria-label="What AsteroidCatalog&#x27;s data-2026-12-03b release is built from: 1,596,882 asteroids. The bodies each source survey supplies: JPL SBDB 1,596,882 (100%); SsODNet 1,563,656 (97.9%); MP3C 1,335,053 (83.6%); Gaia DR4 180,513 (11.3%); NEOWISE 143,015 (9.0%); AKARI 5,119 (0.3%). 149,717 (9.4%) have a measured diameter, the rest estimated from brightness; validation refused 275 rows.">
 <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1020"/><stop offset="0.6" stop-color="#0f1e3d"/><stop offset="1" stop-color="#112650"/></linearGradient></defs>
 <style>
   .tw { animation: tw 4s ease-in-out infinite; }
@@ -14,7 +14,7 @@
 <g font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">
 <text x="36" y="84.0" font-size="60" font-weight="700" fill="#e8c27a">9.4%</text>
 <text x="36" y="120.0" font-size="24" fill="#dbe3f5">of 1.60M asteroids have a measured diameter</text>
-<text x="36" y="146.4" font-size="21.1" fill="#7d8fb3">data-2026-12-03, by survey:</text>
+<text x="36" y="146.4" font-size="21.1" fill="#7d8fb3">data-2026-12-03b, by survey:</text>
 <text x="36" y="199.2" font-size="24" fill="#b9c6e4">JPL SBDB</text>
 <rect x="36" y="212.4" width="498.0" height="16.8" rx="2" fill="#7d8fb3" fill-opacity="0.08"/>
 <g class="grow" style="animation-delay:0.15s">

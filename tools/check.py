@@ -273,9 +273,6 @@ FACTS = [
      "**Rank by `total_cost_usd / gross_value_usd`, not `profit_usd`.**"),
     ("which had drifted apart as separate copies", "samebytes", "Five copies of each had drifted"),
     ("six reference tables for mission cost and mass", "spacecost", "Six tables,"),
-    ("which fills a mission's hold by dollars per kilogram", "spacevalue", "fills the hold greedily by dollars per kilogram"),
-    ("also has a Rust port, tested against the Python here", "spacevalue/rust/README.md", "the cargo knapsack in Rust"),
-    ("which spacemission's Rust links", "spacevalue/rust/README.md", "which links it directly"),
     ("The code is MIT-licensed and the paper's text CC BY 4.0", "asteroid-belt-gradient",
      "Creative Commons Attribution 4.0 International (CC BY 4.0)"),
     ("An audit of 17 repos I'd starred", "starred-repos", "17 starred repositories"),
@@ -410,7 +407,7 @@ def check_arrows(fetch=readme_of):
     """Each relation the repo diagram shows, by a solid arrow (LINKS), a dashed one (CITES) or
     samebytes' mark (MARKED), is still backed by the file it names; the figures written on its
     cards by hand (CARD_FACTS) still hold; and a repo of mine that another installs (INSTALLS)
-    is shown. Online, so only with --facts."""
+    is shown, unless only a check there needs it (CHECK_ONLY). Online, so only with --facts."""
     diagram = load("pipeline")
     title = {key: node[0] for key, node in diagram.NODES.items()}
     sources = {}
@@ -435,7 +432,8 @@ def check_arrows(fetch=readme_of):
     for source in diagram.INSTALLS:
         repo = source.partition("/")[0]
         for installed in sorted(set(re.findall(r"github\.com/loggger101/([\w.-]+?)(?:\.git)?@", read(source) or "")) - {repo}):
-            if (installed, repo) not in shown:
+            only = diagram.CHECK_ONLY.get((installed, repo))
+            if (installed, repo) not in shown and not (only and only in read(source)):
                 problems.append(f"{source} installs {installed}, but the repo diagram doesn't show {repo} using {installed}")
     print(f"checked {len(claims)} claims in the repo diagram against {len(sources)} files")
 
