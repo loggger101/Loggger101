@@ -80,7 +80,8 @@ def when(row):
 def span():
     end = TO - dt.timedelta(days=1)
     return (f"{FROM.day}–{end.day} {end:%b %Y}" if FROM.month == end.month
-            else f"{FROM.day} {FROM:%b} – {end.day} {end:%b %Y}")
+            else f"{FROM.day} {FROM:%b} – {end.day} {end:%b %Y}" if FROM.year == end.year
+            else f"{FROM.day} {FROM:%b %Y} – {end.day} {end:%b %Y}")
 
 
 COUNT = len(FLYBYS["rows"])
@@ -142,6 +143,20 @@ def moon_spot(cx, cy, ring, font, taken):
     return next((s for s in spots if room(s) >= 3), max(spots, key=room))
 
 
+def number_spot(x, y, radius, a, size, dots, numbers):
+    """Where the number of the dot at (x, y), at angle a round the dial, goes: beside it on the
+    clockwise side (out of the day names' way), or, where another dot or number is there
+    already, the first clear place round it, the outward side last. dots and numbers are
+    (x, y, radius) of the other dots and of the numbers placed so far."""
+    off = radius + size * 0.55
+    # Degrees round the dot from the clockwise side: then the far side, the inner corners,
+    # inward, the outer corners and outward.
+    spots = [(x + off * math.cos(a + math.pi / 2 + math.radians(d)), y + off * math.sin(a + math.pi / 2 + math.radians(d)))
+             for d in (0, 180, 45, 135, 90, -45, -135, -90)]
+    room = lambda s: min((math.hypot(s[0] - tx, s[1] - ty) - r - size * 0.4 for tx, ty, r in (*dots, *numbers)), default=math.inf)
+    return next((s for s in spots if room(s) >= 1), max(spots, key=room))
+
+
 def dial(cx, cy, r_max, size, full):
     """The week round Earth, and each asteroid at its moment and distance."""
     r_min = size * 1.5
@@ -167,24 +182,25 @@ def dial(cx, cy, r_max, size, full):
     for v in (5, 10, MAX_LD):
         parts.append(f'<text x="{cx + 4:.1f}" y="{cy - rad(v) - 4:.1f}" font-size="{size * SMALL:.1f}" fill="{DIM}" {HALO}>{v} LD</text>')
     biggest = max((size_m(r)[1] for r in ROWS if size_m(r)), default=1)
-    marks, taken = [], []
-    for k, r in enumerate(ROWS):
-        a = turn(moment(r))
-        x, y = pt(a, rad(ld(r)))
+    dots = []
+    for r in ROWS:
         s = size_m(r)
         # Dot area follows the likely width (the middle of the range), from a speck to a marble.
-        radius = size * (0.25 + 0.4 * math.sqrt(math.sqrt(s[0] * s[1]) / biggest)) if s else size * 0.25
+        dots.append((*pt(turn(moment(r)), rad(ld(r))),
+                     size * (0.25 + 0.4 * math.sqrt(math.sqrt(s[0] * s[1]) / biggest)) if s else size * 0.25))
+    marks, numbers = [], []
+    for k, (r, (x, y, radius)) in enumerate(zip(ROWS, dots)):
+        a = turn(moment(r))
         ox, oy = pt(a, r_max + size * 2)
         marks.append(f'<circle class="fly" cx="{x:.1f}" cy="{y:.1f}" r="{radius:.1f}" fill="url(#rock)" '
                      f'style="--dx:{ox - x:.1f}px;--dy:{oy - y:.1f}px;{delay(k)}"/>')
-        # Its number beside it, clockwise of it (out of the day names' way), once it has arrived.
-        off = radius + size * 0.55
-        nx, ny = x - math.sin(a) * off, y + math.cos(a) * off
-        taken += [(x, y, radius), (nx, ny, size * 0.4)]
+        # Its number beside it, once it has arrived.
+        nx, ny = number_spot(x, y, radius, a, size, dots[:k] + dots[k + 1:], numbers)
+        numbers.append((nx, ny, size * 0.4))
         marks.append(f'<text class="fade" x="{nx:.1f}" y="{ny + size * 0.3:.1f}" '
                      f'text-anchor="middle" font-size="{size * 0.8:.1f}" font-weight="700" fill="{TEXT}" {HALO} '
                      f'style="{delay(k, 1.0)}">{k + 1}</text>')
-    mx, my, anchor = moon_spot(cx, cy, rad(1), size * SMALL, taken)
+    mx, my, anchor = moon_spot(cx, cy, rad(1), size * SMALL, dots + numbers)
     parts.append(f'<text x="{mx:.1f}" y="{my:.1f}" text-anchor="{anchor}" font-size="{size * SMALL:.1f}" fill="{GOLD}" {HALO}>Moon</text>')
     return parts + marks
 

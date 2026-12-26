@@ -194,8 +194,10 @@ def render(w, seed, pad, big, size, row_gap, name_w, cols, shown, legend_rows):
                            if cols > 1 else f"The ten largest of its {len(ROWS)} domains.", quote=False) + '</text>']
     # The legend: a swatch and a name for each tier, in as many rows as it is given.
     s, per_row = size * SMALL * 0.8, -(-len(TIERS) // legend_rows)
+    # Each entry starts a set gap after the longest one in the column before it.
+    wide = [max(panel.width(f"{tier} {name}", size * SMALL) for tier, name, _ in TIERS[c::per_row]) for c in range(per_row)]
     for t, (tier, name, _) in enumerate(TIERS):
-        x = pad + (t % per_row) * (size * SMALL * 11.5)
+        x = pad + sum(wide[:t % per_row]) + (t % per_row) * (s + size * 1.9)
         y = legend_y + (t // per_row) * size * 1.4
         parts.append(swatch(x, y - s * 0.9, s, t))
         parts.append(f'<text x="{x + s + size * 0.4:.1f}" y="{y:.1f}" font-size="{size * SMALL:.1f}" fill="{LABEL}">'

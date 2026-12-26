@@ -196,8 +196,8 @@ def update_readme(readme):
 
 def files():
     return {
-        "crossover.svg": render(1200, 41, 40, 52, 19, 56, 300, 560, True),
-        "crossover-compact.svg": render(680, 42, 36, 60, 24, 50, 232, 290, False),
+        "crossover.svg": render(1200, 41, 40, 52, 19, 56, 324, 536, True),
+        "crossover-compact.svg": render(680, 42, 36, 60, 24, 50, 232, 270, False),
     }
 
 

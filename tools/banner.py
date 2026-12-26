@@ -105,7 +105,8 @@ def render(w, glow_x, system, lines, meteor):
         weight = ' font-weight="700"' if bold else ""
         a(f'<text class="t" x="{x}" y="{y}" font-size="{size}"{weight} fill="{colour}">{text}</text>')
     a("</svg>")
-    return panel.keep_clear("\n".join(out) + "\n")
+    # The banner is a sky, with nothing in it to mistake a star for, so its bright ones stay.
+    return panel.keep_clear("\n".join(out) + "\n", bright=10)
 
 
 FILES = {

@@ -80,7 +80,15 @@ TOTAL = sum(map(sum, COUNTS.values()))
 PEAK = max(max(d) for d in DOTS.values())
 WEEK_TOTALS = [sum(c[i] for c in COUNTS.values()) for i in range(N_WEEKS)]
 BUSIEST = max(range(N_WEEKS), key=lambda i: (WEEK_TOTALS[i], i))
-LATEST = max(ACTIVITY["repos"], key=lambda r: (ACTIVITY["repos"][r]["last"], r))
+
+
+def latest_repo(repos):
+    """The repo with the newest commit: by day, then by the moment. A private repo keeps no
+    moment, so on a day shared with a public one it gives way."""
+    return max(repos, key=lambda r: (repos[r]["last"], repos[r].get("last_at", "")))
+
+
+LATEST = latest_repo(ACTIVITY["repos"])
 LATEST_DAY = dt.date.fromisoformat(ACTIVITY["repos"][LATEST]["last"])
 
 
@@ -216,7 +224,11 @@ def render(w, h, seed, field_args, sidebar_args):
     parts += field(*field_args)
     parts += sidebar(*sidebar_args)
     parts.append("</g>\n</svg>\n")
-    return panel.keep_clear("\n".join(parts))
+    # The orbits are paths, which marks() doesn't see: keep the stars off the whole dial, where
+    # one would pass for a week's commits.
+    cx, cy, r_in, r_step = field_args[:4]
+    r_out = r_in + r_step * (len(DOTS) - 1)
+    return panel.keep_clear("\n".join(parts), also=[(cx - r_out, cy - r_out, cx + r_out, cy + r_out)])
 
 
 N_LATEST = 6       # commits in the README's list of latest ones
@@ -236,14 +248,14 @@ def subject(text, limit=100):
 
 def latest_list():
     """The README's list of my latest commits to public repos, newest first."""
-    commits = [(date, repo, sha, text) for repo, r in ACTIVITY["repos"].items() for sha, date, text in r.get("recent", [])]
-    commits.sort(key=lambda c: (c[0], c[1]), reverse=True)
+    commits = [(dt.datetime.fromisoformat(at), repo, sha, text)
+               for repo, r in ACTIVITY["repos"].items() for sha, at, text in r.get("recent", [])]
+    commits.sort(key=lambda c: c[0], reverse=True)
     shown, per = [], {}
-    for date, repo, sha, text in commits:
+    for at, repo, sha, text in commits:
         if per.get(repo, 0) < PER_REPO and len(shown) < N_LATEST:
             per[repo] = per.get(repo, 0) + 1
-            day_ = dt.date.fromisoformat(date)
-            shown.append(f"- {day_.day} {day_:%b} · [{README_NAMES.get(repo, repo)}]"
+            shown.append(f"- {at.day} {at:%b} · [{README_NAMES.get(repo, repo)}]"
                          f"(https://github.com/loggger101/{repo}/commit/{sha}): {subject(text)}")
     return "\n".join(shown)
 
@@ -266,7 +278,7 @@ def files():
     # Phones: the rings on top, the sidebar under them, both larger for a screen about 350px wide.
     return {
         "activity.svg": render(1200, 640, 11, (330, 326, 112, 30, 17, 16), (690, 110, 52, 19, 40, 470)),
-        "activity-compact.svg": render(680, 1320, 12, (340, 360, 108, 33, 23, 22), (44, 724, 60, 25, 46, 592)),
+        "activity-compact.svg": render(680, 1320, 12, (340, 360, 104, 32, 23, 22), (44, 724, 60, 25, 46, 592)),
     }
 
 

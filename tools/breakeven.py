@@ -35,7 +35,9 @@ NAMES = {"mars_surface": "Mars surface", "lunar_surface": "Lunar surface", "mars
 # Where each delivers to, as a sentence says it.
 PLACES = {"mars_surface": "the surface of Mars", "lunar_surface": "the Moon's surface", "mars_orbit": "Mars orbit",
           "cislunar": "cislunar space", "geo": "GEO", "gto": "GTO", "leo": "LEO", "earth_surface": "Earth"}
-LO, HI = 0.5, 30000     # the axis, in cost per dollar of revenue
+# The axis, in cost per dollar of revenue: up to the power of ten past the largest median, so
+# no dot is held at the edge short of its place (Earth's, 46,018, was, at 30,000).
+LO, HI = 0.5, 10 ** math.ceil(math.log10(max(r["median"] for r in ROWS)))
 BEST = min(ROWS, key=lambda r: r["best"])
 
 
@@ -127,7 +129,7 @@ def render(w, seed, pad, big, size, row_gap, name_w, track_w, with_winners):
     parts.append(f'<text x="{at(1) + 6:.1f}" y="{top - row_gap * 0.7 + size * 0.2:.1f}" font-size="{size * SMALL:.1f}" '
                  f'fill="{GOLD}">break-even</text>')
     # The decades along the bottom; on phones the big ones are written short to fit.
-    for v in (1, 10, 100, 1000, 10000):
+    for v in (10 ** k for k in range(round(math.log10(HI)) + 1)):
         label = f"{v:,}×" if with_winners or v < 1000 else f"{v // 1000}k×"
         parts.append(f'<line x1="{at(v):.1f}" y1="{bottom:.1f}" x2="{at(v):.1f}" y2="{bottom + 6:.1f}" stroke="{DIM}" stroke-width="1.2"/>')
         parts.append(f'<text x="{at(v):.1f}" y="{bottom + 6 + size * 1.1:.1f}" text-anchor="middle" font-size="{size * SMALL:.1f}" '

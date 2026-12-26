@@ -1,7 +1,7 @@
 """Tests for the parts of the tools that read other people's formats or write the README's
 text: the economicspace and JPL readers, the commit-subject cleaner, the heading-anchor
 rule, the break-even verdict, the paper's crossover fits and what the chart says of them, the Mars project's landform scores and what the chart says of them, the sources by domain and tier, spacevalue's prices and what the value chart says of them, spacecost's launch prices and what the launch chart says of them, the flyby sizes and alt text, the freshness and dated-phrase checks, where the
-sparklines end, and the shared panel frame. One small sample per rule, with what it
+sparklines end, the repo diagram's arrows, marks and labels that must not cover each other, and the shared panel frame. One small sample per rule, with what it
 should give. Offline; CI runs it on every push (.github/workflows/check.yml).
 
     python tools/test_tools.py
@@ -120,11 +120,24 @@ eq("alt counts the rows left off", fb.alt_text([ROW] * (fb.MAX_ROWS + 2)).endswi
 eq("alt leaves nothing off", "farther out" in fb.alt_text([ROW] * fb.MAX_ROWS), False)
 eq("alt for a quiet week", fb.alt_text([]).endswith("none this week."), True)
 
+# The week's dates give the year once, or both when it crosses New Year.
+kept = fb.FROM, fb.TO
+for first, last, words in (("2026-12-07", "2026-12-14", "7–13 Dec 2026"), ("2026-11-30", "2026-12-07", "30 Nov – 6 Dec 2026"),
+                           ("2026-12-28", "2027-01-04", "28 Dec 2026 – 3 Jan 2027")):
+    fb.FROM, fb.TO = dt.date.fromisoformat(first), dt.date.fromisoformat(last)
+    eq("the week's dates", fb.span(), words)
+fb.FROM, fb.TO = kept
+
 # "Moon" stands at three o'clock beside its ring, and moves if an asteroid is there.
 clear = fb.moon_spot(0, 0, 60, 16, [(0, 150, 8)])
 eq("Moon at three o'clock", (clear[0], clear[2]), (64, "start"))
 eq("Moon makes way for an asteroid", fb.moon_spot(0, 0, 60, 16, [(80, 0, 6)])[2], "end")
 eq("Moon makes way on both sides", fb.moon_spot(0, 0, 60, 16, [(80, 0, 6), (-80, 0, 6)])[1] > 30, True)
+
+# A dot's number goes on its clockwise side, and where a dot or number is there already, elsewhere.
+eq("a number clockwise of its dot", [round(v) for v in fb.number_spot(100, 0, 8, 0, 20, [], [])], [100, 19])
+crowded = fb.number_spot(100, 0, 8, 0, 20, [(100, 19, 8)], [])
+eq("a number clear of the next dot", (round(crowded[0]), round(crowded[1])), (100, -19))
 
 # The break-even verdict (breakeven.py) follows the numbers, so the chart, its alt text and
 # the README's sentence can't say none breaks even once one does.
@@ -140,6 +153,7 @@ eq("two pay, best first", (be.verdict(TWO), be.short_verdict(TWO)),
    ("The best missions to the surface of Mars and the Moon's surface break even.", "2 destinations break even."))
 profile = (TOOLS.parent / "README.md").read_text(encoding="utf-8")
 eq("README sentence follows", "pays for itself; none does yet." in be.update_readme(profile), True)
+eq("every ratio is on the axis", all(be.LO <= r[k] <= be.HI for r in be.ROWS for k in ("best", "median")), True)
 stops("README sentence gone", be.update_readme, profile.replace("Left of the dashed line", "Left of the line"))
 
 # The paper's crossover fits (refresh_counts.py) and what the chart says of them (crossover.py),
@@ -281,7 +295,23 @@ stops("too few places", rc.prices, "t", json.dumps({"destinations": PLACES[:3]})
 stops("unpriced on Earth", rc.prices, "t", MANIFEST, {**TABLES, "earth_surface": earth("unpriced", water=0.001, iron=0, platinum=55087)})
 stops("unknown route", rc.prices, "t", MANIFEST, {**TABLES, "leo": space(2351.96, 1558.4, 29717.1, "sold at the depot")})
 stops("negative price", rc.prices, "t", MANIFEST, {**TABLES, "leo": space(2351.96, -1, 29717.1)})
+# A day's corrected release adds a letter to its date, and is the newer one.
+eq("a day's later release wins", rc.newest_prices(["prices-2026-11-20", "prices-2026-12-02c", "v0.10.1", "prices-2026-12-02", "prices-2026-12-02b"]),
+   "prices-2026-12-02c")
+eq("a later day wins", rc.newest_prices(["prices-2026-12-02c", "prices-2026-12-09"]), "prices-2026-12-09")
+eq("no price release", rc.newest_prices(["v0.10.1", "prices-draft"]), None)
 va = load("value")
+# Marks too close to sit side by side step off the row's line, clear of each other.
+apart = lambda xs, off, a, b: ((xs[a] - xs[b]) ** 2 + (off[a] - off[b]) ** 2) ** 0.5
+eq("marks well apart stay on the line", va.stagger({"a": 0, "b": 40, "c": 90}, 10), {"a": 0, "b": 0, "c": 0})
+XS = {"iron": 100, "water": 107, "platinum": 300}
+off = va.stagger(XS, 10)
+eq("two close marks part", (round(apart(XS, off, "iron", "water"), 6), off["platinum"]), (20, 0))
+XS = {"iron": 100, "water": 107, "platinum": 119}
+off = va.stagger(XS, 10)
+eq("a third goes back up", (off["iron"] < 0 < off["water"], off["iron"] == off["platinum"]), (True, True))
+off = va.stagger({"iron": 100, "water": 103, "platinum": 106}, 10)
+eq("three in one place, one on each line", (off["iron"], off["water"], off["platinum"]), (-12, 0, 12))
 priced = lambda *rows: [{"dest": d, "prices": {"water": w, "platinum": p}} for d, w, p in rows]
 eq("water over platinum, platinum worth nothing", va.finding(priced(("earth_surface", 0.001, 55087), ("lunar_surface", 28733, 11556),
                                                                     ("mars_surface", 46374, 0))),
@@ -344,6 +374,21 @@ eq("bookkeeping dropped", ac.subject("The final started: the drive merged (KB §
 eq("markdown escaped", ac.subject("keeps elements_to_state and [x] *y*"), r"keeps elements\_to\_state and \[x\] \*y\*")
 eq("html escaped", ac.subject("a <b> & c"), "a &lt;b&gt; &amp; c")
 eq("cut at a word", ac.subject("word " * 30, limit=20), "word word word word…")
+
+# The latest commits go by the moment, whatever their time zones, so a day's commits aren't
+# ordered by their repos' names; a private repo, whose times aren't kept, gives way on a shared day.
+commit = lambda sha, at: [sha, at, f"work {sha}"]
+kept = ac.ACTIVITY["repos"]
+ac.ACTIVITY["repos"] = {
+    "zeta": {"last": "2026-12-25", "last_at": "2026-12-25T15:00:00+00:00", "recent": [commit("z1", "2026-12-25T10:00:00-05:00")]},
+    "alpha": {"last": "2026-12-25", "last_at": "2026-12-26T01:00:00+00:00",
+              "recent": [commit("a3", "2026-12-25T20:00:00-05:00"), commit("a2", "2026-12-25T16:00:00+00:00"), commit("a1", "2026-12-25T15:30:00+00:00")]},
+    "secret": {"last": "2026-12-25"}}
+eq("latest commits by the moment, two a repo", [line.split("/commit/")[1][:2] for line in ac.latest_list().splitlines()], ["a3", "a2", "z1"])
+eq("dated by the author's clock", ac.latest_list().startswith("- 25 Dec · "), True)
+eq("the latest repo by the moment", ac.latest_repo(ac.ACTIVITY["repos"]), "alpha")
+eq("a later day wins without a moment", ac.latest_repo(ac.ACTIVITY["repos"] | {"secret": {"last": "2026-12-26"}}), "secret")
+ac.ACTIVITY["repos"] = kept
 
 # Badges (badges.py): shields' error badges, which it serves as a 200, are never committed.
 bd = load("badges")
@@ -452,13 +497,18 @@ def spark_points(as_of, weeks, first, last):
     svg = sp.spark("r")
     line = svg.split('<polyline class="draw" points="')[1].split('"')[0].split()
     dot = svg.split('<circle class="fade" cx="')[1].split('"')[0]
+    heights = [float(p.split(",")[1]) for p in line]
+    spark_points.shape = (heights[0] == sp.H - sp.PAD, min(heights) == sp.TOP)   # starts on the floor, room above
     return len(line), line[-1].split(",")[0] == dot
 
 
 WEEKS = {"2026-10-19": 4, "2026-10-26": 6, "2026-11-02": 1}
 eq("Monday: the week under way left out", spark_points("2026-11-02", WEEKS, "2026-10-19", "2026-11-02"), (2, True))
 eq("Sunday: its week is full", spark_points("2026-11-08", WEEKS, "2026-10-19", "2026-11-02"), (3, True))
-eq("a repo begun this week keeps it", spark_points("2026-11-03", {"2026-11-02": 3}, "2026-11-02", "2026-11-03")[0], 1)
+eq("a repo begun this week rises to it from nothing", (spark_points("2026-11-03", {"2026-11-02": 3}, "2026-11-02", "2026-11-03"), spark_points.shape),
+   ((2, True), (True, True)))
+eq("so does one with a single full week", (spark_points("2026-11-09", {"2026-11-02": 3, "2026-11-09": 1}, "2026-11-02", "2026-11-09"), spark_points.shape),
+   ((2, True), (True, True)))
 
 # The shared frame (panel.py): every animated class is stopped under reduced motion.
 pn = load("panel")
@@ -480,6 +530,101 @@ kept = pn.keep_clear(svg)
 eq("stars on a word and a line go", ('cx="30.0"' in kept, 'cx="300.0"' in kept), (False, False))
 eq("a star clear of all stays", 'cx="200.0"' in kept, True)
 eq("a star by a dot goes", 'cx="380.0"' in kept, False)
+# A twinkling star keeps farther off, and also= covers what marks() can't see (paths).
+faint, bright = '<circle cx="60.0" cy="50.0" r="1.0" fill="#fff"/>', '<circle class="tw" cx="60.0" cy="50.0" r="1.2" fill="#dbe7ff"/>'
+line = '<line x1="0" y1="25" x2="100" y2="25"/>'
+eq("25px off, a faint star stays and a bright one goes", (faint in pn.keep_clear(faint + line), bright in pn.keep_clear(bright + line)), (True, False))
+eq("a star in an also= box goes", faint in pn.keep_clear(faint, also=[(55, 45, 65, 55)]), False)
+eq("text width", (round(pn.width("iron", 100)), pn.width("", 100)), (167, 0))
+
+
+def text_past_frame(svg, room=12):
+    """The texts of a panel that come within room of its left or right edge, or pass it."""
+    import xml.etree.ElementTree as ET
+    root = ET.fromstring(svg)
+    edge, found = float(root.get("width")) - room, []
+
+    def walk(el, inherited):
+        own = {**inherited, **el.attrib}
+        if el.tag.endswith("}text"):
+            words = "".join(el.itertext())
+            wide = pn.width(words, float(own.get("font-size", 16))) * (1.08 if own.get("font-weight") == "700" else 1)
+            x = float(own.get("x", 0)) - {"middle": wide / 2, "end": wide}.get(own.get("text-anchor"), 0)
+            if x < room or x + wide > edge:
+                found.append(words)
+        for child in el:
+            walk(child, {k: v for k, v in own.items() if k in ("font-size", "font-weight", "text-anchor")})
+    walk(root, {})
+    return found
+
+
+eq("text past the frame is found", text_past_frame('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="50">'
+                                                   '<text x="20" y="20">fits</text><text x="150" y="20">runs past the edge</text></svg>'),
+   ["runs past the edge"])
+for panel_file in sorted(TOOLS.parent.glob("docs/*.svg")):
+    svg = panel_file.read_text(encoding="utf-8")
+    if 'fill="url(#g)"' in svg:     # panel.py's frame: every wide panel, at both sizes
+        eq(f"{panel_file.name}: text inside its frame", text_past_frame(svg), [])
+
+# The repo diagram (pipeline.py): every arrow has its evidence, and at both sizes no arrow
+# crosses another, runs under a card or stops short of one.
+pl = load("pipeline")
+eq("every arrow has its evidence", sorted(pl.EVIDENCE), sorted((a, b) for a, b, _ in pl.EDGES))
+eq("and its evidence is one of its repos", [e for e, (source, _) in pl.EVIDENCE.items()
+                                            if source.partition("/")[0] not in (pl.NODES[e[0]][0], pl.NODES[e[1]][0])], [])
+ends = {pl.NODES[a][3] for a, _, _ in pl.EDGES}
+eq("a result feeds nothing", ends, {"repo"})
+
+
+def runs(points):
+    return [(min(x0, x1), min(y0, y1), max(x0, x1), max(y0, y1)) for (x0, y0), (x1, y1) in zip(points, points[1:])]
+
+
+def overlap(a, b):
+    return a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
+
+
+def crossings(boxes, paths, branches):
+    """Pairs of arrows that meet, but for those that share an end or join as a branch, and
+    arrows that run into a card's inside."""
+    found = []
+    grown = {e: [(x0 - 2, y0 - 2, x1 + 2, y1 + 2) for x0, y0, x1, y1 in runs(p)] for e, p in paths.items()}
+    for i, (e, mine) in enumerate(grown.items()):
+        for f, others in list(grown.items())[i + 1:]:
+            # Two out of one repo may share a line; so may two into one where one is a branch.
+            shared = e[0] == f[0] or (e[1] == f[1] and {e, f} & branches)
+            if not shared and any(overlap(a, b) for a in mine for b in others):
+                found.append((e, f))
+        for key, (x, y, w, h) in boxes.items():
+            if any(overlap(a, (x + 3, y + 3, x + w - 3, y + h - 3)) for a in runs(paths[e])):
+                found.append((e, key))
+    return found
+
+
+for size, boxes, paths, branches in (("desktop", pl.WIDE, pl.wide_paths(pl.WIDE), set()),
+                                     ("phone", pl.TALL, pl.tall_paths(pl.TALL), pl.TALL_BRANCHES)):
+    eq(f"{size}: a path for every arrow", sorted(paths), sorted(pl.EVIDENCE))
+    eq(f"{size}: nothing crosses", crossings(boxes, paths, branches), [])
+    eq(f"{size}: every run is straight", [e for e, p in paths.items() for a, b in zip(p, p[1:]) if a[0] != b[0] and a[1] != b[1]], [])
+    # Room for an arrowhead (17px on the desktop) and some shaft before it.
+    eq(f"{size}: every head has a shaft", [e for e, p in paths.items() if e not in branches
+                                           and abs(p[-1][0] - p[-2][0]) + abs(p[-1][1] - p[-2][1]) < 20], [])
+planted = dict(pl.wide_paths(pl.WIDE))
+planted["gr", "sm"] = [(100, 80), (1000, 80)]
+eq("a planted crossing is found", len(crossings(pl.WIDE, planted, set())) > 0, True)
+# check.py --facts reads that evidence: a dropped line, or an install with no arrow, is reported.
+says = {}
+for source, backing in pl.EVIDENCE.values():
+    says[source] = says.get(source, "") + backing + "\n"
+ck.problems.clear()
+ck.check_arrows(fetch=says.get)
+eq("arrows that still hold", ck.problems, [])
+ck.check_arrows(fetch=lambda s: says[s].replace("quietqueue@", "quietqueue-old@"))
+eq("a dropped install, and one with no arrow", ["no longer says" in p for p in ck.problems], [True, False])
+ck.problems.clear()
+ck.check_arrows(fetch=lambda s: says[s] + "x @ git+https://github.com/loggger101/samebytes@v1\n")
+eq("samebytes needs no arrow of its own", ck.problems, [])
+ck.problems.clear()
 
 # Link check (check.py --links): a busy server's 503 is asked again, a broken link isn't
 # excused, and a 503 that lasts is still reported.

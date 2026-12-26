@@ -12,7 +12,7 @@ Mondays) fetches it again and redraws them.
 | stat tiles | `tiles.py` | General_Research's `sources.csv`, Hermes_Skills' README and AsteroidCatalog's release manifest and asteroid-belt-gradient's `results/summary.json` (`refresh_counts.py`); the catalog tile's strip, `belt_profile.json` | weekly |
 | gallery cards | `gallery.py`, `sim_clip.py` | the project clones: screenshots, figures, map layouts, a demo video, the simulator running, and the AsteroidCatalog release the paper pins (`pyarrow`) | by hand |
 | figure grids in Deep learning, Simulation and Planetary science | `gallery.py` (`FIGURES`) | the two classifiers' confusion matrices, the scenes the simulator's own `make_screenshots.py` draws, the paper's figures, and a map panel from four of the Mars project's layout sheets | by hand |
-| repo diagram | `pipeline.py` | the repos' READMEs, read by hand | when a link changes |
+| repo diagram | `pipeline.py` | its arrows, `EDGES` and `EVIDENCE` in the script; its counts, `counts.json` | counts weekly; arrows by hand, checked weekly |
 | line counts under each repo, the languages panel | `loc.py`, `languages.py` | each repo's default branch | weekly; the two private repos by hand |
 | sparklines, the activity panel, the latest commits | `refresh_activity.py`, `sparks.py`, `activity.py` | each repo's commit history | weekly; the two private repos by hand |
 | break-even chart | `refresh_counts.py`, `breakeven.py` | the destinations table in economicspace's README | weekly |
@@ -21,7 +21,7 @@ Mondays) fetches it again and redraws them.
 | sources chart in Space economics | `refresh_counts.py`, `sources.py` | General_Research's `sources.csv`: each source's domain and tier | weekly |
 | surveys chart in Space economics | `refresh_counts.py`, `surveys.py` | the manifest of AsteroidCatalog's latest release | weekly |
 | coverage chart in Space economics | `catalog_profile.py`, `coverage.py` | the latest AsteroidCatalog release's parquet (`pyarrow`), counted into `catalog_profile.json` | by hand, with a new catalog release |
-| value chart in Space economics | `refresh_counts.py`, `value.py` | the price tables in spacevalue's newest `prices-YYYY-MM-DD` release | weekly |
+| value chart in Space economics | `refresh_counts.py`, `value.py` | the price tables in spacevalue's newest `prices-YYYY-MM-DD` release (a day's later ones add a letter: `-02b`, `-02c`) | weekly |
 | launch chart in Space economics | `refresh_counts.py`, `launch.py` | spacecost's `reference/launch_vehicles.csv` | weekly |
 | flyby chart | `refresh_flybys.py`, `flybys.py` | NASA/JPL's close-approach API | weekly |
 | badges under each project | `badges.py` | shields.io, which draws what `BADGES` lists; the README shows the copies in `docs/badges`, so a shields or proxy hiccup can't break an image on the profile | weekly |
@@ -70,7 +70,7 @@ Before committing, run
 ```bash
 python tools/check.py           # add --links to also check every link in the README, --facts every figure quoted from another repo (both online)
 python tools/test_loc.py        # loc.py's counting rules
-python tools/test_tools.py      # the economicspace, spacevalue and JPL readers, the break-even verdict, the crossover fits and their wording, the Mars scores and their wording, the sources by domain and tier, the value chart's wording, flyby alt text, shields' error badges, commit subjects, anchors, the panel frame, the all-or-nothing writes
+python tools/test_tools.py      # the economicspace, spacevalue and JPL readers, the break-even verdict, the crossover fits and their wording, the Mars scores and their wording, the sources by domain and tier, the value chart's wording, flyby alt text, shields' error badges, commit subjects and their order, the sparklines, anchors, the panel frame, text that would run past it, the repo diagram's arrows, the all-or-nothing writes
 ```
 
 `check.py` reruns the generators and fails if anything in `docs/` differs from their output,
@@ -82,7 +82,10 @@ answers (a 503 or 429, which github.com gives a burst of requests from CI, is as
 after 5, 15 and 45 seconds before it counts), the flyby and activity data are no more than eight days old (so the flyby step,
 which is allowed to fail, can't fail week after week unnoticed), and every figure the
 profile quotes from another repo (`FACTS` in `check.py`: 84.3%, 161,659, "fifteen real
-launch complexes" and the rest) is still in that repo's README. When a project changes a
+launch complexes" and the rest) is still in that repo's README. So is every arrow in the repo
+diagram: `EVIDENCE` in `pipeline.py` names the file that shows each one (a `requirements.txt`
+that installs the other repo, a `CITATIONS.md` that cites it) and the words it shows it in, and
+a repo that starts installing another without an arrow is reported too. When a project changes a
 result, that job turns red until the profile catches up. So does a phrase that is true only
 until a date (`DATED` in `check.py`, such as a deadline: "due 8 December"), the day after.
 The rows describe what each project does and found, so `DATED` is best left empty.
@@ -97,8 +100,10 @@ every file it touched goes back as it was. The weekly workflow commits only `REA
 The wide panels (activity, languages, break-even, crossover, landforms, sources, surveys, coverage, value, launch, flybys, repo diagram) open with
 `panel.background` from `panel.py`: the frame, the stars and the reduced-motion rule, which
 stops every class a panel names as animated. Change the frame there. `panel.keep_clear`
-then takes out the stars that would land on a panel's text or marks; the tiles place theirs
-in the space their text leaves.
+then takes out the stars that would land on a panel's text or marks, and the bright, twinkling
+ones within 44px of one; the tiles place theirs in the space their text leaves. The repo
+diagram's cards sit so that no arrow crosses another or runs under a card, and `test_tools.py`
+fails if one does. To add an arrow, add it to `EDGES`, `EVIDENCE` and both layouts' paths.
 
 The banner, footer, tiles, repo diagram and the panels move, with CSS animations in each
 SVG: stars twinkle everywhere; the tiles' numbers roll up like an odometer; points of light
@@ -305,5 +310,5 @@ and what the asteroid pipeline's runs wrote (logs, records, frozen tables).
 Hermes_Skills has no count, because many of its skills were ported from other repos. The
 workflow runs `loc.py` with `--public-only`, since its token can't clone aspirecures or
 SistersHopeFoundation; run it locally to refresh those two.
-The arrows in `pipeline.py` follow what each repo's README says it reads from
-the others; check both READMEs before adding or moving one.
+The arrows in `pipeline.py` follow what each repo installs, pins or cites from the others;
+name the file that shows it in `EVIDENCE` when adding or moving one.

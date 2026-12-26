@@ -105,7 +105,7 @@ def update_readme(readme):
 
 def files():
     return {
-        "languages.svg": render(1200, 21, 40, 52, 19, 40, 170, 380, 96, True),
+        "languages.svg": render(1200, 21, 40, 52, 19, 40, 130, 340, 96, True),
         "languages-compact.svg": render(680, 22, 44, 60, 25, 46, 190, 200, 110, False),
     }
 
