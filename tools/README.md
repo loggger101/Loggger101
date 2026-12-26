@@ -12,7 +12,7 @@ Mondays) fetches it again and redraws them.
 | stat tiles | `tiles.py` | General_Research's `sources.csv`, Hermes_Skills' README and AsteroidCatalog's release manifest and asteroid-belt-gradient's `results/summary.json` (`refresh_counts.py`); the catalog tile's strip, `belt_profile.json` | weekly |
 | gallery cards | `gallery.py`, `sim_clip.py` | the project clones: screenshots, figures, map layouts, a demo video, the simulator running, and the AsteroidCatalog release the paper pins (`pyarrow`) | by hand |
 | figure grids in Deep learning, Simulation and Planetary science | `gallery.py` (`FIGURES`) | the two classifiers' confusion matrices, the scenes the simulator's own `make_screenshots.py` draws, the paper's figures, and a map panel from four of the Mars project's layout sheets | by hand |
-| repo diagram | `pipeline.py` | its arrows, `EDGES` and `EVIDENCE` in the script; its counts, `counts.json` | counts weekly; arrows by hand, checked weekly |
+| repo diagram | `pipeline.py` | its arrows and marks, `LINKS`, `CITES` and `MARKED` in the script; its counts, `counts.json` | counts weekly; arrows by hand, checked weekly |
 | line counts under each repo, the languages panel | `loc.py`, `languages.py` | each repo's default branch | weekly; the two private repos by hand |
 | sparklines, the activity panel, the latest commits | `refresh_activity.py`, `sparks.py`, `activity.py` | each repo's commit history | weekly; the two private repos by hand |
 | break-even chart | `refresh_counts.py`, `breakeven.py` | the destinations table in economicspace's README | weekly |
@@ -82,10 +82,13 @@ answers (a 503 or 429, which github.com gives a burst of requests from CI, is as
 after 5, 15 and 45 seconds before it counts), the flyby and activity data are no more than eight days old (so the flyby step,
 which is allowed to fail, can't fail week after week unnoticed), and every figure the
 profile quotes from another repo (`FACTS` in `check.py`: 84.3%, 161,659, "fifteen real
-launch complexes" and the rest) is still in that repo's README. So is every arrow in the repo
-diagram: `EVIDENCE` in `pipeline.py` names the file that shows each one (a `requirements.txt`
-that installs the other repo, a `CITATIONS.md` that cites it) and the words it shows it in, and
-a repo that starts installing another without an arrow is reported too. When a project changes a
+launch complexes" and the rest) is still in that repo's README. So is everything the repo
+diagram shows: in `pipeline.py`, `LINKS` names for each solid arrow the file that shows it (a
+module that imports the other repo, a README that says it needs a checkout of it) and the words
+it shows it in, and `CITES` does the same for the dashed ones, `MARKED` for the repos that carry
+samebytes' mark and `CARD_FACTS` for the figures written on the cards by hand. The files these
+repos list their packages in (`INSTALLS`) are read too, and one that installs another repo of
+mine without the diagram showing it is reported. When a project changes a
 result, that job turns red until the profile catches up. So does a phrase that is true only
 until a date (`DATED` in `check.py`, such as a deadline: "due 8 December"), the day after.
 The rows describe what each project does and found, so `DATED` is best left empty.
@@ -103,7 +106,7 @@ stops every class a panel names as animated. Change the frame there. `panel.keep
 then takes out the stars that would land on a panel's text or marks, and the bright, twinkling
 ones within 44px of one; the tiles place theirs in the space their text leaves. The repo
 diagram's cards sit so that no arrow crosses another or runs under a card, and `test_tools.py`
-fails if one does. To add an arrow, add it to `EDGES`, `EVIDENCE` and both layouts' paths.
+fails if one does. To add an arrow, add it to `LINKS` or `CITES` and to both layouts' paths.
 
 The banner, footer, tiles, repo diagram and the panels move, with CSS animations in each
 SVG: stars twinkle everywhere; the tiles' numbers roll up like an odometer; points of light
@@ -310,5 +313,6 @@ and what the asteroid pipeline's runs wrote (logs, records, frozen tables).
 Hermes_Skills has no count, because many of its skills were ported from other repos. The
 workflow runs `loc.py` with `--public-only`, since its token can't clone aspirecures or
 SistersHopeFoundation; run it locally to refresh those two.
-The arrows in `pipeline.py` follow what each repo installs, pins or cites from the others;
-name the file that shows it in `EVIDENCE` when adding or moving one.
+The arrows in `pipeline.py` run from a repo to one that uses or cites it: follow what a repo
+installs, imports, downloads or reads, not what its README mentions, and name the file that shows
+it when adding or moving one.
