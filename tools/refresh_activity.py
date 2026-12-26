@@ -43,6 +43,7 @@ INHERITED = {
     "spacemission": "f9734caab30a8050207fa03f33c3a656ca12b4a8",
     "spaceruns": "dbfb24ac780e2537dbe9a618bfe0ba448872b69a",
     "spacesheet": "8c095b340ec4886bd58d52702dcc67e1fa4e567f",
+    "spaceview": "97e9fb06c6be4fad3d3c05c02b9734a9f613c0db",
 }
 RECENT = 3      # latest commits kept from each public repo
 

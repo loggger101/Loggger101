@@ -57,7 +57,8 @@ NODES = {
     "targets": ("Mining targets", ("best so far: spend", f"${BEST:,.2f} to earn $1"), "out"),
     "sb": ("samebytes", ("checks files and runs", "match, byte for byte"), "repo"),
     "sv": ("spacevalue", ("Stage 2: mineral prices", "at eight destinations"), "repo"),
-    "ql": ("quietlaunch", ("opens the dashboard with", "no console window"), "repo"),
+    "ql": ("quietlaunch", ("starts the dashboard", "without a console"), "repo"),
+    "vw": ("spaceview", ("shows a run's results", "in the browser"), "repo"),
     "ss": ("spacesheet", ("one mission redone", "by hand, as a check"), "repo"),
     "sc": ("spacecost", ("Stage 3: mission costs,", "in six cited tables"), "repo"),
     "qq": ("quietqueue", ("keeps long jobs going,", "unattended"), "repo"),
@@ -75,6 +76,8 @@ LINKS = {
     ("sm", "es"): ("its mission search", "economicspace/modules/calc.py", "THE MODEL IS NOT IN THIS FILE ANY MORE"),
     ("sc", "sv"): ("its delivery costs", "spacevalue/spacevalue/catalog.py", "delivered_cost_usd_per_kg = spacecost.delivered_cost_usd_per_kg"),
     ("ql", "es"): ("its launcher", "economicspace/requirements-ui.txt", PIN("quietlaunch")),
+    ("vw", "es"): ("its Results page", "economicspace/requirements-ui.txt", PIN("spaceview")),
+    ("vw", "ru"): ("the small copies it publishes", "spaceruns/requirements-publish.txt", PIN("spaceview")),
     ("es", "targets"): ("the ranking", "economicspace", "to produce a ranked"),
     ("es", "ru"): ("the pipeline", "spaceruns", "A checkout of economicspace"),
     ("es", "ss"): ("its inputs and results", "spacesheet", "A checkout of economicspace, with the inputs"),
@@ -99,7 +102,7 @@ CITES = {
 MARKED = {
     **{key: (f"{NODES[key][0]}/{file}", PIN("samebytes")) for key, file in (
         ("ac", "pyproject.toml"), ("sv", "pyproject.toml"), ("sc", "pyproject.toml"), ("sm", "pyproject.toml"), ("ql", "pyproject.toml"),
-        ("qq", "pyproject.toml"), ("es", "requirements-verify.txt"), ("ru", "requirements.txt"))},
+        ("qq", "pyproject.toml"), ("vw", "pyproject.toml"), ("es", "requirements-verify.txt"), ("ru", "requirements.txt"))},
     "ss": ("spacesheet/worked_calculation.py", "from samebytes.frames import"),
 }
 # (words on a card, the repo whose README says so, the words it says it in).
@@ -115,7 +118,8 @@ INSTALLS = [f"{repo}/{file}" for repo, files in {
     "AsteroidCatalog": ("pyproject.toml",), "asteroid-belt-gradient": ("pyproject.toml",),
     "economicspace": ("requirements.txt", "requirements-rust.txt", "requirements-ui.txt", "requirements-verify.txt"),
     "quietlaunch": ("pyproject.toml",), "quietqueue": ("pyproject.toml",), "samebytes": ("pyproject.toml",),
-    "spacecost": ("pyproject.toml",), "spacevalue": ("pyproject.toml",), "spaceruns": ("requirements.txt",),
+    "spacecost": ("pyproject.toml",), "spacevalue": ("pyproject.toml",),
+    "spaceruns": ("requirements.txt", "requirements-publish.txt"), "spaceview": ("pyproject.toml",),
     "starred-repos": ("requirements.txt",),
     "spacemission": ("pyproject.toml", "requirements-rust.txt", "requirements-verify.txt"),
 }.items() for file in files]
@@ -126,12 +130,13 @@ ALT = (
     "How the space economics repos relate. economicspace is the pipeline. It runs four stages, each a repo of its own at a pinned "
     f"version: AsteroidCatalog, a catalog of {millions(COUNTS['catalog_rows'])}M asteroids; spacevalue, mineral prices; spacecost, mission "
     "costs; and spacemission, which finds the best mission to each asteroid. spacevalue also takes delivery costs from spacecost. "
-    "quietlaunch opens economicspace's dashboard. economicspace ranks the mining "
-    f"targets; the best so far spends ${BEST:,.2f} to earn $1. spaceruns runs it on the whole catalog, on quietqueue, and spacesheet works "
+    "quietlaunch opens economicspace's dashboard, and spaceview is the dashboard's Results page. economicspace ranks the mining "
+    f"targets; the best so far spends ${BEST:,.2f} to earn $1. spaceruns runs it on the whole catalog, on quietqueue, and publishes "
+    "the results, with small copies that spaceview makes and opens. spacesheet works "
     "one mission out by hand from economicspace's inputs and spaceruns' records. AsteroidCatalog also feeds asteroid-belt-gradient, which "
     f"tests whether asteroids formed where they are now and builds the paper. General_Research's {COUNTS['sources']:,} sources are cited by the four stages, economicspace and spacesheet, and the "
     "starred-repos audit by AsteroidCatalog, spacemission and economicspace. samebytes checks that files and runs match, "
-    "byte for byte; nine of the repos, the stages among them, run its checks."
+    "byte for byte; ten of the repos, the stages among them, run its checks."
 )
 
 # The arrowheads: bright for what is handed over, dim for citations.
@@ -266,54 +271,72 @@ def upright(b, a, to, x=None):
 # the way: it has no head of its own.
 BRANCHES = {("sv", "es")}
 
+# quietlaunch's card stops this far short of its column's edge, for spaceview's arrow to pass it on
+# the way up to economicspace, clear of the mark at spaceview's corner.
+LANE = 58
+
+
+def beside_launcher(b):
+    """Where that arrow runs."""
+    x, _, w, _ = b["ql"]
+    return x + w + 18
+
+
 # Desktop: four columns and four rows, left to right. The top row runs from the sources to the
 # paper and the second from the audit to the mining targets. The stages stand in the second column,
 # each beside or under the one it feeds. General_Research's citations go round starred-repos and down
-# the first gap to the stages, then under everything to economicspace and spacesheet. The audit's
-# run between the top two rows, with AsteroidCatalog's data over them. The legend stands in the
-# corner no card needs, under samebytes, whose mark it explains.
+# the first gap to the stages, and over everything and down the right edge to economicspace and
+# spacesheet. The audit's run between the top two rows, with AsteroidCatalog's data over them.
+# quietqueue's arrow runs under everything to spaceruns, over the legend.
 CH, W_ROWS = 104, (34, 200, 354, 508)
 W_COLS = {1: (34, 256), 2: (332, 240), 3: (618, 292), 4: (950, 210)}
 WIDE = {key: (W_COLS[c][0], W_ROWS[r], W_COLS[c][1], CH) for key, c, r in (
     ("gr", 1, 0), ("ac", 2, 0), ("abg", 3, 0), ("paper", 4, 0), ("sm", 2, 1), ("es", 3, 1), ("targets", 4, 1),
-    ("sr", 1, 1), ("sb", 1, 2), ("sv", 2, 2), ("ql", 3, 2), ("ss", 4, 2), ("sc", 2, 3), ("qq", 3, 3), ("ru", 4, 3))}
-W_FOOT = W_ROWS[3] + CH + 24        # General_Research's line under the last row
+    ("sr", 1, 1), ("sb", 1, 2), ("sv", 2, 2), ("ql", 3, 2), ("ss", 4, 2), ("qq", 1, 3), ("sc", 2, 3), ("vw", 3, 3), ("ru", 4, 3))}
+WIDE["ql"] = (*WIDE["ql"][:2], W_COLS[3][1] - LANE, CH)
+W_FOOT = W_ROWS[3] + CH + 25        # quietqueue's line under the last row
 
 
 def wide_paths(b):
-    left, first, packages, sources, third, right = 17, 308, 588, 603, 924, 1183     # the lines down the edges and the gaps
+    left, first, packages, third, cited, right = 17, 308, 595, 924, 937, 1183       # the lines down the edges and the gaps
+    top, under = 17, W_ROWS[1] + CH + 24                                    # over the first row, and under the second
     data, audit = W_ROWS[0] + CH + 18, W_ROWS[0] + CH + 38                  # the two between the top rows
-    under = W_ROWS[1] + CH + 28                                             # under the second row
     y = lambda key, side, f: out(b[key], side, f)[1]
     start = out(b["gr"], "left")
-    down = [start, (left, start[1]), (left, under - 4), (first, under - 4)]     # General_Research's, as far as the stages
+    down = [start, (left, start[1]), (left, under), (first, under)]         # General_Research's, as far as the stages
+    over = [out(b["gr"], "top"), (out(b["gr"], "top")[0], top), (right, top)]       # and as far as the right edge
     paths = {e: across(b, *e) for e in (("gr", "ac"), ("ac", "abg"), ("abg", "paper"))}
     paths |= {e: across(b, *e, 0.36) for e in (("sr", "sm"), ("sm", "es"), ("es", "targets"))}
     paths |= {e: upright(b, *e) for e in (("sc", "sv"), ("ql", "es"), ("ru", "ss"))}
     paths |= {("gr", key): down + [(first, y(key, "left", f)), into(b[key], "left", f)] for key, f in (("sm", 0.76), ("sv", 0.5), ("sc", 0.5))}
     up, tip = out(b["sr"], "top", 0.8), into(b["ac"], "bottom", 0.3)
     return paths | {
-        ("gr", "es"): down + [(first, W_FOOT), (sources, W_FOOT), (sources, under), (into(b["es"], "bottom", 0.16)[0], under), into(b["es"], "bottom", 0.16)],
-        ("gr", "ss"): down + [(first, W_FOOT), (right, W_FOOT), (right, y("ss", "right", 0.5)), into(b["ss"], "right")],
+        ("gr", "es"): over + [(right, under), (cited, under), (cited, y("es", "right", 0.59)), into(b["es"], "right", 0.59)],
+        ("gr", "ss"): over + [(right, y("ss", "right", 0.5)), into(b["ss"], "right")],
         ("sr", "ac"): [up, (up[0], audit), (tip[0], audit), tip],
         ("sr", "es"): [up, (up[0], audit), (into(b["es"], "top", 0.25)[0], audit), into(b["es"], "top", 0.25)],
         ("ac", "es"): [out(b["ac"], "right", 0.78), (595, y("ac", "right", 0.78)), (595, data), (into(b["es"], "top", 0.6)[0], data), into(b["es"], "top", 0.6)],
         ("sc", "es"): [out(b["sc"], "right"), (packages, y("sc", "right", 0.5)), (packages, y("es", "left", 0.76)), into(b["es"], "left", 0.76)],
         ("sv", "es"): [out(b["sv"], "right"), (packages, y("sv", "right", 0.5))],
-        ("es", "ss"): [out(b["es"], "right", 0.76), (third, y("es", "right", 0.76)), (third, y("ss", "left", 0.5)), into(b["ss"], "left")],
-        ("es", "ru"): [out(b["es"], "right", 0.76), (third, y("es", "right", 0.76)), (third, y("ru", "left", 0.3)), into(b["ru"], "left", 0.3)],
-        ("qq", "ru"): across(b, "qq", "ru", 0.7),
+        ("es", "ss"): [out(b["es"], "right", 0.82), (third, y("es", "right", 0.82)), (third, y("ss", "left", 0.5)), into(b["ss"], "left")],
+        ("es", "ru"): [out(b["es"], "right", 0.82), (third, y("es", "right", 0.82)), (third, y("ru", "left", 0.3)), into(b["ru"], "left", 0.3)],
+        ("vw", "es"): upright(b, "vw", "es", beside_launcher(b)),
+        ("vw", "ru"): across(b, "vw", "ru", 0.7),
+        ("qq", "ru"): [out(b["qq"], "bottom"), (out(b["qq"], "bottom")[0], W_FOOT), (into(b["ru"], "bottom")[0], W_FOOT), into(b["ru"], "bottom")],
     }
 
 
 # Phones: eight rows, top to bottom, two cards a row. The stages stand down the left with the audit
 # between the two that cite it and the pipeline can't reach past it; General_Research's citations
-# run down the left edge, and what economicspace sends on down the right.
+# run down the left edge, on to spacesheet under the last row, and what economicspace sends on down
+# the right.
 PH, P_ROW, P_TOP = 118, 168, 24
 P_LEFT, P_RIGHT = (36, 304), (398, 322)
 TALL = {key: (*side[:1], P_TOP + r * P_ROW, side[1], PH) for side, column in (
-    (P_LEFT, ("gr", "ac", "sr", "sm", "sv", "sc", "qq", "sb")), (P_RIGHT, ("paper", "abg", "targets", "es", "ql", "ss", "ru")))
+    (P_LEFT, ("gr", "ac", "sr", "sm", "sv", "sc", "qq", "sb")), (P_RIGHT, ("paper", "abg", "targets", "es", "ql", "vw", "ru", "ss")))
         for r, key in enumerate(column)}
+TALL["ql"] = (*TALL["ql"][:2], P_RIGHT[1] - LANE, PH)
+P_FOOT = TALL["ss"][1] + PH + 25      # General_Research's line under the last row
 
 
 def tall_paths(b):
@@ -322,25 +345,26 @@ def tall_paths(b):
     foot, under = b["sc"][1] + PH + 25, b["es"][1] + PH + 27       # under spacecost, and under economicspace
     start = out(b["gr"], "left")
     paths = {e: upright(b, *e) for e in (("gr", "ac"), ("sr", "ac"), ("sr", "sm"), ("sc", "sv"), ("abg", "paper"),
-                                         ("es", "targets"), ("ql", "es"), ("ru", "ss"))}
+                                         ("es", "targets"), ("ql", "es"), ("vw", "ru"), ("ru", "ss"))}
     paths |= {("gr", key): [start, (edge, start[1]), (edge, y(key, "left", 0.5)), into(b[key], "left")] for key in ("sm", "sv", "sc")}
     paths |= {("es", key): [out(b["es"], "right", 0.6), (right, y("es", "right", 0.6)), (right, y(key, "right", 0.5)), into(b[key], "right")]
               for key in ("ss", "ru")}
-    around = [start, (edge, start[1]), (edge, foot), (far, foot)]
     return paths | {
         ("ac", "abg"): across(b, "ac", "abg", 0.36), ("sm", "es"): across(b, "sm", "es", 0.58), ("qq", "ru"): across(b, "qq", "ru"),
         ("ac", "es"): [out(b["ac"], "right", 0.78), (far, y("ac", "right", 0.78)), (far, y("es", "left", 0.15)), into(b["es"], "left", 0.15)],
         ("sr", "es"): [out(b["sr"], "right"), (near, y("sr", "right", 0.5)), (near, y("es", "left", 0.36)), into(b["es"], "left", 0.36)],
         ("sc", "es"): [out(b["sc"], "right"), (near, y("sc", "right", 0.5)), (near, y("es", "left", 0.82)), into(b["es"], "left", 0.82)],
         ("sv", "es"): [out(b["sv"], "right"), (near, y("sv", "right", 0.5))],
-        ("gr", "es"): around + [(far, under), (into(b["es"], "bottom", 0.16)[0], under), into(b["es"], "bottom", 0.16)],
-        ("gr", "ss"): around + [(far, y("ss", "left", 0.5)), into(b["ss"], "left")],
+        ("vw", "es"): upright(b, "vw", "es", beside_launcher(b)),
+        ("gr", "es"): [start, (edge, start[1]), (edge, foot), (far, foot), (far, under), (into(b["es"], "bottom", 0.16)[0], under), into(b["es"], "bottom", 0.16)],
+        ("gr", "ss"): [start, (edge, start[1]), (edge, P_FOOT), (into(b["ss"], "bottom")[0], P_FOOT), into(b["ss"], "bottom")],
     }
 
 
 WIDE_SIZES, TALL_SIZES = (21, 17), (24, 22)     # a card's title and lines
-WIDE_LEGEND = [(W_COLS[1][0] + 6, W_ROWS[3] + 18 + 27 * k) for k in range(4)]
-TALL_LEGEND = [(P_RIGHT[0] - 6, TALL["sb"][1] + 22 + 31 * k) for k in range(4)]       # beside samebytes
+# Under it all: one line on the desktop, two on phones.
+WIDE_LEGEND = [(x, W_FOOT + 38) for x in (80, 372, 590, 846)]
+TALL_LEGEND = [(x, P_FOOT + 42 + 34 * line) for line in range(2) for x in (P_LEFT[0] + 6, P_RIGHT[0] + 2)]
 
 
 def render(w, h, seed, boxes, paths, sizes, legend_at):
@@ -356,8 +380,8 @@ def render(w, h, seed, boxes, paths, sizes, legend_at):
 
 def files():
     return {
-        "pipeline.svg": render(1200, W_FOOT + 26, 7, WIDE, wide_paths(WIDE), WIDE_SIZES, WIDE_LEGEND),
-        "pipeline-compact.svg": render(760, TALL["sb"][1] + PH + P_TOP, 8, TALL, tall_paths(TALL), TALL_SIZES, TALL_LEGEND),
+        "pipeline.svg": render(1200, W_FOOT + 62, 7, WIDE, wide_paths(WIDE), WIDE_SIZES, WIDE_LEGEND),
+        "pipeline-compact.svg": render(760, P_FOOT + 102, 8, TALL, tall_paths(TALL), TALL_SIZES, TALL_LEGEND),
     }
 
 
