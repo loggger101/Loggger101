@@ -10,8 +10,8 @@ every push (.github/workflows/check.yml).
 3. The README's numbers are the ones in tools/counts.json: rewriting the README from the
    stored counts, with refresh_counts.py's, loc.py's, activity.py's, languages.py's,
    breakeven.py's, crossover.py's, landforms.py's, sources.py's, surveys.py's, coverage.py's, value.py's,
-   launch.py's, flybys.py's and sparks.py's own code (all but the first two also write the
-   images' alt text), changes nothing. And each
+   launch.py's, flybys.py's, pipeline.py's and sparks.py's own code (all but the first two also
+   write the images' alt text), changes nothing. And each
    repo's lines of code by language (the languages panel) add up to its lines of code.
 4. The typing line's <img width> matches the SVG's width, and the Astropy, pygame and
    MATLAB badges carry the logos badge_logos.py draws.
@@ -25,7 +25,8 @@ every push (.github/workflows/check.yml).
    written, so the list can't go on checking a sentence that's gone.
 10. With --facts (online; the weekly workflow): each of those figures is still in its own
    repo's README, so a project that changes a result can't leave the profile quoting the
-   old one.
+   old one. And every arrow in the repo diagram is still backed by the file that shows it
+   (EVIDENCE in pipeline.py), and no repo there installs another without an arrow.
 11. With --fresh (the weekly workflow): the week-by-week data was refreshed within FRESH_DAYS.
    The flyby step may fail without stopping the others, so this is what notices if it
    keeps failing; a week the whole refresh missed shows here too. And no phrase in DATED
@@ -151,6 +152,7 @@ def check_counts(readme):
                          ("value", lambda m: m.update_readme(readme)),
                          ("launch", lambda m: m.update_readme(readme)),
                          ("flybys", lambda m: m.update_readme(readme)),
+                         ("pipeline", lambda m: m.update_readme(readme)),
                          ("sparks", lambda m: m.update_readme(readme))):
         try:
             rewritten = update(load(name))
@@ -160,7 +162,7 @@ def check_counts(readme):
         if rewritten != readme:
             rerun = {"activity": "refresh_activity", "languages": "loc", "breakeven": "refresh_counts",
                      "crossover": "refresh_counts", "landforms": "refresh_counts", "sources": "refresh_counts", "surveys": "refresh_counts", "coverage": "catalog_profile", "value": "refresh_counts", "launch": "refresh_counts",
-                     "flybys": "refresh_flybys", "sparks": "refresh_activity"}.get(name, name)
+                     "flybys": "refresh_flybys", "pipeline": "refresh_counts", "sparks": "refresh_activity"}.get(name, name)
             problems.append(f"README numbers differ from tools/counts.json (rerun {rerun}.py)")
     for repo, n in counts["loc"].items():
         by_language = sum(counts.get("languages", {}).get(repo, {}).values())
@@ -266,6 +268,9 @@ FACTS = [
     ("holds every figure to what the pipeline computed", "spacesheet", "holds every figure to"),
     ("Runs Stage 4 on the whole catalog and keeps the record", "spaceruns", "a tool that starts, checks and records them"),
     ("how much ore and how far to concentrate it", "spacemission", "how much ore and how far to"),
+    ("ranked by what a mission costs for each dollar it earns", "spacemission/MODEL.md",
+     "**Rank by `total_cost_usd / gross_value_usd`, not `profit_usd`.**"),
+    ("which had drifted apart as separate copies", "samebytes", "Five copies of each had drifted"),
     ("six reference tables for mission cost and mass", "spacecost", "Six tables,"),
     ("which fills a mission's hold by dollars per kilogram", "spacevalue", "fills the hold greedily by dollars per kilogram"),
     ("also has a Rust port, tested against the Python here", "spacevalue/rust/README.md", "the cargo knapsack in Rust"),
@@ -310,6 +315,10 @@ FACTS = [
     ("On 14k held-out cutouts", "star-spectral-classifier", "14,406"),
     ("gets the letter right 84.3% of the time", "star-spectral-classifier", "84.30%"),
     ("98.4% within its top two guesses", "star-spectral-classifier", "98.41%"),
+    ("About a quarter of those cutouts also have a copy in the training set", "star-spectral-classifier",
+     "27.4% of the test images have an identical copy in training"),
+    ("82.3% of 6,944 A, B, F and G stars", "star-spectral-classifier", "**82.3% top-1** (5,717 of 6,944)"),
+    ("it calls most of the much fainter K and M stars G", "star-spectral-classifier", "The model mostly calls them G (K recall 45.5%"),
     ("with its errors in blocks along the diagonal", "star-spectral-classifier", "block-diagonal"),
     ("On a 27k held-out test set", "drone-target-id", "27,362"),
     ("87.1% on fine class", "drone-target-id", "87.08%"),
@@ -340,8 +349,29 @@ FACTS = [
     ("each dated release carries all eight tables as CSVs", "spacevalue", "carries all eight as CSVs"),
     ("which off Earth saves launching it there", "spacevalue", "the launch cost it avoids"),
     ("flown home and sold, less the trip", "spacevalue", "its Earth price, less the cost of the trip down"),
-    ("the centre of its stated range, with the range as a bar", "spacecost", "Launch prices are the centre of a stated range"),
+    ("the center of its stated range, with the range as a bar", "spacecost", "Launch prices are the centre of a stated range"),
     ("CI runs it on Windows, Linux and macOS", "samebytes", "CI runs Windows, Linux and macOS"),
+    ("it needs only the standard library", "samebytes", "**No dependencies**"),
+    ("whose releases are argued from bit-identical output", "samebytes", "whose every release is argued from bit-identical output"),
+    ("ships a git hook that repairs git's stat cache", "samebytes", "git hook that repairs git's stat cache"),
+    ("it uses only the standard library", "quietlaunch", "standard library only"),
+    ("stops the server and its children when closed", "quietlaunch", "stops the server and its children when it is closed"),
+    ("a closed shell, a stray Ctrl+C, a reboot", "quietqueue", "a closed shell, a stray Ctrl+C, a reboot"),
+    ("a cited composition estimate for each taxonomy class", "AsteroidCatalog", "cited composition estimate per taxonomy class"),
+    ("Releases are frozen so other projects can pin one", "AsteroidCatalog", "Releases are never overwritten"),
+    ("with a citation on every row", "spacecost", "every row carrying an inline citation"),
+    ("how many ships to fly how many times", "spacemission", "how many ships to fly how many times"),
+    ("everything in it is billed", "spacemission", "kilogram and service in it is billed"),
+    ("The runs from before I split it out of economicspace", "spaceruns", "the runs from before this tool, moved here from economicspace"),
+    ("the same command picks it up again after an interruption", "spaceruns", "starts it again after a restart or a kill: finished cells are skipped"),
+    ("It prints the mission as a worksheet", "spacesheet", "a pen-and-paper worksheet"),
+    ("found two errors that partly cancel", "starred-repos", "F1's error partly cancels it"),
+    ("from two public input files", "asteroid-belt-gradient", "AsteroidCatalog release + Nesvorný families"),
+    ("Paper III is the detectors", "The-Mars-Papers", "Paper 3 is the detectors"),
+    ("The text is CC BY 4.0 and the code MIT-licensed", "The-Mars-Papers", "Text, figures and data are under [CC BY 4.0]"),
+    ("YOLO finds and segments targets", "drone-target-id", "segmentation front-end for real-time video"),
+    ("from anywhere on Earth, or from one of", "Satellite-Space-Flight", "Launching from anywhere on Earth"),
+    ("A MATLAB toolkit builds scenarios and plots the results", "Satellite-Space-Flight", "results back as tables and plots"),
 ]
 
 
@@ -373,6 +403,33 @@ def check_facts(fetch=readme_of):
         if sources[repo] is not None and backing not in sources[repo]:
             problems.append(f"the README says {phrase!r}, but {repo}'s README no longer says {backing!r}")
     print(f"checked {len(FACTS)} figures against {len(sources)} repos")
+
+
+def check_arrows(fetch=readme_of):
+    """Each arrow in the repo diagram is still backed by the file its EVIDENCE names, and a
+    repo in it that one of those files installs has an arrow too. Online, so only with
+    --facts."""
+    diagram = load("pipeline")
+    title = {key: node[0] for key, node in diagram.NODES.items()}
+    sources = {}
+    for (a, b), (source, backing) in diagram.EVIDENCE.items():
+        if source not in sources:
+            try:
+                sources[source] = fetch(source)
+            except OSError as e:
+                problems.append(f"{source} couldn't be read to check the repo diagram's arrows: {e}")
+                sources[source] = None
+        if sources[source] is not None and backing not in sources[source]:
+            problems.append(f"the repo diagram has an arrow from {title[a]} to {title[b]}, but {source} no longer says {backing!r}")
+    drawn = {(title[a], title[b]) for a, b, _ in diagram.EDGES}
+    for source, text in sources.items():
+        if text is None or not source.endswith((".txt", ".toml")):
+            continue
+        repo = source.partition("/")[0]
+        for installed in sorted(set(re.findall(r"github\.com/loggger101/([\w.-]+?)(?:\.git)?@", text)) - {diagram.EVERYWHERE}):
+            if (installed, repo) not in drawn:
+                problems.append(f"{source} installs {installed}, but the repo diagram has no arrow from {installed} to {repo}")
+    print(f"checked {len(diagram.EVIDENCE)} arrows against {len(sources)} files")
 
 
 # The weekly refresh runs every 7 days; a day's grace for a late run.
@@ -494,6 +551,7 @@ def main():
     check_fact_phrases(readme)
     if "--facts" in sys.argv[1:]:
         check_facts()
+        check_arrows()
     if "--links" in sys.argv[1:]:
         check_links(readme)
     if "--fresh" in sys.argv[1:]:

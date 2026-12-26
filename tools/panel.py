@@ -1,6 +1,6 @@
 """The frame the profile's wide panels share: activity.py, breakeven.py, coverage.py, crossover.py,
-flybys.py, landforms.py, languages.py, pipeline.py, sources.py, surveys.py, value.py and launch.py all start their SVG with `background`, and all but
-pipeline.py write their alt text into the README with `write_alt`.
+flybys.py, landforms.py, languages.py, pipeline.py, sources.py, surveys.py, value.py and launch.py all
+start their SVG with `background` and write their alt text into the README with `write_alt`.
 
 It draws the tiles' navy gradient in a rounded border, a field of still stars, and a few
 twinkling ones drawn after them (so adding twinkles never moved a still star), then opens
@@ -10,7 +10,8 @@ stops them is written here, beside the twinkle's, so no panel can forget it.
 
 Each panel's finished SVG goes through `keep_clear`, which takes out the stars that would
 sit in its text or on its lines, bars and dots, where a star reads as a stray mark or a
-data point. The tiles and the banner use it too.
+data point, and gives the bright, twinkling ones a wider berth than the faint. The tiles and
+the banner use it too.
 """
 import html
 import random
@@ -72,6 +73,20 @@ TAG = re.compile(r'<(/?)(g|text|line|rect|circle)\b([^>]*?)/?>')
 EM = {"400": 0.58, "700": 0.62}
 
 
+# How wide each character is in Arial, in ems; Segoe UI is within 2% of it over a phrase. For
+# setting things side by side (a legend's entries), where EM's wide guess leaves uneven gaps.
+ADVANCE = {c: em for em, chars in (
+    (0.191, "'"), (0.222, "ijl"), (0.278, " !,./:;I[]\\ft"), (0.333, "()-`r"), (0.389, "*"), (0.5, "Jcksvxyz"),
+    (0.584, "+<=>~"), (0.611, "FTZ"), (0.667, "&ABEKPSVXY"), (0.722, "CDHNRUw"), (0.778, "GOQ"), (0.833, "Mm"),
+    (0.889, "%"), (0.944, "W")) for c in chars}
+
+
+def width(text, size):
+    """How wide text is drawn at size, near enough to space what follows it. Digits, most
+    lower-case letters and anything not in ADVANCE are 0.556 em."""
+    return size * sum(ADVANCE.get(c, 0.556) for c in text)
+
+
 def attrs(text):
     return dict(re.findall(r'([\w-]+)="([^"]*)"', text))
 
@@ -119,12 +134,21 @@ def is_clear(boxes, x, y):
     return not any(x0 <= x <= x1 and y0 <= y <= y1 for x0, y0, x1, y1 in boxes)
 
 
-def keep_clear(svg, pad=10):
-    """svg without the stars that would sit on its marks or within pad of one, so no star
-    lands in a word or on a chart's line where it could pass for a point. The rest stay
-    where they were."""
-    boxes = clear_boxes(svg, pad)
-    return STAR.sub(lambda m: m[0] if is_clear(boxes, float(m[1]), float(m[2])) else "", svg)
+# How far a twinkling star keeps from a mark: at full brightness one is as strong as a small
+# data dot, so 10px from a label or between two rows of a chart it reads as a point.
+BRIGHT_PAD = 44
+
+
+def keep_clear(svg, pad=10, bright=BRIGHT_PAD, also=()):
+    """svg without the stars that would sit on its marks or within pad of one (bright, for
+    the twinkling ones), so no star lands in a word or on a chart's line where it could pass
+    for a point. The rest stay where they were. also: boxes of what marks() doesn't see,
+    paths among them."""
+    boxes = {}
+    for reach in {pad, bright}:
+        boxes[reach] = clear_boxes(svg, reach) + [(x0 - reach, y0 - reach, x1 + reach, y1 + reach) for x0, y0, x1, y1 in also]
+    return STAR.sub(lambda m: m[0] if is_clear(boxes[bright if 'class="tw"' in m[0] else pad], float(m[1]), float(m[2]))
+                    else "", svg)
 
 
 def write_alt(readme, image, alt):

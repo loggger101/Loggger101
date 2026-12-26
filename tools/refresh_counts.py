@@ -29,8 +29,8 @@ redraw the tiles and the repo diagram. The weekly workflow
   quote it), and its S/C crossover fits (where C-types reach half, its bootstrap interval,
   the 10-90% width, the sample size) with the snow line it compares them with. crossover.py draws them; this also writes that chart's
   alt text and the sentences above it, so run crossover.py afterwards to redraw it.
-- value: from spacevalue's newest price release (a prices-YYYY-MM-DD tag; its code
-  releases carry no tables), what a kilogram of each of MATERIALS sells for at each of its
+- value: from spacevalue's newest price release (a prices-YYYY-MM-DD tag, with a letter
+  after the date when it is that day's second or later; its code releases carry no tables), what a kilogram of each of MATERIALS sells for at each of its
   destinations, and whether it is sold where it is or flown home. value.py draws it; this
   also writes that chart's alt text and the sentence above it, so run value.py afterwards.
 - launch: from spacecost's launch_vehicles.csv (its version from pyproject.toml), what a
@@ -205,11 +205,18 @@ def price_release():
     request = urllib.request.Request(RELEASES, headers={"Authorization": f"Bearer {token}"} if token else {})
     with urllib.request.urlopen(request, timeout=30) as r:
         releases = json.loads(r.read().decode("utf-8"))
-    tags = sorted(rel["tag_name"] for rel in releases if not rel["draft"] and not rel["prerelease"]
-                  and re.fullmatch(r"prices-\d{4}-\d{2}-\d{2}", rel["tag_name"]))
-    if not tags:
+    tag = newest_prices(rel["tag_name"] for rel in releases if not rel["draft"] and not rel["prerelease"])
+    if not tag:
         sys.exit("spacevalue has no prices-YYYY-MM-DD release to read its tables from")
-    return tags[-1]
+    return tag
+
+
+def newest_prices(tags):
+    """The newest price release among tags, or None. A day's later releases add a letter to
+    the date (prices-2026-12-02, then -02b, -02c), so the tags sort in the order they were
+    made. Matching the bare date alone left the profile on -02 after -02b corrected its Mars
+    prices."""
+    return max((t for t in tags if re.fullmatch(r"prices-\d{4}-\d{2}-\d{2}[a-z]?", t)), default=None)
 
 
 def download(tag, file):
@@ -367,8 +374,8 @@ def main():
         # counts.json also holds loc.py's line counts; keep them.
         data = json.loads(path.read_text(encoding="utf-8")) | counts
         write(path, json.dumps(data, indent=2) + "\n")
-        import breakeven, crossover, landforms, launch, sources, surveys, value    # read the counts just written
-        for chart in (breakeven, crossover, landforms, sources, surveys, value, launch):
+        import breakeven, crossover, landforms, launch, pipeline, sources, surveys, value    # read the counts just written
+        for chart in (breakeven, crossover, landforms, sources, surveys, value, launch, pipeline):
             write(readme_path, chart.update_readme(readme_path.read_text(encoding="utf-8")))
     print(" ".join(f"{k}={v}" for k, v in counts.items() if k not in ("economics", "belt", "research", "value", "launch", "mars", "catalog")))
     print(" ".join(f"{r['dest']}={r['best']}" for r in counts["economics"]))

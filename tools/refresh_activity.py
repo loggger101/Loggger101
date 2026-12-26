@@ -10,8 +10,9 @@ on Monday and are dated by the commit's author date.
 
 Writes "activity" in tools/counts.json: the date it ran, and for each repo the date of my
 first and last commits, my commits in every week between, by the week's Monday, and, for
-a public repo, my last RECENT commits other than merges (hash, date, subject line) for the
-README's list of latest commits. A private repo's commit messages are never kept. Then
+a public repo, the moment of the last one and my last RECENT commits other than merges
+(hash, moment, subject line) for the README's list of latest commits, which needs the time
+of day to order a day's commits. A private repo's commit messages and times are never kept. Then
 writes the activity panel's alt text and that list, and each sparkline's alt text, into the
 README; run activity.py and sparks.py afterwards to redraw them. The private repos (aspirecures, SistersHopeFoundation) need your own GitHub
 login to clone; with --public-only, which the weekly workflow uses, they keep what is
@@ -57,11 +58,11 @@ def repo_activity(name, private):
                        cwd=tmp, check=True, capture_output=True)
         span = f"{INHERITED[name]}..HEAD" if name in INHERITED else "HEAD"
         # --author matches the name or the email.
-        log = lambda *a: subprocess.run([*GIT, "-C", "r", "log", f"--author={AUTHOR}", "--date=short", *a, span],
+        log = lambda *a: subprocess.run([*GIT, "-C", "r", "log", f"--author={AUTHOR}", *a, span],
                                         cwd=tmp, check=True, capture_output=True, text=True, encoding="utf-8").stdout
-        dates = log("--format=%ad").split()
-        recent = [] if private else [line.split("\t", 2) for line in log("--no-merges", f"-n{RECENT}", "--format=%H%x09%ad%x09%s").splitlines()]
-    days = [dt.date.fromisoformat(d) for d in dates]
+        times = log("--format=%aI").split()
+        recent = [] if private else [line.split("\t", 2) for line in log("--no-merges", f"-n{RECENT}", "--format=%H%x09%aI%x09%s").splitlines()]
+    days = [dt.date.fromisoformat(t[:10]) for t in times]     # each by its own clock, as git's short dates are
     if not days:
         sys.exit(f"{name}: no commits by {AUTHOR}; has the author check stopped matching?")
     weeks = {}
@@ -69,7 +70,8 @@ def repo_activity(name, private):
         key = monday(day).isoformat()
         weeks[key] = weeks.get(key, 0) + 1
     out = {"first": min(days).isoformat(), "last": max(days).isoformat(), "weeks": dict(sorted(weeks.items()))}
-    if recent:
+    if not private:
+        out["last_at"] = max(map(dt.datetime.fromisoformat, times)).astimezone(dt.timezone.utc).isoformat()
         out["recent"] = recent
     return out
 

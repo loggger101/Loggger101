@@ -54,7 +54,7 @@ TICKS = (1000, 2000, 5000, 10000, 20000, 40000, 100000)
 COMPACT = 12
 # The README's lead-in to the sentence finding() writes.
 INTRO = ("spacecost's price of a kilogram to low Earth orbit on each operational rocket that any buyer can book, "
-         "the centre of its stated range, with the range as a bar. A filled mark is a published or reported price, "
+         "the center of its stated range, with the range as a bar. A filled mark is a published or reported price, "
          "an open one an estimate or a target; a gold diamond brings part of the rocket back.")
 
 
@@ -101,7 +101,7 @@ def finding(rows, closed, cheapest_closed):
 
 
 ALT = (f"What a kilogram to low Earth orbit costs on each operational rocket any buyer can book, from spacecost "
-       f"{VERSION}'s launch table, cheapest first, the centre of each stated range: " + "; ".join(
+       f"{VERSION}'s launch table, cheapest first, the center of each stated range: " + "; ".join(
            f"{name(r['name'])} {usd(r['usd_per_kg'])} ({usd(r['low'])} to {usd(r['high'])}"
            + (", estimate" if r["basis"] not in FIRM else "") + (", reusable" if r["reusable"] else "") + ")"
            for r in ROWS) + ".")
@@ -188,7 +188,7 @@ def render(w, seed, pad, big, size, row_gap, name_w, track_w, rows, full):
     for reusable, words in ((True, "part reusable"), (False, "expendable")):
         parts.append(mark(reusable, x, ly - size * 0.3, r, False))
         parts.append(f'<text x="{x + size * 0.8:.1f}" y="{ly:.1f}" font-size="{size * SMALL:.1f}" fill="{DIM}">{words}</text>')
-        x += size * (0.8 + len(words) * 0.5 + 1.4)
+        x += size * 2.2 + panel.width(words, size * SMALL)
     if full:
         x += size * 0.6
     else:
@@ -197,13 +197,14 @@ def render(w, seed, pad, big, size, row_gap, name_w, track_w, rows, full):
         paint = (f'fill="{SURFACE}" stroke="{DIM}" stroke-width="2.4"' if open_ else f'fill="{DIM}"')
         parts.append(f'<circle cx="{x:.1f}" cy="{ly - size * 0.3:.1f}" r="{r:.1f}" {paint}/>')
         parts.append(f'<text x="{x + size * 0.8:.1f}" y="{ly:.1f}" font-size="{size * SMALL:.1f}" fill="{DIM}">{words}</text>')
-        x += size * (0.8 + len(words) * 0.5 + 1.4)
+        x += size * 2.2 + panel.width(words, size * SMALL)
     if full:
         parts.append(f'<rect x="{x:.1f}" y="{ly - size * 0.3 - 2.5:.1f}" width="{size * 1.6:.1f}" height="5" rx="2.5" '
                      f'fill="{DIM}" opacity="0.5"/>')
         parts.append(f'<text x="{x + size * 2.1:.1f}" y="{ly:.1f}" font-size="{size * SMALL:.1f}" fill="{DIM}">stated range</text>')
     parts.append("</g>\n</svg>\n")
-    return panel.keep_clear("\n".join(parts))
+    # The rows have no line across them, so the whole plot is kept clear of stars.
+    return panel.keep_clear("\n".join(parts), also=[(start, top, end, bottom)])
 
 
 def update_readme(readme):
@@ -222,7 +223,7 @@ def update_readme(readme):
 def files():
     return {
         "launch.svg": render(1200, 43, 40, 52, 19, 30, 270, 540, ROWS, True),
-        "launch-compact.svg": render(680, 44, 36, 60, 24, 40, 290, 320, ROWS[:COMPACT], False),
+        "launch-compact.svg": render(680, 44, 36, 60, 24, 40, 290, 304, ROWS[:COMPACT], False),
     }
 
 

@@ -15,6 +15,8 @@ follows what the place does to it; with reduced motion it is drawn finished.
 
 Colour and shape both say which material a mark is, so the three read apart without colour
 (the palette passes the dataviz validator's colour-blindness checks on the panel's navy).
+Where two prices are too close for their marks to sit side by side, stagger() moves them
+above and below the row's line, so neither hides the other.
 `value.svg` is for desktop widths. `value-compact.svg` drops the right-hand column and uses
 larger text, for phones; the README swaps it in with <picture>.
 """
@@ -109,6 +111,30 @@ def mark(material, x, y, r, open_):
     return f'<rect x="{x - side / 2:.1f}" y="{y - side / 2:.1f}" width="{side:.1f}" height="{side:.1f}" {paint}{turn}/>'
 
 
+def stagger(xs, r):
+    """How far off its row's line each mark goes, given their places along it ({key: x}) and
+    a mark's radius r. Marks nearer than two radii step apart, just far enough to stand
+    clear of each other: one up and the next down, or, when three are too close for the
+    third to go back up, one above the line, one on it and one below."""
+    off = dict.fromkeys(xs, 0.0)
+    order = sorted(xs, key=lambda k: xs[k])
+    groups = [[order[0]]]
+    for a, b in zip(order, order[1:]):
+        if xs[b] - xs[a] < 2 * r:
+            groups[-1].append(b)
+        else:
+            groups.append([b])
+    for g in groups:
+        if len(g) == 1:
+            continue
+        near = min(xs[b] - xs[a] for a, b in zip(g, g[1:]))
+        half = math.sqrt((2 * r) ** 2 - near ** 2) / 2
+        zigzag = all(xs[c] - xs[a] >= 1.7 * r for a, c in zip(g, g[2:]))
+        for i, key in enumerate(g):
+            off[key] = half * (-1) ** (i + 1) if zigzag else (i - (len(g) - 1) / 2) * 1.2 * r
+    return off
+
+
 def render(w, seed, pad, big, size, row_gap, name_w, track_w, labels, full):
     head = pad + big * 0.8
     top = head + size * 1.6 + size * 0.9 + row_gap * 1.3
@@ -146,9 +172,10 @@ def render(w, seed, pad, big, size, row_gap, name_w, track_w, labels, full):
         y = top + k * row_gap
         parts.append(f'<text x="{pad}" y="{y + size * 0.35:.1f}" font-size="{size}" fill="#b9c6e4">{html.escape(name(row["dest"]))}</text>')
         parts.append(f'<line x1="{start:.1f}" y1="{y:.1f}" x2="{end:.1f}" y2="{y:.1f}" stroke="#2a3b63" stroke-width="1"/>')
+        off = stagger({m: place(row["prices"][m]) for m in MARKS}, r)
         for material in ("iron", "water", "platinum"):
             x, home = place(row["prices"][material]), place(EARTH[material])
-            drawn = mark(material, x, y, r, row["routes"][material] == "shipped")
+            drawn = mark(material, x, y + off[material], r, row["routes"][material] == "shipped")
             if k and abs(home - x) > 0.5:
                 drawn = (f'<g class="slide" style="--from:{home - x:.1f}px;animation-delay:{0.2 + 0.1 * k:.2f}s">'
                          f'{drawn}</g>')
@@ -164,7 +191,7 @@ def render(w, seed, pad, big, size, row_gap, name_w, track_w, labels, full):
     for material in MARKS:
         parts.append(mark(material, x, ly - size * 0.3, r, False))
         parts.append(f'<text x="{x + size * 0.8:.1f}" y="{ly:.1f}" font-size="{size * SMALL:.1f}" fill="{DIM}">{material}</text>')
-        x += size * (0.8 + len(material) * 0.52 + 1.4)
+        x += size * 2.2 + panel.width(material, size * SMALL)
     if full:
         x += size * 0.6
     else:
@@ -173,7 +200,7 @@ def render(w, seed, pad, big, size, row_gap, name_w, track_w, labels, full):
         paint = (f'fill="{SURFACE}" stroke="{DIM}" stroke-width="2.4"' if open_ else f'fill="{DIM}"')
         parts.append(f'<circle cx="{x:.1f}" cy="{ly - size * 0.3:.1f}" r="{r:.1f}" {paint}/>')
         parts.append(f'<text x="{x + size * 0.8:.1f}" y="{ly:.1f}" font-size="{size * SMALL:.1f}" fill="{DIM}">{words}</text>')
-        x += size * (0.8 + len(words) * 0.5 + 1.4)
+        x += size * 2.2 + panel.width(words, size * SMALL)
     parts.append("</g>\n</svg>\n")
     return panel.keep_clear("\n".join(parts))
 
