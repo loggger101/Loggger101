@@ -1,27 +1,30 @@
-"""Generate the diagram of how the space-economics repos feed each other (docs/pipeline*.svg).
+"""Generate the diagram of how the space-economics repos relate (docs/pipeline*.svg).
 
-`pipeline.svg` runs left to right for desktop widths. `pipeline-compact.svg` runs top to
-bottom with larger text, for phones, where the wide version shrinks to about 350px; the
-README swaps it in with <picture>, as it does for the stat tiles.
+Every repo has a card. An arrow runs from a repo to one that uses it: solid for what is handed
+over (a release, a package, a checkout, a run), dashed for sources and findings it cites.
+samebytes would need nine arrows, so the nine repos that run its checks carry its mark instead,
+an equals sign on the card's edge, as its own card does.
 
-Solid arrows carry data (a release, an installed package or a run); dashed arrows are
-citations. EVIDENCE holds, for every arrow, the file in one of its two repos that says so and
-the words it says it in: `check.py --facts` reads each one weekly, and also looks through the
-files that install packages for a repo of mine with no arrow, so the picture can't drift from
-the repos as it had by December 2026, when three arrows were missing and one led to the wrong
-repo. To add or move an arrow, change EDGES and its EVIDENCE together.
+LINKS holds the solid arrows, CITES the dashed ones and MARKED the repos with the mark, each
+with the file that shows it and the words it shows it in, and CARD_FACTS does the same for the
+figures written on the cards by hand. `check.py --facts` reads them all weekly. It also reads
+INSTALLS, the files these repos list their packages in, and reports one of my repos that another
+installs without the picture showing it. To add or move an arrow, change its line there and its
+path in both layouts.
 
-samebytes is the exception: nearly every repo here installs it for its tests, so it has one
-arrow, to the pipeline, and its card says the rest (EVERYWHERE).
+`pipeline.svg` runs left to right for desktop widths. `pipeline-compact.svg` runs top to bottom
+with larger text, for phones, where the wide version shrinks to about 350px; the README swaps it
+in with <picture>, as it does for the stat tiles.
 
-The cards sit so that no arrow crosses another or runs under a card; test_tools.py holds
-them to that. Card widths fit the longest title, "asteroid-belt-gradient", even in a font as
-wide as Verdana, which stands in for DejaVu Sans on Linux machines without Arial.
+The cards sit so that no arrow crosses another or runs under a card; test_tools.py holds them to
+that. Lines that share a stretch have the same start, or the same end (BRANCHES). Card widths fit
+the longest title, "asteroid-belt-gradient", even in a font as wide as Verdana, which stands in
+for DejaVu Sans on Linux machines without Arial.
 
-It moves the way the banner does: points of light run along the data arrows in the
-direction the data goes, the citations' dashes creep toward what cites them, and a few
-stars twinkle. With reduced motion it stands still, and the points of light, which only
-show while they move, are gone.
+It moves the way the banner does: points of light run along the solid arrows in the direction
+they point, the citations' dashes creep toward what cites them, and a few stars twinkle. With
+reduced motion it stands still, and the points of light, which only show while they move, are
+gone.
 
 The counts on the cards, and the pipeline's best result so far, are refresh_counts.py's, from
 tools/counts.json, which also writes this picture's alt text into the README.
@@ -29,6 +32,7 @@ tools/counts.json, which also writes this picture's alt text into the README.
     python tools/pipeline.py docs
 """
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -37,103 +41,104 @@ from refresh_counts import millions
 
 COUNTS = json.loads((Path(__file__).parent / "counts.json").read_text(encoding="utf-8"))
 FONT = "'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif"
-# The best mission the pipeline has found, over all the places it can deliver to.
+BLUE, TEXT, SOFT, DIM, GOLD = "#5ba3dc", "#dbe3f5", "#b9c6e4", "#7d8fb3", "#e8c27a"
+# What the best mission the pipeline has found spends to earn $1, over all the places it can deliver to.
 BEST = min(COUNTS["economics"], key=lambda r: r["best"])["best"]
-DOMAINS = len(COUNTS["research"])
 
-# key: (title, the lines under it, brighter lines under those, kind). "repo" cards are
-# repositories, "out" cards are what they produce.
+# key: (title, the lines under it, kind). "repo" cards are repositories, "out" cards are results.
 NODES = {
-    "gr": ("General_Research", (f"{COUNTS['sources']:,} sources in", f"{DOMAINS} domains, ranked", "by authority; all four",
-                                "stages cite them"), (), "repo"),
-    "ac": ("AsteroidCatalog", ("Stage 1: the catalog,", f"{millions(COUNTS['catalog_rows'])}M asteroids"), (), "repo"),
-    "sc": ("spacecost", ("Stage 3: mission costs,", "six cited tables"), (), "repo"),
-    "sv": ("spacevalue", ("Stage 2: mineral prices", "at eight destinations"), (), "repo"),
-    "sm": ("spacemission", ("Stage 4: the missions,", "sized and costed"), (), "repo"),
-    "abg": ("asteroid-belt-gradient", ("S/C gradient across", f"{COUNTS['belt']['classified']:,} asteroids"), (), "repo"),
-    "es": ("economicspace", ("the pipeline: runs the", "four stages, each at", "a pinned version"),
-           (f"best so far: ${BEST:,.2f} spent", "for every $1 it earns"), "repo"),
-    "paper": ("Paper", ("AASTeX, rebuilt from", "two public inputs"), (), "out"),
-    "targets": ("Mining targets", ("ranked by cost for", "each dollar earned"), (), "out"),
-    "ss": ("spacesheet", ("one mission worked", "out by hand"), (), "repo"),
-    "ru": ("spaceruns", ("runs on the whole", "catalog, on record"), (), "repo"),
-    "sr": ("starred-repos", ("an audit of 211 repos", "the pipeline could use"), (), "repo"),
-    "sb": ("samebytes", ("bit-identity checks;", "the stages use it too"), (), "repo"),
-    "ql": ("quietlaunch", ("starts the dashboard", "with no console window"), (), "repo"),
-    "qq": ("quietqueue", ("unattended job queue,", "pip package"), (), "repo"),
+    "gr": ("General_Research", (f"{COUNTS['sources']:,} sources behind", "the pipeline's numbers"), "repo"),
+    "ac": ("AsteroidCatalog", ("Stage 1: a catalog of", f"{millions(COUNTS['catalog_rows'])}M asteroids"), "repo"),
+    "abg": ("asteroid-belt-gradient", (f"did {COUNTS['belt']['classified']:,} asteroids", "form where they are?"), "repo"),
+    "paper": ("Paper", ("every number rebuilt", "from two public files"), "out"),
+    "sr": ("starred-repos", ("an audit of 211 repos", "the pipeline could use"), "repo"),
+    "sm": ("spacemission", ("Stage 4: best mission", "to each asteroid"), "repo"),
+    "es": ("economicspace", ("the pipeline: runs four", "stages at pinned versions"), "repo"),
+    "targets": ("Mining targets", ("best so far: spend", f"${BEST:,.2f} to earn $1"), "out"),
+    "sb": ("samebytes", ("checks files and runs", "match, byte for byte"), "repo"),
+    "sv": ("spacevalue", ("Stage 2: mineral prices", "at eight destinations"), "repo"),
+    "ql": ("quietlaunch", ("opens the dashboard with", "no console window"), "repo"),
+    "ss": ("spacesheet", ("one mission redone", "by hand, as a check"), "repo"),
+    "sc": ("spacecost", ("Stage 3: mission costs,", "in six cited tables"), "repo"),
+    "qq": ("quietqueue", ("keeps long jobs going,", "unattended"), "repo"),
+    "ru": ("spaceruns", ("starts and records", "full-catalog runs"), "repo"),
 }
-# Lines that differ on phones, where General_Research runs across the top.
-TALL_LINES = {"gr": (f"{COUNTS['sources']:,} sources in {DOMAINS} domains, ranked by authority",)}
 
-# (from, to, dashed)
-EDGES = [
-    ("gr", "ac", True),
-    ("gr", "sc", True),
-    ("gr", "sv", True),
-    ("gr", "sm", True),
-    ("sr", "sm", True),
-    ("sr", "es", True),
-    ("ac", "abg", False),
-    ("abg", "paper", False),
-    ("ac", "es", False),
-    ("sc", "sv", False),
-    ("sc", "es", False),
-    ("sv", "sm", False),
-    ("sv", "es", False),
-    ("sm", "es", False),
-    ("sb", "es", False),
-    ("ql", "es", False),
-    ("es", "targets", False),
-    ("es", "ss", False),
-    ("es", "ru", False),
-    ("qq", "ru", False),
-    ("ru", "ss", False),
-]
-# edge: (the repo whose README says so, or the repo/file, the words it says it in).
+RESEARCH, STARRED = "https://github.com/loggger101/General_Research", "https://github.com/loggger101/starred-repos"
 PIN = "github.com/loggger101/{}@".format
-EVIDENCE = {
-    ("gr", "ac"): ("AsteroidCatalog/CITATIONS.md", "https://github.com/loggger101/General_Research"),
-    ("gr", "sc"): ("spacecost/CITATIONS.md", "General_Research rc-"),
-    ("gr", "sv"): ("spacevalue/CITATIONS.md", "https://github.com/loggger101/General_Research"),
-    ("gr", "sm"): ("spacemission/CITATIONS.md", "General_Research rc-"),
-    ("sr", "sm"): ("spacemission/MODEL.md", "https://github.com/loggger101/starred-repos/"),
-    ("sr", "es"): ("economicspace/CITATIONS.md", "https://github.com/loggger101/starred-repos"),
-    ("ac", "abg"): ("asteroid-belt-gradient", "https://github.com/loggger101/AsteroidCatalog/releases/tag/data-"),
-    ("abg", "paper"): ("asteroid-belt-gradient", "holds the paper (AASTeX 7). It reads its figures straight from"),
-    ("ac", "es"): ("economicspace", "Installs the pinned, published [`asteroid_catalog`](https://github.com/loggger101/AsteroidCatalog)"),
-    ("sc", "sv"): ("spacevalue/pyproject.toml", PIN("spacecost")),
-    ("sc", "es"): ("economicspace/requirements.txt", PIN("spacecost")),
-    ("sv", "sm"): ("spacemission/pyproject.toml", PIN("spacevalue")),
-    ("sv", "es"): ("economicspace/requirements.txt", PIN("spacevalue")),
-    ("sm", "es"): ("economicspace/requirements.txt", PIN("spacemission")),
-    ("sb", "es"): ("economicspace/requirements-verify.txt", PIN("samebytes")),
-    ("ql", "es"): ("economicspace/requirements-ui.txt", PIN("quietlaunch")),
-    ("es", "targets"): ("economicspace", "The UI ranks by `total_cost_usd / gross_value_usd` rather than `profit_usd`"),
-    ("es", "ss"): ("spacesheet", "A checkout of economicspace"),
-    ("es", "ru"): ("spaceruns", "A checkout of economicspace"),
-    ("qq", "ru"): ("spaceruns/requirements.txt", PIN("quietqueue")),
-    ("ru", "ss"): ("spacesheet", "[spaceruns](https://github.com/loggger101/spaceruns): `--records PATH`"),
+# (from, to): (what is handed over, the repo whose README shows it or the repo/file, the words it shows it in).
+LINKS = {
+    ("ac", "es"): ("its catalog", "economicspace",
+                   "Installs the pinned, published [`asteroid_catalog`](https://github.com/loggger101/AsteroidCatalog)"),
+    ("sv", "es"): ("its prices", "economicspace/modules/mineral_value.py", "IT INSTALLS PUBLISHED PRICES"),
+    ("sc", "es"): ("its cost tables", "economicspace/modules/transportation.py", "this module is the adapter that drives it"),
+    ("sm", "es"): ("its mission search", "economicspace/modules/calc.py", "THE MODEL IS NOT IN THIS FILE ANY MORE"),
+    ("sc", "sv"): ("its delivery costs", "spacevalue/spacevalue/catalog.py", "delivered_cost_usd_per_kg = spacecost.delivered_cost_usd_per_kg"),
+    ("sv", "sm"): ("its cargo values", "spacemission/spacemission/calc.py", "from spacevalue.cargo import ("),
+    ("ql", "es"): ("its launcher", "economicspace/requirements-ui.txt", PIN("quietlaunch")),
+    ("es", "targets"): ("the ranking", "economicspace", "to produce a ranked"),
+    ("es", "ru"): ("the pipeline", "spaceruns", "A checkout of economicspace"),
+    ("es", "ss"): ("its inputs and results", "spacesheet", "A checkout of economicspace, with the inputs"),
+    ("qq", "ru"): ("its job queue", "spaceruns/requirements.txt", PIN("quietqueue")),
+    ("ru", "ss"): ("the runs' records", "spacesheet", "[spaceruns](https://github.com/loggger101/spaceruns): `--records PATH`"),
+    ("ac", "abg"): ("its catalog", "asteroid-belt-gradient", "asteroids with a published taxonomy in the AsteroidCatalog release"),
+    ("abg", "paper"): ("its figures and numbers", "asteroid-belt-gradient", "Analysis code and paper for L. M. Edwards"),
 }
-# Installed by nearly every repo here; one arrow stands for them all.
-EVERYWHERE = "samebytes"
+# (from, to): (where the citation is, the words).
+CITES = {
+    ("gr", "ac"): ("AsteroidCatalog/CITATIONS.md", RESEARCH),
+    ("gr", "sm"): ("spacemission/CITATIONS.md", "General_Research rc-"),
+    ("gr", "sv"): ("spacevalue/CITATIONS.md", RESEARCH),
+    ("gr", "sc"): ("spacecost/CITATIONS.md", "General_Research rc-"),
+    ("gr", "es"): ("economicspace", RESEARCH),
+    ("gr", "ss"): ("spacesheet/frozen/stage3/PROVENANCE.md", RESEARCH),
+    ("sr", "ac"): ("AsteroidCatalog/tools/sbdb_fields.py", "in starred-repos proposed"),
+    ("sr", "sm"): ("spacemission/MODEL.md", STARRED),
+    ("sr", "es"): ("economicspace/CITATIONS.md", STARRED),
+}
+# The repos that run samebytes' checks: (where each installs or imports it, the words).
+MARKED = {
+    **{key: (f"{NODES[key][0]}/{file}", PIN("samebytes")) for key, file in (
+        ("ac", "pyproject.toml"), ("sv", "pyproject.toml"), ("sc", "pyproject.toml"), ("sm", "pyproject.toml"), ("ql", "pyproject.toml"),
+        ("qq", "pyproject.toml"), ("es", "requirements-verify.txt"), ("ru", "requirements.txt"))},
+    "ss": ("spacesheet/worked_calculation.py", "from samebytes.frames import"),
+}
+# (words on a card, the repo whose README says so, the words it says it in).
+CARD_FACTS = [
+    ("an audit of 211 repos", "starred-repos", "An audit of 17 starred repositories"),       # 17
+    ("an audit of 211 repos", "starred-repos", "the 194 stars added after the first audit"),  # + 194
+    ("eight destinations", "spacevalue", "## The eight destinations"),
+    ("six cited tables", "spacecost", "Six tables,"),
+    ("two public files", "asteroid-belt-gradient", "from two public inputs"),
+]
+# The files these repos list their packages in.
+INSTALLS = [f"{repo}/{file}" for repo, files in {
+    "AsteroidCatalog": ("pyproject.toml",), "asteroid-belt-gradient": ("pyproject.toml",),
+    "economicspace": ("requirements.txt", "requirements-rust.txt", "requirements-ui.txt", "requirements-verify.txt"),
+    "quietlaunch": ("pyproject.toml",), "quietqueue": ("pyproject.toml",), "samebytes": ("pyproject.toml",),
+    "spacecost": ("pyproject.toml",), "spacevalue": ("pyproject.toml",), "spaceruns": ("requirements.txt",),
+    "starred-repos": ("requirements.txt",),
+    "spacemission": ("pyproject.toml", "requirements-rust.txt", "requirements-verify.txt"),
+}.items() for file in files]
 
 ALT = (
-    f"How the repos connect. General_Research holds the {COUNTS['sources']:,} sources the pipeline's four stages cite: AsteroidCatalog, "
-    "the catalog; spacevalue, mineral prices; spacecost, mission costs; and spacemission, the missions. spacevalue installs "
-    "spacecost, and spacemission installs spacevalue. economicspace runs all four, each at a pinned version, and ranks mining "
-    f"targets by cost for each dollar earned; the best so far spends ${BEST:,.2f} for every $1. It also installs quietlaunch, for its "
-    "dashboard, and samebytes. The starred-repos audit is cited by economicspace and spacemission. spaceruns runs the pipeline "
-    "on the whole catalog, on quietqueue, and spacesheet works one of its missions out by hand, reading the runs' records. "
-    "AsteroidCatalog's releases also feed asteroid-belt-gradient, which builds the paper."
+    "How the space economics repos relate. economicspace is the pipeline. It runs four stages, each a repo of its own at a pinned "
+    f"version: AsteroidCatalog, a catalog of {millions(COUNTS['catalog_rows'])}M asteroids; spacevalue, mineral prices; spacecost, mission "
+    "costs; and spacemission, which finds the best mission to each asteroid. spacevalue also takes delivery costs from spacecost, and "
+    "spacemission takes cargo values from spacevalue. quietlaunch opens economicspace's dashboard. economicspace ranks the mining "
+    f"targets; the best so far spends ${BEST:,.2f} to earn $1. spaceruns runs it on the whole catalog, on quietqueue, and spacesheet works "
+    "one mission out by hand from economicspace's inputs and spaceruns' records. AsteroidCatalog also feeds asteroid-belt-gradient, which "
+    f"tests whether asteroids formed where they are now and builds the paper. General_Research's {COUNTS['sources']:,} sources are cited by the four stages, economicspace and spacesheet, and the "
+    "starred-repos audit by AsteroidCatalog, spacemission and economicspace. samebytes checks that files and runs match, "
+    "byte for byte; nine of the repos, the stages among them, run its checks."
 )
 
-
-# The arrowheads: bright for data, dim for citations.
+# The arrowheads: bright for what is handed over, dim for citations.
 MARKERS = tuple(
     f'<marker id="{name}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">'
     f'<path d="M0 0 L10 5 L0 10 z" fill="{colour}"/></marker>'
-    for name, colour in (("arrow", "#5ba3dc"), ("arrow-dim", "#7d8fb3")))
-FLOW_GAP = 48          # px between the points of light on a data arrow
+    for name, colour in (("arrow", BLUE), ("arrow-dim", DIM)))
+FLOW_GAP = 48          # px between the points of light on a solid arrow
 FLOW_SECONDS = 1.4     # time for each to travel FLOW_GAP
 
 
@@ -146,39 +151,18 @@ def background(w, h, seed):
     ), animated=("flow", "cite"))
 
 
-def card(key, box, title_size, line_size, lines):
-    """A node's card: its title and lines, centred in the box however tall it is."""
-    x, y, w, h = box
-    title, _, notes, kind = NODES[key]
-    if kind == "repo":
-        frame, colour = 'fill="#13213f" stroke="#2f4a7a" stroke-width="1.5"', "#5ba3dc"
-    else:
-        frame, colour = 'fill="#1b2a4f" fill-opacity="0.5" stroke="#5ba3dc" stroke-width="1.5" stroke-dasharray="6 5"', "#dbe3f5"
-    step = line_size * 1.3
-    note_gap = step * 0.6 if notes else 0
-    block = title_size + (len(lines) + len(notes)) * step + note_gap
-    top = y + (h - block) / 2 + title_size * 0.85
-    parts = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" {frame}/>',
-             f'<text x="{x + 16}" y="{top:.1f}" font-size="{title_size}" font-weight="700" fill="{colour}">{title}</text>']
-    for k, line in enumerate((*lines, *notes), 1):
-        note = k > len(lines)
-        parts.append(f'<text x="{x + 16}" y="{top + k * step + 4 + note * note_gap:.1f}" font-size="{line_size}" '
-                     f'fill="{"#dbe3f5" if note else "#b9c6e4"}">{line}</text>')
-    return "\n".join(parts)
-
-
-def arrow(d, dashed, head):
-    """The path d as a citation (dashed, its dashes creeping forward) or as a data arrow
-    with points of light running along it. A dash offset falling to 0 moves the pattern
-    toward the end of the path. Each point of light is a wide faint dot under a small bright
-    one; the group's dash offset, which both inherit, moves them together. Without a head,
-    it is a branch that joins another arrow's line."""
+def arrow(d, dashed, head=True):
+    """The path d as a citation (dashed, its dashes creeping forward) or as a solid arrow with
+    points of light running along it. A dash offset falling to 0 moves the pattern toward the
+    end of the path. Each point of light is a wide faint dot under a small bright one; the
+    group's dash offset, which both inherit, moves them together. Without a head, it is a branch
+    that joins another arrow's line."""
     if dashed:
-        return f'<path class="cite" d="{d}" fill="none" stroke="#7d8fb3" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#arrow-dim)"/>'
+        return f'<path class="cite" d="{d}" fill="none" stroke="{DIM}" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#arrow-dim)"/>'
     dots = f'fill="none" stroke-linecap="round" stroke-dasharray="0.01 {FLOW_GAP - 0.01}"'
     marker = ' marker-end="url(#arrow)"' if head else ""
-    return (f'<path d="{d}" fill="none" stroke="#5ba3dc" stroke-width="2.5"{marker}/>'
-            f'<g class="flow"><path d="{d}" {dots} stroke="#5ba3dc" stroke-opacity="0.45" stroke-width="13"/>'
+    return (f'<path d="{d}" fill="none" stroke="{BLUE}" stroke-width="2.5"{marker}/>'
+            f'<g class="flow"><path d="{d}" {dots} stroke="{BLUE}" stroke-opacity="0.45" stroke-width="13"/>'
             f'<path d="{d}" {dots} stroke="#ffffff" stroke-width="6"/></g>')
 
 
@@ -193,18 +177,59 @@ def elbow(points, r=8):
     return d + f" L{points[-1][0]:.1f} {points[-1][1]:.1f}"
 
 
+PAD = 16        # px from a card's edge to its text
+
+
+def texts(key, box, title_size, line_size):
+    """The lines of a card, centred top to bottom: (x, baseline, size, weight, colour, words) each."""
+    x, y, w, h = box
+    title, lines, kind = NODES[key]
+    gap = line_size * 1.3
+    top = y + (h - title_size - len(lines) * gap) / 2 + title_size * 0.85
+    return ([(x + PAD, top, title_size, 700, BLUE if kind == "repo" else TEXT, title)] +
+            [(x + PAD, top + 4 + gap * (k + 1), line_size, 400, SOFT, line) for k, line in enumerate(lines)])
+
+
+MARK = 9        # the radius of samebytes' mark
+
+
+def mark(cx, cy):
+    """samebytes' mark: an equals sign in a ring."""
+    return (f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{MARK}" fill="#13213f" stroke="{GOLD}" stroke-width="1.5"/>'
+            f'<path d="M{cx - 4:.1f} {cy - 2.2:.1f} h8 M{cx - 4:.1f} {cy + 2.2:.1f} h8" stroke="{GOLD}" stroke-width="1.8" fill="none"/>')
+
+
+# What a card is to the pipeline, where its first line opens with that: drawn bold.
+ROLE = re.compile(r"^(Stage \d|the pipeline):")
+
+
+def card(key, box, title_size, line_size):
+    x, y, w, h = box
+    # The pipeline itself, where most arrows lead, has a brighter edge than the other repos.
+    look = (f'fill="#13213f" stroke="{BLUE if key == "es" else "#2f4a7a"}" stroke-width="{2 if key == "es" else 1.5}"' if NODES[key][2] == "repo" else
+            f'fill="#1b2a4f" fill-opacity="0.5" stroke="{BLUE}" stroke-width="1.5" stroke-dasharray="6 5"')
+    bold = f'<tspan font-weight="700" fill="{TEXT}">\\g<0></tspan>'
+    parts = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" {look}/>']
+    if key in MARKED or key == "sb":
+        parts.append(mark(x + w - 22, y))
+    parts += [f'<text x="{tx}" y="{ty:.1f}" font-size="{size}"{f" font-weight={chr(34)}{weight}{chr(34)}" if weight != 400 else ""} fill="{colour}">{ROLE.sub(bold, words)}</text>'
+              for tx, ty, size, weight, colour, words in texts(key, box, title_size, line_size)]
+    return "\n".join(parts)
+
+
+KEYS = ("feeds data or code to", "is cited by", "a result, not a repo", "runs samebytes' checks")
+
+
 def legend(at, size):
-    """What the lines and the dashed frame mean, each at its place in at."""
-    keys = (('stroke="#5ba3dc" stroke-width="2.5"', "a release, package or run"),
-            ('stroke="#7d8fb3" stroke-width="2" stroke-dasharray="5 5"', "a citation"),
-            (None, "a result, not a repo"))
-    parts = [f'<g font-size="{size}" fill="#b9c6e4">']
-    for (x, y), (stroke, words) in zip(at, keys):
+    """What the arrows, the dashed frame and the mark mean, each at its place in at."""
+    parts = [f'<g font-size="{size}" fill="{SOFT}">']
+    for k, ((x, y), words) in enumerate(zip(at, KEYS)):
         mid = y - size * 0.35
-        parts.append(f'<line x1="{x}" y1="{mid:.1f}" x2="{x + 34}" y2="{mid:.1f}" {stroke}/>' if stroke else
-                     f'<rect x="{x + 1}" y="{mid - size * 0.5:.1f}" width="32" height="{size}" rx="4" fill="#1b2a4f" '
-                     'fill-opacity="0.5" stroke="#5ba3dc" stroke-width="1.5" stroke-dasharray="6 5"/>')
-        parts.append(f'<text x="{x + 44}" y="{y}">{words}</text>')
+        parts.append((f'<path d="M{x} {mid:.1f} h36" stroke="{BLUE}" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>',
+                      f'<path d="M{x} {mid:.1f} h36" stroke="{DIM}" stroke-width="2" stroke-dasharray="5 5" fill="none" marker-end="url(#arrow-dim)"/>',
+                      f'<rect x="{x + 1}" y="{mid - 8:.1f}" width="34" height="16" rx="4" fill="#1b2a4f" fill-opacity="0.5" stroke="{BLUE}" '
+                      'stroke-width="1.5" stroke-dasharray="6 5"/>', mark(x + 18, mid))[k])
+        parts.append(f'<text x="{x + 46}" y="{y}">{words}</text>')
     return "\n".join(parts + ["</g>"])
 
 
@@ -224,128 +249,114 @@ def into(box, side, f=0.5):
     return x + dx, y + dy
 
 
-# Desktop: four columns, left to right. General_Research stands beside the first three stages
-# and economicspace beside the last three, so what each gives or takes runs straight across.
-# AsteroidCatalog goes on to the paper along the top. Below, starred-repos and samebytes reach
-# economicspace's bottom along two lanes under spacemission.
-CW, GAP = {1: 244, 2: 240, 3: 300, 4: 206}, 54
-CX = {1: 24}
-for col in (2, 3, 4):
-    CX[col] = CX[col - 1] + CW[col - 1] + GAP
-CH, STEP, TOP = 100, 144, 30
-ROW = {1: TOP, 2: TOP + STEP, 3: TOP + 2 * STEP, 4: TOP + 3 * STEP, 5: TOP + 3 * STEP + CH + 66}
+def across(b, a, to, f=0.5):
+    """Straight right from a into to, which are in one row, f of the way down them."""
+    return [out(b[a], "right", f), into(b[to], "left", f)]
 
 
-def cell(col, row, last=None):
-    return CX[col], ROW[row], CW[col], ROW[last or row] + CH - ROW[row]
-
-
-WIDE = {
-    "gr": cell(1, 1, 3), "ac": cell(2, 1), "abg": cell(3, 1), "paper": cell(4, 1),
-    "sc": cell(2, 2), "es": cell(3, 2, 4), "targets": cell(4, 2),
-    "sv": cell(2, 3), "ss": cell(4, 3),
-    "sr": cell(1, 4), "sm": cell(2, 4), "ru": cell(4, 4),
-    "sb": cell(2, 5), "ql": cell(3, 5), "qq": cell(4, 5),
-}
-
-
-def across(b, a, to):
-    """Straight across from a's right side into to's left, at the height of whichever is shorter."""
-    y = out(min(b[a], b[to], key=lambda box: box[3]), "right")[1]
-    return [(out(b[a], "right")[0], y), (into(b[to], "left")[0], y)]
-
-
-def down(b, a, to):
-    """Straight down (or up) from a into to, which are in one column."""
-    x = out(b[a], "top")[0]
+def upright(b, a, to, x=None):
+    """Straight up or down from a into to, at x or the middle of a."""
+    x = out(b[a], "top")[0] if x is None else x
     below = b[to][1] > b[a][1]
     return [(x, out(b[a], "bottom" if below else "top")[1]), (x, into(b[to], "top" if below else "bottom")[1])]
 
 
+# spacevalue's arrow into economicspace ends on spacecost's line, which carries both the rest of
+# the way: it has no head of its own.
+BRANCHES = {("sv", "es")}
+
+# Desktop: four columns and four rows, left to right. The top row runs from the sources to the
+# paper and the second from the audit to the mining targets. The stages stand in the second column,
+# each beside or under the one it feeds. General_Research's citations go round starred-repos and down
+# the first gap to the stages, then under everything to economicspace and spacesheet. The audit's
+# run between the top two rows, with AsteroidCatalog's data over them. The legend stands in the
+# corner no card needs, under samebytes, whose mark it explains.
+CH, W_ROWS = 104, (34, 200, 354, 508)
+W_COLS = {1: (34, 256), 2: (332, 240), 3: (618, 292), 4: (950, 210)}
+WIDE = {key: (W_COLS[c][0], W_ROWS[r], W_COLS[c][1], CH) for key, c, r in (
+    ("gr", 1, 0), ("ac", 2, 0), ("abg", 3, 0), ("paper", 4, 0), ("sm", 2, 1), ("es", 3, 1), ("targets", 4, 1),
+    ("sr", 1, 1), ("sb", 1, 2), ("sv", 2, 2), ("ql", 3, 2), ("ss", 4, 2), ("sc", 2, 3), ("qq", 3, 3), ("ru", 4, 3))}
+W_FOOT = W_ROWS[3] + CH + 24        # General_Research's line under the last row
+
+
 def wide_paths(b):
-    gutter_12, gutter_23 = CX[2] - GAP / 2, CX[3] - GAP / 2
-    under = ROW[4] + CH
-    lane_sr, lane_sb = under + 26, under + 46
-    x_sr, x_sb = out(b["es"], "top", 0.14)[0], out(b["es"], "top", 0.32)[0]
-    paths = {e: across(b, *e) for e in (("gr", "ac"), ("gr", "sc"), ("gr", "sv"), ("ac", "abg"), ("abg", "paper"), ("sc", "es"),
-                                        ("sv", "es"), ("sm", "es"), ("es", "targets"), ("es", "ss"), ("es", "ru"))}
-    paths |= {e: down(b, *e) for e in (("sc", "sv"), ("sv", "sm"), ("ql", "es"), ("qq", "ru"), ("ru", "ss"))}
-    gr_y, sm_y = ROW[3] + CH - 18, out(b["sm"], "left", 0.26)[1]
-    sr_y = out(b["sm"], "left", 0.62)[1]
-    ac_y, es_y = out(b["ac"], "right", 0.78)[1], ROW[2] + 18
+    left, first, packages, sources, third, right = 17, 308, 588, 603, 924, 1183     # the lines down the edges and the gaps
+    data, audit = W_ROWS[0] + CH + 18, W_ROWS[0] + CH + 38                  # the two between the top rows
+    under = W_ROWS[1] + CH + 28                                             # under the second row
+    y = lambda key, side, f: out(b[key], side, f)[1]
+    start = out(b["gr"], "left")
+    down = [start, (left, start[1]), (left, under - 4), (first, under - 4)]     # General_Research's, as far as the stages
+    paths = {e: across(b, *e) for e in (("gr", "ac"), ("ac", "abg"), ("abg", "paper"))}
+    paths |= {e: across(b, *e, 0.36) for e in (("sr", "sm"), ("sm", "es"), ("es", "targets"))}
+    paths |= {e: upright(b, *e) for e in (("sc", "sv"), ("sv", "sm"), ("ql", "es"), ("ru", "ss"))}
+    paths |= {("gr", key): down + [(first, y(key, "left", f)), into(b[key], "left", f)] for key, f in (("sm", 0.76), ("sv", 0.5), ("sc", 0.5))}
+    up, tip = out(b["sr"], "top", 0.8), into(b["ac"], "bottom", 0.3)
     return paths | {
-        ("gr", "sm"): [(CX[1] + CW[1], gr_y), (gutter_12, gr_y), (gutter_12, sm_y), (CX[2] - TIP, sm_y)],
-        ("sr", "sm"): [(CX[1] + CW[1], sr_y), (CX[2] - TIP, sr_y)],
-        ("ac", "es"): [(CX[2] + CW[2], ac_y), (gutter_23, ac_y), (gutter_23, es_y), (CX[3] - TIP, es_y)],
-        ("sr", "es"): [out(b["sr"], "bottom"), (out(b["sr"], "bottom")[0], lane_sr), (x_sr, lane_sr), (x_sr, under + TIP)],
-        ("sb", "es"): [out(b["sb"], "top"), (out(b["sb"], "top")[0], lane_sb), (x_sb, lane_sb), (x_sb, under + TIP)],
+        ("gr", "es"): down + [(first, W_FOOT), (sources, W_FOOT), (sources, under), (into(b["es"], "bottom", 0.16)[0], under), into(b["es"], "bottom", 0.16)],
+        ("gr", "ss"): down + [(first, W_FOOT), (right, W_FOOT), (right, y("ss", "right", 0.5)), into(b["ss"], "right")],
+        ("sr", "ac"): [up, (up[0], audit), (tip[0], audit), tip],
+        ("sr", "es"): [up, (up[0], audit), (into(b["es"], "top", 0.25)[0], audit), into(b["es"], "top", 0.25)],
+        ("ac", "es"): [out(b["ac"], "right", 0.78), (595, y("ac", "right", 0.78)), (595, data), (into(b["es"], "top", 0.6)[0], data), into(b["es"], "top", 0.6)],
+        ("sc", "es"): [out(b["sc"], "right"), (packages, y("sc", "right", 0.5)), (packages, y("es", "left", 0.76)), into(b["es"], "left", 0.76)],
+        ("sv", "es"): [out(b["sv"], "right"), (packages, y("sv", "right", 0.5))],
+        ("es", "ss"): [out(b["es"], "right", 0.76), (third, y("es", "right", 0.76)), (third, y("ss", "left", 0.5)), into(b["ss"], "left")],
+        ("es", "ru"): [out(b["es"], "right", 0.76), (third, y("es", "right", 0.76)), (third, y("ru", "left", 0.3)), into(b["ru"], "left", 0.3)],
+        ("qq", "ru"): across(b, "qq", "ru", 0.7),
     }
 
 
-# Phones: General_Research across the top, then eight rows of two. The four stages and what
-# else feeds the pipeline go down the left, and what comes out of it down the right.
-# Citations come down the left edge; AsteroidCatalog's and spacecost's data share a line down
-# the middle into economicspace's upper left, quietlaunch's and samebytes' one up into its
-# lower left; its own runs go down the right edge.
-PW, LW, RW, PGUTTER = 760, 288, 320, 72
-PX = (PW - LW - PGUTTER - RW) // 2
-PH, PSTEP, PTOP = 112, 152, 22
-PRX = PX + LW + PGUTTER
-
-
-def pcell(right, row, last=None):
-    first, last = PTOP + 92 + 40 + (row - 1) * PSTEP, PTOP + 92 + 40 + ((last or row) - 1) * PSTEP
-    return PRX if right else PX, first, RW if right else LW, last + PH - first
-
-
-TALL = {"gr": (PX, PTOP, PW - 2 * PX, 92),
-        "abg": pcell(1, 1), "paper": pcell(1, 2), "es": pcell(1, 3, 5), "targets": pcell(1, 6), "ss": pcell(1, 7), "ru": pcell(1, 8),
-        **{key: pcell(0, row) for row, key in enumerate(("ac", "sc", "sv", "sm", "sr", "ql", "sb", "qq"), 1)}}
+# Phones: eight rows, top to bottom, two cards a row. The stages stand down the left with the audit
+# between the two that cite it and the pipeline can't reach past it; General_Research's citations
+# run down the left edge, and what economicspace sends on down the right.
+PH, P_ROW, P_TOP = 118, 168, 24
+P_LEFT, P_RIGHT = (36, 304), (398, 322)
+TALL = {key: (*side[:1], P_TOP + r * P_ROW, side[1], PH) for side, column in (
+    (P_LEFT, ("gr", "ac", "sr", "sm", "sv", "sc", "qq", "sb")), (P_RIGHT, ("paper", "abg", "targets", "es", "ql", "ss", "ru")))
+        for r, key in enumerate(column)}
 
 
 def tall_paths(b):
-    edge_l, edge_r, mid = PX - 25, PW - PX + 25, PX + LW + PGUTTER / 2
-    paths = {e: across(b, *e) for e in (("ac", "abg"), ("sv", "es"), ("sm", "es"), ("sr", "es"), ("qq", "ru"))}
-    paths |= {e: down(b, *e) for e in (("abg", "paper"), ("sc", "sv"), ("sv", "sm"), ("sr", "sm"), ("es", "targets"), ("ru", "ss"))}
-    ac_x = out(b["ac"], "top")[0]
-    paths["gr", "ac"] = [(ac_x, out(b["gr"], "bottom")[1]), (ac_x, into(b["ac"], "top")[1])]
-    for key in ("sc", "sv", "sm"):
-        paths["gr", key] = [out(b["gr"], "left"), (edge_l, out(b["gr"], "left")[1]), (edge_l, out(b[key], "left")[1]), into(b[key], "left")]
-    for key in ("ss", "ru"):
-        y = b["es"][1] + b["es"][3] - 30
-        paths["es", key] = [(PRX + RW, y), (edge_r, y), (edge_r, out(b[key], "right")[1]), into(b[key], "right")]
-    top_in, low_in = b["es"][1] + 24, b["es"][1] + b["es"][3] - 24
-    ac_y = out(b["ac"], "right", 0.8)[1]
-    paths["ac", "es"] = [(PX + LW, ac_y), (mid, ac_y), (mid, top_in), (PRX - TIP, top_in)]
-    paths["sc", "es"] = [out(b["sc"], "right"), (mid, out(b["sc"], "right")[1])]
-    sb_y = out(b["sb"], "right")[1]
-    paths["sb", "es"] = [(PX + LW, sb_y), (mid, sb_y), (mid, low_in), (PRX - TIP, low_in)]
-    paths["ql", "es"] = [out(b["ql"], "right"), (mid, out(b["ql"], "right")[1])]
-    return paths
+    edge, near, far, right = 12, 356, 374, 747
+    y = lambda key, side, f: out(b[key], side, f)[1]
+    foot, under = b["sc"][1] + PH + 25, b["es"][1] + PH + 27       # under spacecost, and under economicspace
+    start = out(b["gr"], "left")
+    paths = {e: upright(b, *e) for e in (("gr", "ac"), ("sr", "ac"), ("sr", "sm"), ("sc", "sv"), ("sv", "sm"), ("abg", "paper"),
+                                         ("es", "targets"), ("ql", "es"), ("ru", "ss"))}
+    paths |= {("gr", key): [start, (edge, start[1]), (edge, y(key, "left", 0.5)), into(b[key], "left")] for key in ("sm", "sv", "sc")}
+    paths |= {("es", key): [out(b["es"], "right", 0.6), (right, y("es", "right", 0.6)), (right, y(key, "right", 0.5)), into(b[key], "right")]
+              for key in ("ss", "ru")}
+    around = [start, (edge, start[1]), (edge, foot), (far, foot)]
+    return paths | {
+        ("ac", "abg"): across(b, "ac", "abg", 0.36), ("sm", "es"): across(b, "sm", "es", 0.58), ("qq", "ru"): across(b, "qq", "ru"),
+        ("ac", "es"): [out(b["ac"], "right", 0.78), (far, y("ac", "right", 0.78)), (far, y("es", "left", 0.15)), into(b["es"], "left", 0.15)],
+        ("sr", "es"): [out(b["sr"], "right"), (near, y("sr", "right", 0.5)), (near, y("es", "left", 0.36)), into(b["es"], "left", 0.36)],
+        ("sc", "es"): [out(b["sc"], "right"), (near, y("sc", "right", 0.5)), (near, y("es", "left", 0.82)), into(b["es"], "left", 0.82)],
+        ("sv", "es"): [out(b["sv"], "right"), (near, y("sv", "right", 0.5))],
+        ("gr", "es"): around + [(far, under), (into(b["es"], "bottom", 0.16)[0], under), into(b["es"], "bottom", 0.16)],
+        ("gr", "ss"): around + [(far, y("ss", "left", 0.5)), into(b["ss"], "left")],
+    }
 
 
-# Edges that end on another's line, which carries them the rest of the way: no head of their own.
-TALL_BRANCHES = {("sc", "es"), ("ql", "es")}
+WIDE_SIZES, TALL_SIZES = (21, 17), (24, 22)     # a card's title and lines
+WIDE_LEGEND = [(W_COLS[1][0] + 6, W_ROWS[3] + 18 + 27 * k) for k in range(4)]
+TALL_LEGEND = [(P_RIGHT[0] - 6, TALL["sb"][1] + 22 + 31 * k) for k in range(4)]       # beside samebytes
 
 
-def render(w, h, seed, boxes, paths, branches, title_size, line_size, legend_at, lines=()):
+def render(w, h, seed, boxes, paths, sizes, legend_at):
     parts = [background(w, h, seed), f'<g font-family="{FONT}">']
-    parts += [arrow(elbow(paths[a, b]), dashed, (a, b) not in branches) for a, b, dashed in EDGES]
-    parts += [card(key, boxes[key], title_size, line_size, dict(lines).get(key, NODES[key][1])) for key in NODES]
-    parts += [legend(legend_at, line_size - 1), "</g>\n</svg>\n"]
+    parts += [arrow(elbow(points), e in CITES, e not in BRANCHES) for e, points in paths.items()]
+    parts += [card(key, boxes[key], *sizes) for key in NODES]
+    parts += [legend(legend_at, sizes[1] - 1), "</g>\n</svg>\n"]
     runs = [(min(x0, x1), min(y0, y1), max(x0, x1), max(y0, y1))
             for points in paths.values() for (x0, y0), (x1, y1) in zip(points, points[1:])]
+    runs += [(x, y - sizes[1], x + 36, y) for x, y in legend_at]
     return panel.keep_clear("\n".join(parts), also=runs)
 
 
 def files():
-    foot, row5 = ROW[5] + CH, ROW[5] + 24
-    tall_foot = TALL["ru"][1] + PH
     return {
-        "pipeline.svg": render(1200, foot + 30, 7, WIDE, wide_paths(WIDE), set(), 22, 17,
-                               [(CX[1], row5 + 28 * k) for k in range(3)]),
-        "pipeline-compact.svg": render(PW, tall_foot + 88, 8, TALL, tall_paths(TALL), TALL_BRANCHES, 24, 22,
-                                       [(PX, tall_foot + 38), (PRX, tall_foot + 38), (PX, tall_foot + 68)], TALL_LINES.items()),
+        "pipeline.svg": render(1200, W_FOOT + 26, 7, WIDE, wide_paths(WIDE), WIDE_SIZES, WIDE_LEGEND),
+        "pipeline-compact.svg": render(760, TALL["sb"][1] + PH + P_TOP, 8, TALL, tall_paths(TALL), TALL_SIZES, TALL_LEGEND),
     }
 
 

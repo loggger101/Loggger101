@@ -25,8 +25,9 @@ every push (.github/workflows/check.yml).
    written, so the list can't go on checking a sentence that's gone.
 10. With --facts (online; the weekly workflow): each of those figures is still in its own
    repo's README, so a project that changes a result can't leave the profile quoting the
-   old one. And every arrow in the repo diagram is still backed by the file that shows it
-   (EVIDENCE in pipeline.py), and no repo there installs another without an arrow.
+   old one. And everything the repo diagram shows is still backed by the file that says so
+   (LINKS, CITES, MARKED and CARD_FACTS in pipeline.py), and no repo there installs another
+   without the diagram showing it.
 11. With --fresh (the weekly workflow): the week-by-week data was refreshed within FRESH_DAYS.
    The flyby step may fail without stopping the others, so this is what notices if it
    keeps failing; a week the whole refresh missed shows here too. And no phrase in DATED
@@ -406,30 +407,37 @@ def check_facts(fetch=readme_of):
 
 
 def check_arrows(fetch=readme_of):
-    """Each arrow in the repo diagram is still backed by the file its EVIDENCE names, and a
-    repo in it that one of those files installs has an arrow too. Online, so only with
-    --facts."""
+    """Each relation the repo diagram shows, by a solid arrow (LINKS), a dashed one (CITES) or
+    samebytes' mark (MARKED), is still backed by the file it names; the figures written on its
+    cards by hand (CARD_FACTS) still hold; and a repo of mine that another installs (INSTALLS)
+    is shown. Online, so only with --facts."""
     diagram = load("pipeline")
     title = {key: node[0] for key, node in diagram.NODES.items()}
     sources = {}
-    for (a, b), (source, backing) in diagram.EVIDENCE.items():
+
+    def read(source):
         if source not in sources:
             try:
                 sources[source] = fetch(source)
             except OSError as e:
-                problems.append(f"{source} couldn't be read to check the repo diagram's arrows: {e}")
+                problems.append(f"{source} couldn't be read to check the repo diagram: {e}")
                 sources[source] = None
-        if sources[source] is not None and backing not in sources[source]:
-            problems.append(f"the repo diagram has an arrow from {title[a]} to {title[b]}, but {source} no longer says {backing!r}")
-    drawn = {(title[a], title[b]) for a, b, _ in diagram.EDGES}
-    for source, text in sources.items():
-        if text is None or not source.endswith((".txt", ".toml")):
-            continue
+        return sources[source]
+
+    claims = [(f"has {title[a]} feeding {title[b]} {what}", *where) for (a, b), (what, *where) in diagram.LINKS.items()]
+    claims += [(f"has {title[b]} citing {title[a]}", *where) for (a, b), where in diagram.CITES.items()]
+    claims += [(f"marks {title[key]} as running samebytes' checks", *where) for key, where in diagram.MARKED.items()]
+    claims += [(f"says {words!r}", *where) for words, *where in diagram.CARD_FACTS]
+    for claim, source, backing in claims:
+        if read(source) is not None and backing not in read(source):
+            problems.append(f"the repo diagram {claim}, but {source} no longer says {backing!r}")
+    shown = {(title[a], title[b]) for a, b in [*diagram.LINKS, *diagram.CITES]} | {("samebytes", title[key]) for key in diagram.MARKED}
+    for source in diagram.INSTALLS:
         repo = source.partition("/")[0]
-        for installed in sorted(set(re.findall(r"github\.com/loggger101/([\w.-]+?)(?:\.git)?@", text)) - {diagram.EVERYWHERE}):
-            if (installed, repo) not in drawn:
-                problems.append(f"{source} installs {installed}, but the repo diagram has no arrow from {installed} to {repo}")
-    print(f"checked {len(diagram.EVIDENCE)} arrows against {len(sources)} files")
+        for installed in sorted(set(re.findall(r"github\.com/loggger101/([\w.-]+?)(?:\.git)?@", read(source) or "")) - {repo}):
+            if (installed, repo) not in shown:
+                problems.append(f"{source} installs {installed}, but the repo diagram doesn't show {repo} using {installed}")
+    print(f"checked {len(claims)} claims in the repo diagram against {len(sources)} files")
 
 
 # The weekly refresh runs every 7 days; a day's grace for a late run.

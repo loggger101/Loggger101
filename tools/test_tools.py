@@ -566,14 +566,25 @@ for panel_file in sorted(TOOLS.parent.glob("docs/*.svg")):
     if 'fill="url(#g)"' in svg:     # panel.py's frame: every wide panel, at both sizes
         eq(f"{panel_file.name}: text inside its frame", text_past_frame(svg), [])
 
-# The repo diagram (pipeline.py): every arrow has its evidence, and at both sizes no arrow
-# crosses another, runs under a card or stops short of one.
+# The repo diagram (pipeline.py): every repo has a card, every relation shown has its evidence,
+# and at both sizes no arrow crosses another, runs under a card or stops short of one, and every
+# line of text stays on its card.
 pl = load("pipeline")
-eq("every arrow has its evidence", sorted(pl.EVIDENCE), sorted((a, b) for a, b, _ in pl.EDGES))
-eq("and its evidence is one of its repos", [e for e, (source, _) in pl.EVIDENCE.items()
-                                            if source.partition("/")[0] not in (pl.NODES[e[0]][0], pl.NODES[e[1]][0])], [])
-ends = {pl.NODES[a][3] for a, _, _ in pl.EDGES}
-eq("a result feeds nothing", ends, {"repo"})
+title_of = {key: node[0] for key, node in pl.NODES.items()}
+drawn = [*pl.LINKS, *pl.CITES]
+eq("each relation is drawn once", sorted(set(pl.LINKS) & set(pl.CITES)), [])
+eq("every card but samebytes' has an arrow", set(pl.NODES) - {key for pair in drawn for key in pair}, {"sb"})
+eq("economicspace takes all four stages", {"ac", "sv", "sc", "sm"} <= {a for a, b in pl.LINKS if b == "es"}, True)
+eq("each stage says its number, and the pipeline what it is", {key: pl.ROLE.match(node[1][0])[1] for key, node in pl.NODES.items() if pl.ROLE.match(node[1][0])},
+   {"ac": "Stage 1", "sv": "Stage 2", "sc": "Stage 3", "sm": "Stage 4", "es": "the pipeline"})
+eq("a result feeds nothing", {pl.NODES[a][2] for a, _ in drawn}, {"repo"})
+eq("the alt text says how many carry samebytes' mark", ("nine of the repos" in pl.ALT, len(pl.MARKED)), (True, 9))
+eq("a card says each fact it is checked for", [words for words, *_ in pl.CARD_FACTS
+                                               if not any(words in " ".join(node[1]) for node in pl.NODES.values())], [])
+eq("an arrow's evidence is in one of its repos", [(a, b) for (a, b), (*_, source, _) in [*pl.LINKS.items(), *pl.CITES.items()]
+                                                  if source.partition("/")[0] not in (title_of[a], title_of[b])], [])
+eq("a mark's evidence is in the repo that carries it", [key for key, (source, _) in pl.MARKED.items() if source.partition("/")[0] != title_of[key]], [])
+eq("the alt text names every repo", [node[0] for node in pl.NODES.values() if node[2] == "repo" and node[0] not in pl.ALT], [])
 
 
 def runs(points):
@@ -584,15 +595,15 @@ def overlap(a, b):
     return a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
 
 
-def crossings(boxes, paths, branches):
-    """Pairs of arrows that meet, but for those that share an end or join as a branch, and
+def crossings(boxes, paths):
+    """Pairs of arrows that meet, but for those that start together or join as a branch, and
     arrows that run into a card's inside."""
     found = []
-    grown = {e: [(x0 - 2, y0 - 2, x1 + 2, y1 + 2) for x0, y0, x1, y1 in runs(p)] for e, p in paths.items()}
+    grown = {e: [(x0 - 5, y0 - 5, x1 + 5, y1 + 5) for x0, y0, x1, y1 in runs(p)] for e, p in paths.items()}
     for i, (e, mine) in enumerate(grown.items()):
         for f, others in list(grown.items())[i + 1:]:
-            # Two out of one repo may share a line; so may two into one where one is a branch.
-            shared = e[0] == f[0] or (e[1] == f[1] and {e, f} & branches)
+            # Two of a kind out of one repo may share a line; so may two into one where one is a branch.
+            shared = (e[0] == f[0] and (e in pl.CITES) == (f in pl.CITES)) or (e[1] == f[1] and {e, f} & pl.BRANCHES)
             if not shared and any(overlap(a, b) for a in mine for b in others):
                 found.append((e, f))
         for key, (x, y, w, h) in boxes.items():
@@ -601,29 +612,91 @@ def crossings(boxes, paths, branches):
     return found
 
 
-for size, boxes, paths, branches in (("desktop", pl.WIDE, pl.wide_paths(pl.WIDE), set()),
-                                     ("phone", pl.TALL, pl.tall_paths(pl.TALL), pl.TALL_BRANCHES)):
-    eq(f"{size}: a path for every arrow", sorted(paths), sorted(pl.EVIDENCE))
-    eq(f"{size}: nothing crosses", crossings(boxes, paths, branches), [])
+def adrift(boxes, paths):
+    """Arrows that don't leave the edge of the card they start at, or stop at that of the one
+    they lead to; a branch stops on another arrow into the same card."""
+    def on_edge(box, x, y, gap):
+        bx, by, bw, bh = box
+        across, down = bx - gap <= x <= bx + bw + gap, by - gap <= y <= by + bh + gap
+        return across and down and (min(abs(x - bx), abs(x - bx - bw)) <= gap or min(abs(y - by), abs(y - by - bh)) <= gap)
+    def lands(e, x, y):
+        if e not in pl.BRANCHES:
+            return on_edge(boxes[e[1]], x, y, pl.TIP + 0.1)
+        return any(x0 <= x <= x1 and y0 <= y <= y1 for f, p in paths.items() if f != e and f[1] == e[1] for x0, y0, x1, y1 in runs(p))
+    return [e for e, p in paths.items() if not (on_edge(boxes[e[0]], *p[0], 0.1) and lands(e, *p[-1]))]
+
+
+# Verdana's widths over Arial's, which panel.width() knows, at the widest any line on the
+# cards measured with the fonts themselves (December 2026).
+VERDANA = {400: 1.19, 700: 1.32}
+
+
+def misfits(boxes, sizes):
+    """The lines of text that would come within 6px of their card's edge in Verdana."""
+    found = []
+    for key, box in boxes.items():
+        for x, y, size, weight, _, words in pl.texts(key, box, *sizes):
+            bold = pl.ROLE.match(words)[0] if pl.ROLE.match(words) else ""
+            wide = pn.width(bold, size) * VERDANA[700] + pn.width(words[len(bold):], size) * VERDANA[weight]
+            if x + wide > box[0] + box[2] - 6 or y - size * 0.75 < box[1] + 6 or y + size * 0.2 > box[1] + box[3] - 6:
+                found.append((key, words))
+    return found
+
+
+def legend_boxes(at, size):
+    """The box each line of the legend takes in Verdana, its sample with it."""
+    return [(x, y - size, x + 46 + pn.width(words, size) * VERDANA[400], y + size * 0.3) for (x, y), words in zip(at, pl.KEYS)]
+
+
+for size, name, boxes, paths, sizes, at in (
+        ("desktop", "pipeline.svg", pl.WIDE, pl.wide_paths(pl.WIDE), pl.WIDE_SIZES, pl.WIDE_LEGEND),
+        ("phone", "pipeline-compact.svg", pl.TALL, pl.tall_paths(pl.TALL), pl.TALL_SIZES, pl.TALL_LEGEND)):
+    svg = pl.files()[name]
+    width, height = (int(n) for n in svg.split('viewBox="0 0 ')[1].split('"')[0].split())
+    eq(f"{size}: a card for every repo and result", (set(boxes), [t for t in title_of.values() if svg.count(f">{t}</text>") != 1]), (set(pl.NODES), []))
+    eq(f"{size}: a path for every arrow", sorted(paths), sorted(drawn))
+    eq(f"{size}: a head on every arrow but a branch, and one in the legend",
+       (svg.count("url(#arrow)"), svg.count("url(#arrow-dim)")), (len(pl.LINKS) - len(pl.BRANCHES) + 1, len(pl.CITES) + 1))
+    eq(f"{size}: samebytes' mark on its nine, itself and the legend", svg.count(f'r="{pl.MARK}" fill="#13213f"'), len(pl.MARKED) + 2)
+    eq(f"{size}: nothing crosses", crossings(boxes, paths), [])
+    eq(f"{size}: arrows join their cards", adrift(boxes, paths), [])
+    eq(f"{size}: cards keep apart", [(a, b) for a, (x, y, w, h) in boxes.items() for b, (bx, by, bw, bh) in boxes.items()
+                                     if a < b and overlap((x, y, x + w, y + h), (bx, by, bx + bw, by + bh))], [])
+    eq(f"{size}: text fits its card", misfits(boxes, sizes), [])
+    keys = legend_boxes(at, sizes[1] - 1)
+    taken = [(x, y, x + w, y + h) for x, y, w, h in boxes.values()] + [r for p in paths.values() for r in runs(p)]
+    eq(f"{size}: the legend keeps clear", [k for k, key in enumerate(keys) if key[2] > width - 12 or key[3] > height - 12
+                                           or any(overlap(key, other) for other in taken + keys[:k] + keys[k + 1:])], [])
     eq(f"{size}: every run is straight", [e for e, p in paths.items() for a, b in zip(p, p[1:]) if a[0] != b[0] and a[1] != b[1]], [])
     # Room for an arrowhead (17px on the desktop) and some shaft before it.
-    eq(f"{size}: every head has a shaft", [e for e, p in paths.items() if e not in branches
+    eq(f"{size}: every head has a shaft", [e for e, p in paths.items() if e not in pl.BRANCHES
                                            and abs(p[-1][0] - p[-2][0]) + abs(p[-1][1] - p[-2][1]) < 20], [])
-planted = dict(pl.wide_paths(pl.WIDE))
-planted["gr", "sm"] = [(100, 80), (1000, 80)]
-eq("a planted crossing is found", len(crossings(pl.WIDE, planted, set())) > 0, True)
-# check.py --facts reads that evidence: a dropped line, or an install with no arrow, is reported.
-says = {}
-for source, backing in pl.EVIDENCE.values():
+# Each of those checks, given something wrong to find.
+wide = pl.wide_paths(pl.WIDE)
+eq("a planted crossing is found", len(crossings(pl.WIDE, {**wide, ("sr", "sm"): [(100, 80), (1000, 80)]})) > 0, True)
+eq("an arrow that stops short is found", adrift(pl.WIDE, {**wide, ("ru", "ss"): [(1057, 510), (1057, 480)]}), [("ru", "ss")])
+eq("a branch that misses its line is found", adrift(pl.WIDE, {**wide, ("sv", "es"): [wide["sv", "es"][0], (570, wide["sv", "es"][0][1])]}), [("sv", "es")])
+eq("a card too narrow for its text is found", {key for key, _ in misfits({**pl.WIDE, "ss": (*pl.WIDE["ss"][:2], 100, pl.CH)}, pl.WIDE_SIZES)}, {"ss"})
+# check.py --facts reads that evidence: a dropped line, or an install that isn't shown, is reported.
+says = dict.fromkeys(pl.INSTALLS, "")
+for source, backing in [*(link[1:] for link in pl.LINKS.values()), *pl.CITES.values(), *pl.MARKED.values(), *(where for _, *where in pl.CARD_FACTS)]:
     says[source] = says.get(source, "") + backing + "\n"
 ck.problems.clear()
 ck.check_arrows(fetch=says.get)
-eq("arrows that still hold", ck.problems, [])
+eq("a diagram that still holds", ck.problems, [])
 ck.check_arrows(fetch=lambda s: says[s].replace("quietqueue@", "quietqueue-old@"))
-eq("a dropped install, and one with no arrow", ["no longer says" in p for p in ck.problems], [True, False])
+eq("a dropped install, and one not shown", ["no longer says" in p for p in ck.problems], [True, False])
+for what, old, new, told in (
+        ("an arrow whose link is gone", "from spacevalue.cargo import (", "", "has spacevalue feeding spacemission its cargo values"),
+        ("a citation that is gone", pl.STARRED, "", "has spacemission citing starred-repos"),
+        ("a mark whose check is gone", "from samebytes.frames import", "", "marks spacesheet as running samebytes' checks"),
+        ("a card's figure that changed", "Six tables,", "Seven tables,", "says 'six cited tables'")):
+    ck.problems.clear()
+    ck.check_arrows(fetch=lambda s: says[s].replace(old, new))
+    eq(what, any(told in p for p in ck.problems), True)
 ck.problems.clear()
-ck.check_arrows(fetch=lambda s: says[s] + "x @ git+https://github.com/loggger101/samebytes@v1\n")
-eq("samebytes needs no arrow of its own", ck.problems, [])
+ck.check_arrows(fetch=lambda s: says[s] + ("x @ git+https://github.com/loggger101/spacecost@v1\n" if s == "spacemission/pyproject.toml" else ""))
+eq("a new install is reported", ck.problems, ["spacemission/pyproject.toml installs spacecost, but the repo diagram doesn't show spacemission using spacecost"])
 ck.problems.clear()
 
 # Link check (check.py --links): a busy server's 503 is asked again, a broken link isn't
