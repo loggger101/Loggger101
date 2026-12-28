@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 54" width="240" height="54" aria-hidden="true">
 <style>
-  .draw { stroke-dasharray: 236; animation: draw 1.6s ease-out both; }
-  @keyframes draw { from { stroke-dashoffset: 236; } to { stroke-dashoffset: 0; } }
+  .draw { stroke-dasharray: 237; animation: draw 1.6s ease-out both; }
+  @keyframes draw { from { stroke-dashoffset: 237; } to { stroke-dashoffset: 0; } }
   .fade { animation: fade 0.6s ease-out 1.2s both; }
   @keyframes fade { from { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .draw, .fade { animation: none; } }
 </style>
 <line x1="7" y1="47" x2="233" y2="47" stroke="#2a3b63" stroke-width="1.5"/>
-<polygon class="fade" points="7.0,47 7.0,23.3 29.6,30.0 52.2,24.6 74.8,18.9 97.4,18.3 120.0,13.0 142.6,29.1 165.2,32.4 187.8,33.5 210.4,39.2 233.0,47.0 233.0,47" fill="#5ba3dc" fill-opacity="0.3"/>
-<polyline class="draw" points="7.0,23.3 29.6,30.0 52.2,24.6 74.8,18.9 97.4,18.3 120.0,13.0 142.6,29.1 165.2,32.4 187.8,33.5 210.4,39.2 233.0,47.0" fill="none" stroke="#5ba3dc" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<circle class="fade" cx="210.4" cy="39.2" r="5" fill="#e8c27a" stroke="#5ba3dc" stroke-width="2"/>
+<polygon class="fade" points="7.0,47 7.0,23.3 27.5,30.0 48.1,24.6 68.6,18.9 89.2,18.3 109.7,13.0 130.3,29.1 150.8,32.4 171.4,33.5 191.9,39.2 212.5,47.0 233.0,47.0 233.0,47" fill="#5ba3dc" fill-opacity="0.3"/>
+<polyline class="draw" points="7.0,23.3 27.5,30.0 48.1,24.6 68.6,18.9 89.2,18.3 109.7,13.0 130.3,29.1 150.8,32.4 171.4,33.5 191.9,39.2 212.5,47.0 233.0,47.0" fill="none" stroke="#5ba3dc" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="fade" cx="191.9" cy="39.2" r="5" fill="#e8c27a" stroke="#5ba3dc" stroke-width="2"/>
 </svg>

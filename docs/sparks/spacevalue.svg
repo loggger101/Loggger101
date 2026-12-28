@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 54" width="240" height="54" aria-hidden="true">
 <style>
-  .draw { stroke-dasharray: 343; animation: draw 1.6s ease-out both; }
-  @keyframes draw { from { stroke-dashoffset: 343; } to { stroke-dashoffset: 0; } }
+  .draw { stroke-dasharray: 364; animation: draw 1.6s ease-out both; }
+  @keyframes draw { from { stroke-dashoffset: 364; } to { stroke-dashoffset: 0; } }
   .fade { animation: fade 0.6s ease-out 1.2s both; }
   @keyframes fade { from { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .draw, .fade { animation: none; } }
 </style>
 <line x1="7" y1="47" x2="233" y2="47" stroke="#2a3b63" stroke-width="1.5"/>
-<polygon class="fade" points="7.0,47 7.0,16.9 18.9,47.0 30.8,32.8 42.7,32.8 54.6,28.2 66.5,47.0 78.4,39.9 90.3,32.8 102.2,34.7 114.1,24.6 125.9,34.7 137.8,32.8 149.7,24.6 161.6,28.2 173.5,24.6 185.4,13.0 197.3,47.0 209.2,20.5 221.1,47.0 233.0,47.0 233.0,47" fill="#5ba3dc" fill-opacity="0.3"/>
-<polyline class="draw" points="7.0,16.9 18.9,47.0 30.8,32.8 42.7,32.8 54.6,28.2 66.5,47.0 78.4,39.9 90.3,32.8 102.2,34.7 114.1,24.6 125.9,34.7 137.8,32.8 149.7,24.6 161.6,28.2 173.5,24.6 185.4,13.0 197.3,47.0 209.2,20.5 221.1,47.0 233.0,47.0" fill="none" stroke="#5ba3dc" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<circle class="fade" cx="233.0" cy="47.0" r="5" fill="#e8c27a" stroke="#5ba3dc" stroke-width="2"/>
+<polygon class="fade" points="7.0,47 7.0,16.9 18.3,47.0 29.6,32.8 40.9,32.8 52.2,28.2 63.5,47.0 74.8,39.9 86.1,32.8 97.4,34.7 108.7,24.6 120.0,34.7 131.3,32.8 142.6,24.6 153.9,28.2 165.2,24.6 176.5,13.0 187.8,47.0 199.1,20.5 210.4,47.0 221.7,47.0 233.0,19.5 233.0,47" fill="#5ba3dc" fill-opacity="0.3"/>
+<polyline class="draw" points="7.0,16.9 18.3,47.0 29.6,32.8 40.9,32.8 52.2,28.2 63.5,47.0 74.8,39.9 86.1,32.8 97.4,34.7 108.7,24.6 120.0,34.7 131.3,32.8 142.6,24.6 153.9,28.2 165.2,24.6 176.5,13.0 187.8,47.0 199.1,20.5 210.4,47.0 221.7,47.0 233.0,19.5" fill="none" stroke="#5ba3dc" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="fade" cx="233.0" cy="19.5" r="5" fill="#e8c27a" stroke="#5ba3dc" stroke-width="2"/>
 </svg>
