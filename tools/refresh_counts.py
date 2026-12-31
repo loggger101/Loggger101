@@ -4,45 +4,38 @@ a kilogram at, what spacecost says a kilogram to orbit costs, and how the Mars p
 two landform maps score.
 
 Reads them from the source repos on GitHub, writes tools/counts.json, and rewrites the
-README sentences and alt text that quote them. Run tiles.py and pipeline.py afterwards to
-redraw the tiles and the repo diagram. The weekly workflow
-(.github/workflows/refresh-counts.yml) does all of it.
+README sentences and alt text that quote them. refresh.py runs this and then redraws the
+tiles, the repo diagram and the charts; run alone, follow it with `refresh.py --draw`.
 
 - sources: rows in General_Research's sources.csv (the registry; rejected sources are
   kept out of it, in INDEX.md).
-- research: the same rows counted by domain and tier, for sources.py's chart; this also
-  writes that chart's alt text and the sentence above it, so run sources.py afterwards.
+- research: the same rows counted by domain and tier (sources.py draws it).
 - skills, skill_categories: the opening line of Hermes_Skills' README.
 - catalog_rows: the row count in the manifest of AsteroidCatalog's latest release, shown
   everywhere as millions to two places ("1.58M", "about 1.58 million").
 - catalog: from the same manifest, the release's tag, how many bodies each source survey
   supplied, how many have a measured diameter and how many rows validation refused.
-  surveys.py draws it; this also writes that chart's alt text and the sentence above it,
-  so run surveys.py afterwards.
+  surveys.py draws it.
 - economics: the destinations table in economicspace's README, the latest full-catalog
   run for each place the pipeline delivers to (best cost per dollar of revenue, the
-  winning asteroid, the median body's). breakeven.py draws it; this also writes that
-  chart's alt text and the sentence above it into the README, so run breakeven.py
-  afterwards to redraw the chart.
+  winning asteroid, the median body's). breakeven.py draws it.
 - belt: from asteroid-belt-gradient's results/summary.json, how many asteroids with a
   published taxonomy the paper analyzes (the tile, the repo diagram and the paper's row
   quote it), and its S/C crossover fits (where C-types reach half, its bootstrap interval,
-  the 10-90% width, the sample size) with the snow line it compares them with. crossover.py draws them; this also writes that chart's
-  alt text and the sentences above it, so run crossover.py afterwards to redraw it.
+  the 10-90% width, the sample size) with the snow line it compares them with. crossover.py
+  draws them.
 - value: from spacevalue's newest price release (a prices-YYYY-MM-DD tag, with a letter
-  after the date when it is that day's second or later; its code releases carry no tables), what a kilogram of each of MATERIALS sells for at each of its
-  destinations, and whether it is sold where it is or flown home. value.py draws it; this
-  also writes that chart's alt text and the sentence above it, so run value.py afterwards.
+  after the date when it is that day's second or later; its code releases carry no
+  tables), what a kilogram of each of MATERIALS sells for at each of its destinations, and
+  whether it is sold where it is or flown home. value.py draws it.
 - launch: from spacecost's launch_vehicles.csv (its version from pyproject.toml), what a
   kilogram to LEO costs on each operational rocket any buyer can book, with the low and
   high ends of its stated range, and how many more operational rockets fly only for someone
-  else. launch.py draws it; this also writes that chart's alt text and the sentence above
-  it, so run launch.py afterwards.
+  else. launch.py draws it.
 - mars: from the Mars project's score files (build/logs/score_metrics_v3_unet.json and
   _svm.json), how its two lead landform maps score on the held-out polygons its README
   quotes: overall accuracy and kappa, the score of naming every polygon one class, and
-  each landform's share of the held-out area and F1. landforms.py draws it; this also
-  writes that chart's alt text and the sentence above it, so run landforms.py afterwards.
+  each landform's share of the held-out area and F1. landforms.py draws it.
 
 Stops with an error, changing nothing, if a source can't be read or a README sentence
 it rewrites has gone missing, so a reworded README can't leave a stale number behind.
@@ -56,6 +49,7 @@ import sys
 import urllib.request
 from pathlib import Path
 
+from refresh import write_words
 from safe_write import all_or_nothing, write
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -83,12 +77,12 @@ def live_counts():
     with urllib.request.urlopen(MANIFEST, timeout=30) as r:
         catalog_manifest = r.read().decode("utf-8")
     built = surveys(catalog_manifest)
-    rows = built["rows"]
     tag = price_release()
     manifest = download(tag, "manifest.json")
     tables = {dest: download(tag, f"mineral_value_catalog.{dest}.csv") for dest in json.loads(manifest)["destinations"]}
-    return {"sources": sources, "research": research(registry), "skills": int(m[1]), "skill_categories": int(m[2]), "catalog_rows": rows,
-            "catalog": built,
+    return {"sources": sources, "research": research(registry),
+            "skills": int(m[1]), "skill_categories": int(m[2]),
+            "catalog_rows": built["rows"], "catalog": built,
             "economics": destinations(fetch("economicspace/main/README.md")),
             "belt": crossovers(fetch("asteroid-belt-gradient/main/results/summary.json")),
             "value": prices(tag, manifest, tables),
@@ -370,20 +364,17 @@ def main():
     path = ROOT / "tools" / "counts.json"
     with all_or_nothing(readme_path, path):
         readme = update_readme(readme_path.read_text(encoding="utf-8"), counts)
-        write(readme_path, readme)
         # counts.json also holds loc.py's line counts; keep them.
         data = json.loads(path.read_text(encoding="utf-8")) | counts
         write(path, json.dumps(data, indent=2) + "\n")
-        import breakeven, crossover, landforms, launch, pipeline, sources, surveys, value    # read the counts just written
-        for chart in (breakeven, crossover, landforms, sources, surveys, value, launch, pipeline):
-            write(readme_path, chart.update_readme(readme_path.read_text(encoding="utf-8")))
+        write(readme_path, write_words(readme, "refresh_counts"))
     print(" ".join(f"{k}={v}" for k, v in counts.items() if k not in ("economics", "belt", "research", "value", "launch", "mars", "catalog")))
     print(" ".join(f"{r['dest']}={r['best']}" for r in counts["economics"]))
     print(" ".join(f"{r['sample']}={r['a50']}" for r in counts["belt"]["crossover"]))
     print(counts["value"]["release"], " ".join(f"{r['dest']}={r['prices']['water']}" for r in counts["value"]["rows"]))
     print(counts["catalog"]["release"], " ".join(f"{s['name']}={s['bodies']}" for s in counts["catalog"]["sources"]),
           f"measured={counts['catalog']['measured_diameters']}")
-    print("Mars"," ".join(f"{m}={v['accuracy']}" for m, v in counts["mars"]["models"].items()))
+    print("Mars", " ".join(f"{m}={v['accuracy']}" for m, v in counts["mars"]["models"].items()))
     print("spacecost", counts["launch"]["version"], " ".join(f"{r['name']}={r['usd_per_kg']}" for r in counts["launch"]["rows"][:5]))
 
 

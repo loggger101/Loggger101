@@ -12,9 +12,9 @@ Writes "activity" in tools/counts.json: the date it ran, and for each repo the d
 first and last commits, my commits in every week between, by the week's Monday, and, for
 a public repo, the moment of the last one and my last RECENT commits other than merges
 (hash, moment, subject line) for the README's list of latest commits, which needs the time
-of day to order a day's commits. A private repo's commit messages and times are never kept. Then
-writes the activity panel's alt text and that list, and each sparkline's alt text, into the
-README; run activity.py and sparks.py afterwards to redraw them. The private repos (aspirecures, SistersHopeFoundation) need your own GitHub
+of day to order a day's commits. A private repo's commit messages and times are never kept.
+Then writes the activity panel's alt text and that list, and each sparkline's alt text,
+into the README. The private repos (aspirecures, SistersHopeFoundation) need your own GitHub
 login to clone; with --public-only, which the weekly workflow uses, they keep what is
 stored.
 
@@ -29,6 +29,7 @@ import tempfile
 from pathlib import Path
 
 from loc import GIT, REPOS
+from refresh import write_words
 from safe_write import all_or_nothing, write
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -62,7 +63,8 @@ def repo_activity(name, private):
         log = lambda *a: subprocess.run([*GIT, "-C", "r", "log", f"--author={AUTHOR}", *a, span],
                                         cwd=tmp, check=True, capture_output=True, text=True, encoding="utf-8").stdout
         times = log("--format=%aI").split()
-        recent = [] if private else [line.split("\t", 2) for line in log("--no-merges", f"-n{RECENT}", "--format=%H%x09%aI%x09%s").splitlines()]
+        recent = [] if private else [
+            line.split("\t", 2) for line in log("--no-merges", f"-n{RECENT}", "--format=%H%x09%aI%x09%s").splitlines()]
     days = [dt.date.fromisoformat(t[:10]) for t in times]     # each by its own clock, as git's short dates are
     if not days:
         sys.exit(f"{name}: no commits by {AUTHOR}; has the author check stopped matching?")
@@ -95,10 +97,7 @@ def main():
     readme_path = ROOT / "README.md"
     with all_or_nothing(COUNTS, readme_path):
         write(COUNTS, json.dumps(data, indent=2) + "\n")
-        import activity     # these two read the counts just written
-        import sparks
-        readme = activity.update_readme(readme_path.read_text(encoding="utf-8"))
-        write(readme_path, sparks.update_readme(readme))
+        write(readme_path, write_words(readme_path.read_text(encoding="utf-8"), "refresh_activity"))
 
 
 if __name__ == "__main__":

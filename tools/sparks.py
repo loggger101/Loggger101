@@ -20,20 +20,18 @@ the README shows them, so they stay sharp on high-DPI screens.
     python tools/sparks.py docs/sparks
 """
 import datetime as dt
-import json
 import math
 import re
 import sys
-from pathlib import Path
 
 from loc import README_NAMES
+from panel import BLUE, GOLD, RULE, save, stored
 
-BLUE, GOLD, TRACK = "#5ba3dc", "#e8c27a", "#2a3b63"
 # Drawn size; the README shows it at half (width="120"). TOP is the room above the busiest
 # week, which would otherwise touch the line of text over the picture.
 W, H, PAD, TOP = 240, 54, 7, 13
 
-ACTIVITY = json.loads((Path(__file__).parent / "counts.json").read_text(encoding="utf-8"))["activity"]
+ACTIVITY = stored()["activity"]
 AS_OF = dt.date.fromisoformat(ACTIVITY["as_of"])
 monday = lambda d: d - dt.timedelta(days=d.weekday())
 FIRST = monday(min(dt.date.fromisoformat(r["first"]) for r in ACTIVITY["repos"].values()))
@@ -72,7 +70,7 @@ def spark(repo):
   @keyframes fade {{ from {{ opacity: 0; }} }}
   @media (prefers-reduced-motion: reduce) {{ .draw, .fade {{ animation: none; }} }}
 </style>
-<line x1="{PAD}" y1="{H - PAD}" x2="{W - PAD}" y2="{H - PAD}" stroke="{TRACK}" stroke-width="1.5"/>
+<line x1="{PAD}" y1="{H - PAD}" x2="{W - PAD}" y2="{H - PAD}" stroke="{RULE}" stroke-width="1.5"/>
 <polygon class="fade" points="{area}" fill="{BLUE}" fill-opacity="0.3"/>
 <polyline class="draw" points="{line}" fill="none" stroke="{BLUE}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
 <circle class="fade" cx="{lx:.1f}" cy="{ly:.1f}" r="5" fill="{GOLD}" stroke="{BLUE}" stroke-width="2"/>
@@ -99,13 +97,9 @@ def update_readme(readme):
     return readme
 
 
-def main():
-    out = Path(sys.argv[1])
-    out.mkdir(parents=True, exist_ok=True)
-    for repo in ACTIVITY["repos"]:
-        (out / f"{repo}.svg").write_text(spark(repo), encoding="utf-8", newline="\n")
-        print(repo)
+def files():
+    return {f"{repo}.svg": spark(repo) for repo in ACTIVITY["repos"]}
 
 
 if __name__ == "__main__":
-    main()
+    save(files())

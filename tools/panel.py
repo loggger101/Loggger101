@@ -1,10 +1,10 @@
-"""The frame the profile's wide panels share: activity.py, breakeven.py, coverage.py, crossover.py,
-flybys.py, landforms.py, languages.py, pipeline.py, sources.py, surveys.py, value.py and launch.py all
-start their SVG with `background` and write their alt text into the README with `write_alt`.
+"""What the generators share: the font and colours, the stored numbers (`stored`), the frame
+the wide panels are drawn in, and writing the drawings out (`save`). A wide panel starts its
+SVG with `background` and writes its alt text into the README with `write_alt`.
 
-It draws the tiles' navy gradient in a rounded border, a field of still stars, and a few
-twinkling ones drawn after them (so adding twinkles never moved a still star), then opens
-the panel's own <defs> and <style>. Every animation in the profile stops under
+The frame is the tiles' navy gradient in a rounded border, a field of still stars, and a few
+twinkling ones drawn after them (so adding twinkles never moved a still star), then the
+panel's own <defs> and <style>. Every animation in the profile stops under
 prefers-reduced-motion; `animated` names the classes a panel adds, and the rule that
 stops them is written here, beside the twinkle's, so no panel can forget it.
 
@@ -14,10 +14,16 @@ data point, and gives the bright, twinkling ones a wider berth than the faint. T
 the banner use it too.
 """
 import html
+import json
 import random
 import re
 import sys
+from pathlib import Path
 
+FONT = "'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif"
+BLUE, GOLD, GREEN = "#5ba3dc", "#e8c27a", "#5fbf8f"
+TEXT, LABEL, DIM = "#dbe3f5", "#b9c6e4", "#7d8fb3"      # what is said, what it is of, the small print
+RULE, SURFACE = "#2a3b63", "#0f1e3d"                    # borders and gridlines; the navy inside an open mark
 GRADIENT = ('<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1020"/>'
             '<stop offset="0.6" stop-color="#0f1e3d"/><stop offset="1" stop-color="#112650"/></linearGradient>')
 TWINKLE = (".tw { animation: tw 4s ease-in-out infinite; }",
@@ -31,6 +37,27 @@ GROW = (".grow { transform-box: fill-box; transform-origin: left center; animati
         "@keyframes grow { from { transform: scaleX(0); } }")
 FADE = (".fade { animation: fade 0.8s ease-out both; }",
         "@keyframes fade { from { opacity: 0; } }")
+
+
+def stored(file="counts.json"):
+    """What a fetch script stored in tools/<file>."""
+    return json.loads((Path(__file__).parent / file).read_text(encoding="utf-8"))
+
+
+def save(files):
+    """Write a generator's drawings ({file name: svg}) into the folder it was run with."""
+    if len(sys.argv) != 2:
+        sys.exit(f"usage: python {sys.argv[0]} <folder>")
+    out = Path(sys.argv[1])
+    out.mkdir(parents=True, exist_ok=True)
+    for name, svg in files.items():
+        (out / name).write_text(svg, encoding="utf-8", newline="\n")
+        print(name)
+
+
+def listed(words):
+    """a, b and c."""
+    return words[0] if len(words) == 1 else f"{', '.join(words[:-1])} and {words[-1]}"
 
 
 def background(w, h, seed, alt, defs=(), rules=(), animated=()):

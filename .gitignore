@@ -1,1 +1,9 @@
 __pycache__/
+.pytest_cache/
+.ruff_cache/
+# This machine's Claude Code settings.
+.claude/
+# What OneDrive leaves when two machines edit one file; check.py reports any it finds.
+*-DESKTOP-*
+# A write tools/safe_write.py was stopped in the middle of.
+.*.tmp

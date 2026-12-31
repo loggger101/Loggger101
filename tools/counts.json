@@ -23,7 +23,7 @@
     "quietlaunch": 1094,
     "quietqueue": 653,
     "samebytes": 2133,
-    "aspirecures": 14261,
+    "aspirecures": 14542,
     "SistersHopeFoundation": 5219
   },
   "lines": {
@@ -47,7 +47,7 @@
     "quietlaunch": 2359,
     "quietqueue": 1713,
     "samebytes": 4623,
-    "aspirecures": 26492,
+    "aspirecures": 27080,
     "SistersHopeFoundation": 11270
   },
   "languages": {
@@ -138,8 +138,8 @@
       "Shell": 19
     },
     "aspirecures": {
-      "Perl": 8012,
-      "JavaScript": 5748,
+      "Perl": 8031,
+      "JavaScript": 6010,
       "Shell": 501
     },
     "SistersHopeFoundation": {
@@ -151,7 +151,7 @@
     }
   },
   "activity": {
-    "as_of": "2026-12-28",
+    "as_of": "2026-12-31",
     "repos": {
       "economicspace": {
         "first": "2026-08-05",
@@ -825,7 +825,7 @@
       },
       "aspirecures": {
         "first": "2026-06-14",
-        "last": "2026-12-25",
+        "last": "2026-12-26",
         "weeks": {
           "2026-06-08": 5,
           "2026-06-15": 44,
@@ -849,7 +849,7 @@
           "2026-10-26": 2,
           "2026-12-07": 6,
           "2026-12-14": 72,
-          "2026-12-21": 137
+          "2026-12-21": 168
         }
       },
       "SistersHopeFoundation": {
@@ -955,16 +955,16 @@
     }
   ],
   "flybys": {
-    "from": "2026-12-28",
-    "to": "2027-01-04",
+    "from": "2026-12-31",
+    "to": "2027-01-07",
     "source": "NASA/JPL SBDB Close Approach Data API",
     "rows": [
       {
-        "des": "2026 YP2",
-        "time": "2026-Dec-29 12:24",
-        "dist_au": 0.00277286868103559,
-        "v_kms": 14.6366793207582,
-        "h": 27.172,
+        "des": "2026 YM3",
+        "time": "2027-Jan-02 05:10",
+        "dist_au": 0.00410943130486379,
+        "v_kms": 7.33868512588193,
+        "h": 28.394,
         "diameter_km": null
       },
       {
@@ -976,35 +976,19 @@
         "diameter_km": null
       },
       {
-        "des": "2026 XO9",
-        "time": "2026-Dec-30 05:39",
-        "dist_au": 0.0192732448711856,
-        "v_kms": 10.4537792319529,
-        "h": 24.667,
+        "des": "2026 YX2",
+        "time": "2027-Jan-03 20:58",
+        "dist_au": 0.0192807293456505,
+        "v_kms": 7.37353824452343,
+        "h": 27.534,
         "diameter_km": null
       },
       {
-        "des": "2026 YS2",
-        "time": "2026-Dec-28 20:02",
-        "dist_au": 0.0337043329028621,
-        "v_kms": 12.5056629935848,
-        "h": 22.913,
-        "diameter_km": null
-      },
-      {
-        "des": "2026 XD5",
-        "time": "2026-Dec-28 08:19",
-        "dist_au": 0.0383640972902854,
-        "v_kms": 6.63305111825413,
-        "h": 25.93,
-        "diameter_km": null
-      },
-      {
-        "des": "2024 XH2",
-        "time": "2026-Dec-28 06:47",
-        "dist_au": 0.0414412302788231,
-        "v_kms": 8.3950350350406,
-        "h": 23.86,
+        "des": "2023 FP1",
+        "time": "2027-Jan-05 02:23",
+        "dist_au": 0.0267143320417208,
+        "v_kms": 2.72242018066942,
+        "h": 26.55,
         "diameter_km": null
       },
       {
@@ -1016,11 +1000,19 @@
         "diameter_km": null
       },
       {
-        "des": "2026 YS1",
-        "time": "2026-Dec-29 08:36",
-        "dist_au": 0.049151699268413,
-        "v_kms": 11.9043200991385,
-        "h": 25.358,
+        "des": "2026 YM",
+        "time": "2027-Jan-04 23:33",
+        "dist_au": 0.0452629080067286,
+        "v_kms": 6.83760872184895,
+        "h": 25.506,
+        "diameter_km": null
+      },
+      {
+        "des": "2019 AY3",
+        "time": "2027-Jan-04 22:26",
+        "dist_au": 0.0510751012004946,
+        "v_kms": 19.9927034862412,
+        "h": 23.82,
         "diameter_km": null
       }
     ]
@@ -1338,7 +1330,7 @@
     }
   ],
   "badges": {
-    "as_of": "2026-12-28"
+    "as_of": "2026-12-31"
   },
   "value": {
     "release": "prices-2026-12-02c",

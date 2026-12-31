@@ -2,16 +2,14 @@
 every push (.github/workflows/check.yml).
 
 1. Every generated image in docs/ is what its generator makes today, so nothing was edited
-   by hand or left behind after a generator changed. gallery.py is skipped (its cards in
-   docs/gallery and figures in docs/figures): it reads the project clones, which CI
-   doesn't have. So is badges.py (docs/badges), which asks shields.io. So is links.py where
-   Segoe UI isn't installed (CI again); it says so when it does.
+   by hand or left behind after a generator changed. The generators are refresh.py's
+   DRAWINGS. gallery.py is skipped (its cards in docs/gallery and figures in docs/figures):
+   it reads the project clones, which CI doesn't have. So is badges.py (docs/badges), which
+   asks shields.io. So is links.py where Segoe UI isn't installed (CI again); it says so
+   when it does.
 2. Every docs/ file the README uses exists, and every file in docs/ is used.
-3. The README's numbers are the ones in tools/counts.json: rewriting the README from the
-   stored counts, with refresh_counts.py's, loc.py's, activity.py's, languages.py's,
-   breakeven.py's, crossover.py's, landforms.py's, sources.py's, surveys.py's, coverage.py's, value.py's,
-   launch.py's, flybys.py's, pipeline.py's and sparks.py's own code (all but the first two also
-   write the images' alt text), changes nothing. And each
+3. The README's numbers and alt text are the ones in tools/counts.json: rewriting the README
+   from the stored counts, with each script's own update_readme, changes nothing. And each
    repo's lines of code by language (the languages panel) add up to its lines of code.
 4. The typing line's <img width> matches the SVG's width, and the Astropy, pygame and
    MATLAB badges carry the logos badge_logos.py draws.
@@ -45,38 +43,16 @@ import sys
 import tempfile
 from pathlib import Path
 
+from refresh import DRAWINGS, can_draw
+
 ROOT = Path(__file__).resolve().parent.parent
 TOOLS = ROOT / "tools"
 DOCS = ROOT / "docs"
 
-# generator: the path under docs/ it is given (a file or a directory)
-GENERATORS = {
-    "banner.py": ".",
-    "typing_line.py": "typing.svg",
-    "footer.py": ".",
-    "tiles.py": "stats",
-    "pipeline.py": ".",
-    "links.py": "links",
-    "badge_logos.py": "logos",
-    "icons.py": "icons",
-    "activity.py": ".",
-    "languages.py": ".",
-    "breakeven.py": ".",
-    "crossover.py": ".",
-    "landforms.py": ".",
-    "sources.py": ".",
-    "surveys.py": ".",
-    "coverage.py": ".",
-    "value.py": ".",
-    "launch.py": ".",
-    "flybys.py": ".",
-    "sparks.py": "sparks",
-}
-# Generators that need something only the Windows machines have. Where it's missing (CI),
-# the check says it skipped them and doesn't look at their files.
-NEEDS = {"links.py": Path(r"C:\Windows\Fonts\segoeuib.ttf")}   # measures labels in Segoe UI Bold
-# In docs/ but not made by a generator above.
+# In docs/ but not drawn by any of refresh.py's DRAWINGS: the spacer was made once, and these
+# folders' scripts read what CI hasn't got (gallery.py the project clones, badges.py shields.io).
 NOT_GENERATED = {"spacer.svg"}
+UNCHECKED = ("gallery/", "figures/", "badges/")
 # In docs/ but not referenced by path: the logos reach the README inside their badges.
 LOGO_BADGES = ("astropy", "pygame", "matlab")
 UNREFERENCED_OK = {f"logos/{name}.svg" for name in LOGO_BADGES}
@@ -99,32 +75,27 @@ def check_generated():
     made, skipped = set(), []
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(tmp)
-        for script, target in GENERATORS.items():
-            if script in NEEDS and not NEEDS[script].exists():
-                print(f"skipped {script}: needs {NEEDS[script]}, which this machine doesn't have")
-                skipped.append(target)
+        for d in DRAWINGS:
+            if not can_draw(d):
+                print(f"skipped {d.script}.py: needs {d.needs}, which this machine doesn't have")
+                skipped.append(d.folder.removeprefix("docs/") + "/")
                 continue
-            dest = out / target
-            if target.endswith(".svg"):
-                dest.parent.mkdir(parents=True, exist_ok=True)
-            r = subprocess.run([sys.executable, str(TOOLS / script), str(dest)], cwd=ROOT,
+            r = subprocess.run([sys.executable, str(TOOLS / f"{d.script}.py"), str(out / d.folder)], cwd=ROOT,
                                capture_output=True, text=True, encoding="utf-8")
             if r.returncode:
-                problems.append(f"{script} failed:\n{r.stderr.strip()}")
-        for f in sorted(p for p in out.rglob("*") if p.is_file()):
-            rel = f.relative_to(out).as_posix()
+                problems.append(f"{d.script}.py failed:\n{r.stderr.strip()}")
+        for f in sorted(p for p in (out / "docs").rglob("*") if p.is_file()):
+            rel = f.relative_to(out / "docs").as_posix()
             made.add(rel)
             have = DOCS / rel
             if not have.exists():
                 problems.append(f"docs/{rel} is generated but not committed")
             elif lf(have.read_bytes()) != lf(f.read_bytes()):
-                problems.append(f"docs/{rel} differs from what tools/ makes; rerun its generator")
+                problems.append(f"docs/{rel} differs from what tools/ makes; run refresh.py --draw")
     for f in sorted(p for p in DOCS.rglob("*") if p.is_file()):
         rel = f.relative_to(DOCS).as_posix()
-        if any(rel.startswith(t + "/") for t in skipped):
-            continue
-        if rel not in made and rel not in NOT_GENERATED and not rel.startswith(("gallery/", "figures/", "badges/")):
-            problems.append(f"docs/{rel} has no generator; add it to GENERATORS or NOT_GENERATED")
+        if rel not in made and rel not in NOT_GENERATED and not rel.startswith((*UNCHECKED, *skipped)):
+            problems.append(f"docs/{rel} has no generator; add it to DRAWINGS in refresh.py or to NOT_GENERATED")
 
 
 def check_references(readme):
@@ -140,31 +111,17 @@ def check_references(readme):
 
 def check_counts(readme):
     counts = json.loads((TOOLS / "counts.json").read_text(encoding="utf-8"))
-    for name, update in (("refresh_counts", lambda m: m.update_readme(readme, counts)),
-                         ("loc", lambda m: m.update_readme(readme, counts["loc"], counts["lines"])),
-                         ("activity", lambda m: m.update_readme(readme)),
-                         ("languages", lambda m: m.update_readme(readme)),
-                         ("breakeven", lambda m: m.update_readme(readme)),
-                         ("crossover", lambda m: m.update_readme(readme)),
-                         ("landforms", lambda m: m.update_readme(readme)),
-                         ("sources", lambda m: m.update_readme(readme)),
-                         ("surveys", lambda m: m.update_readme(readme)),
-                         ("coverage", lambda m: m.update_readme(readme)),
-                         ("value", lambda m: m.update_readme(readme)),
-                         ("launch", lambda m: m.update_readme(readme)),
-                         ("flybys", lambda m: m.update_readme(readme)),
-                         ("pipeline", lambda m: m.update_readme(readme)),
-                         ("sparks", lambda m: m.update_readme(readme))):
+    # Each script that writes words into the README, and the one to rerun if they're wrong.
+    writers = [("refresh_counts", "refresh_counts", (counts,)), ("loc", "loc", (counts["loc"], counts["lines"])),
+               *((d.script, d.words, ()) for d in DRAWINGS if d.words)]
+    for name, rerun, stored in writers:
         try:
-            rewritten = update(load(name))
+            rewritten = load(name).update_readme(readme, *stored)
         except SystemExit as e:
             problems.append(f"{name}.py can't find its place in the README: {e}")
             continue
         if rewritten != readme:
-            rerun = {"activity": "refresh_activity", "languages": "loc", "breakeven": "refresh_counts",
-                     "crossover": "refresh_counts", "landforms": "refresh_counts", "sources": "refresh_counts", "surveys": "refresh_counts", "coverage": "catalog_profile", "value": "refresh_counts", "launch": "refresh_counts",
-                     "flybys": "refresh_flybys", "pipeline": "refresh_counts", "sparks": "refresh_activity"}.get(name, name)
-            problems.append(f"README numbers differ from tools/counts.json (rerun {rerun}.py)")
+            problems.append(f"README words from {name}.py differ from the stored counts (rerun {rerun}.py)")
     for repo, n in counts["loc"].items():
         by_language = sum(counts.get("languages", {}).get(repo, {}).values())
         if by_language != n:
@@ -304,7 +261,7 @@ FACTS = [
     ("the maps, data, paper and deck are all final", "Mars_Terrestrial_GlobalMosaic_GIS-Data",
      "The maps and data are final"),
     ("a larger third label set", "Mars_Terrestrial_GlobalMosaic_GIS-Data", "On a third label set of 10,269 training polygons"),
-    ("scores 87.6% on the held-out areas","Mars_Terrestrial_GlobalMosaic_GIS-Data", "a U-Net scores 87.6 %, κ 0.844 on the 237 held-out polygons"),
+    ("scores 87.6% on the held-out areas", "Mars_Terrestrial_GlobalMosaic_GIS-Data", "a U-Net scores 87.6 %, κ 0.844 on the 237 held-out polygons"),
     ("against 39.1% for the SVM", "Mars_Terrestrial_GlobalMosaic_GIS-Data", "the SVM there scores 39.1 %"),
     ("only 49.6% on a random sample", "Mars_Terrestrial_GlobalMosaic_GIS-Data", "49.6 % on a probability sample"),
     ("which runs 51 pages", "The-Mars-Papers", "the final report (51 pages"),
@@ -487,7 +444,7 @@ def check_belt_pinned(pinned, binned=None):
     elif pinned != binned:
         problems.append(f"asteroid-belt-gradient now pins {pinned}, but the footer's belt is binned from {binned}: "
                         "put that release's parquet in the paper's data/, set RELEASE in belt_profile.py and rerun it, "
-                        "then banner.py and footer.py")
+                        "then refresh.py --draw")
 
 
 def check_catalog_counted(latest, counted=None):
@@ -498,7 +455,7 @@ def check_catalog_counted(latest, counted=None):
         counted = json.loads((TOOLS / "catalog_profile.json").read_text(encoding="utf-8"))["release"]
     if counted != latest:
         problems.append(f"AsteroidCatalog's latest release is {latest}, but the coverage chart counts {counted}: "
-                        "download its parquet and rerun catalog_profile.py, then coverage.py")
+                        "download its parquet and rerun catalog_profile.py, then refresh.py --draw")
 
 
 # LinkedIn answers every script with 999; a 999 from it says nothing about the link.

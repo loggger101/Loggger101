@@ -23,18 +23,13 @@ in with <picture>.
 """
 import datetime as dt
 import html
-import json
 import math
-import sys
-from pathlib import Path
 
 import panel
+from panel import BLUE, DIM, FONT, GOLD, LABEL, RULE, SMALL, TEXT, save, stored
 
-FONT = "'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif"
-BLUE, TEXT, DIM, GOLD = "#5ba3dc", "#dbe3f5", "#7d8fb3", "#e8c27a"
-SMALL = panel.SMALL
 
-FLYBYS = json.loads((Path(__file__).parent / "counts.json").read_text(encoding="utf-8"))["flybys"]
+FLYBYS = stored()["flybys"]
 LD_AU = 384400 / 149597870.7          # one lunar distance, in au
 MAX_LD = 20
 MAX_ROWS = 8
@@ -105,10 +100,10 @@ ALT = alt_text(FLYBYS["rows"])
 GRADIENTS = (
     '<radialGradient id="earth" cx="0.35" cy="0.35" r="0.7"><stop offset="0" stop-color="#9fd4ff"/>'
     '<stop offset="0.5" stop-color="#3d7fc4"/><stop offset="1" stop-color="#173a6b"/></radialGradient>',
-    '<radialGradient id="halo" cx="0.5" cy="0.5" r="0.5"><stop offset="0.55" stop-color="#5ba3dc" stop-opacity="0.35"/>'
-    '<stop offset="1" stop-color="#5ba3dc" stop-opacity="0"/></radialGradient>',
+    f'<radialGradient id="halo" cx="0.5" cy="0.5" r="0.5"><stop offset="0.55" stop-color="{BLUE}" stop-opacity="0.35"/>'
+    f'<stop offset="1" stop-color="{BLUE}" stop-opacity="0"/></radialGradient>',
     '<radialGradient id="rock" cx="0.35" cy="0.35" r="0.65"><stop offset="0" stop-color="#fff4d8"/>'
-    '<stop offset="0.45" stop-color="#e8c27a"/><stop offset="1" stop-color="#7a5a26"/></radialGradient>',
+    f'<stop offset="0.45" stop-color="{GOLD}"/><stop offset="1" stop-color="#7a5a26"/></radialGradient>',
 )
 
 
@@ -170,14 +165,14 @@ def dial(cx, cy, r_max, size, full):
     # A spoke at each midnight, and the day's name in the middle of its wedge.
     for k in range(days):
         (x1, y1), (x2, y2) = (pt(turn(start + dt.timedelta(days=k)), r) for r in (r_min, r_max + 6))
-        parts.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="#2a3b63" stroke-width="1"/>')
+        parts.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{RULE}" stroke-width="1"/>')
         day = FROM + dt.timedelta(days=k)
         lx, ly = pt(turn(start + dt.timedelta(days=k + 0.5)), r_max + size * 1.7)
         parts.append(f'<text x="{lx:.1f}" y="{ly + size * 0.3:.1f}" text-anchor="middle" font-size="{size * SMALL:.1f}" '
                      f'fill="{DIM}">{f"{day:%a} {day.day}" if full else f"{day:%a}"}</text>')
     # The rings, the Moon's dashed in gold; the others labelled just clockwise of twelve.
     for v in (1, 5, 10, MAX_LD):
-        style = f'stroke="{GOLD}" stroke-opacity="0.65" stroke-dasharray="3 4"' if v == 1 else 'stroke="#2a3b63"'
+        style = f'stroke="{GOLD}" stroke-opacity="0.65" stroke-dasharray="3 4"' if v == 1 else f'stroke="{RULE}"'
         parts.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{rad(v):.1f}" fill="none" {style} stroke-width="1.2"/>')
     for v in (5, 10, MAX_LD):
         parts.append(f'<text x="{cx + 4:.1f}" y="{cy - rad(v) - 4:.1f}" font-size="{size * SMALL:.1f}" fill="{DIM}" {HALO}>{v} LD</text>')
@@ -241,7 +236,7 @@ def listing(x, top, size, row_gap, full):
                      f'stroke="{GOLD}" stroke-opacity="0.7" stroke-width="1.2"/>')
         parts.append(f'<text x="{x + size * 0.55:.1f}" y="{y - size * 0.05:.1f}" text-anchor="middle" '
                      f'font-size="{size * 0.75:.1f}" font-weight="700" fill="{TEXT}">{k + 1}</text>')
-        parts.append(f'<text x="{x + size * 1.6:.1f}" y="{y:.1f}" font-size="{size}" fill="#b9c6e4">{html.escape(r["des"])}</text>')
+        parts.append(f'<text x="{x + size * 1.6:.1f}" y="{y:.1f}" font-size="{size}" fill="{LABEL}">{html.escape(r["des"])}</text>')
         facts = (f"{ld(r):.1f} LD · {size_text(r)} · {r['v_kms']:.1f} km/s · {when(r)}" if full
                  else f"{ld(r):.1f} LD · {size_text(r)} · {when(r).split()[0]}")
         parts.append(f'<text class="fade" x="{x + size * 7.4:.1f}" y="{y:.1f}" font-size="{size * 0.9:.1f}" '
@@ -291,13 +286,5 @@ def files():
     }
 
 
-def main():
-    out = Path(sys.argv[1])
-    out.mkdir(parents=True, exist_ok=True)
-    for file, svg in files().items():
-        (out / file).write_text(svg, encoding="utf-8", newline="\n")
-        print(file)
-
-
 if __name__ == "__main__":
-    main()
+    save(files())

@@ -20,19 +20,16 @@ puts it underneath with larger text, for phones, and the README swaps it in with
 """
 import datetime as dt
 import html
-import json
 import math
 import re
 import sys
-from pathlib import Path
 
 from loc import README_NAMES
 import panel
+from panel import BLUE, DIM, FONT, GOLD, LABEL, RULE, TEXT, save, stored
 
-FONT = "'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif"
-BLUE, TEXT, DIM, GOLD = "#5ba3dc", "#dbe3f5", "#7d8fb3", "#e8c27a"
 
-ACTIVITY = json.loads((Path(__file__).parent / "counts.json").read_text(encoding="utf-8"))["activity"]
+ACTIVITY = stored()["activity"]
 # The README's sections, in its order, and the repos in each.
 SECTIONS = {
     "Space economics": ["economicspace", "AsteroidCatalog", "spacevalue", "spacecost", "spacemission", "spaceruns", "spaceview",
@@ -121,7 +118,7 @@ ALT = (f"Every commit I've made to these repos, from the first on {day(FIRST_DAY
 
 CORONA = ('<radialGradient id="corona" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/>'
           '<stop offset="0.1" stop-color="#e6f2ff" stop-opacity="0.7"/><stop offset="0.35" stop-color="#9ccaf2" stop-opacity="0.35"/>'
-          '<stop offset="1" stop-color="#5ba3dc" stop-opacity="0"/></radialGradient>')
+          f'<stop offset="1" stop-color="{BLUE}" stop-opacity="0"/></radialGradient>')
 
 
 def background(w, h, seed):
@@ -201,14 +198,14 @@ def sidebar(x, y, big, size, row_gap, width):
     for k, (section, counts) in enumerate(COUNTS.items()):
         ry = top + k * row_gap
         n = sum(counts)
-        parts.append(f'<text x="{x}" y="{ry:.1f}" font-size="{size}" fill="#b9c6e4">{section}</text>')
+        parts.append(f'<text x="{x}" y="{ry:.1f}" font-size="{size}" fill="{LABEL}">{section}</text>')
         parts.append(f'<rect x="{bar_x:.1f}" y="{ry - size * 0.62:.1f}" width="{bar_w:.1f}" height="{size * 0.6:.1f}" rx="{size * 0.3:.1f}" fill="#13213f"/>')
         if n:
             parts.append(f'<rect class="grow" x="{bar_x:.1f}" y="{ry - size * 0.62:.1f}" width="{max(bar_w * n / most, size * 0.6):.1f}" '
                          f'height="{size * 0.6:.1f}" rx="{size * 0.3:.1f}" fill="{BLUE}" style="animation-delay:{0.3 + 0.12 * k:.2f}s"/>')
         parts.append(f'<text x="{x + width:.1f}" y="{ry:.1f}" text-anchor="end" font-size="{size}" fill="{TEXT}">{n:,}</text>')
     ry = top + len(COUNTS) * row_gap - row_gap * 0.3
-    parts.append(f'<line x1="{x}" y1="{ry:.1f}" x2="{x + width}" y2="{ry:.1f}" stroke="#2a3b63"/>')
+    parts.append(f'<line x1="{x}" y1="{ry:.1f}" x2="{x + width}" y2="{ry:.1f}" stroke="{RULE}"/>')
     # Each label small above its value, so a long value has the sidebar's whole width.
     for label, value in (("Busiest week", f"{WEEK_TOTALS[BUSIEST]:,} commits, the week of {day(WEEKS[BUSIEST])}"),
                          ("Latest", f"{README_NAMES.get(LATEST, LATEST)}, {day(LATEST_DAY)}")):
@@ -282,13 +279,5 @@ def files():
     }
 
 
-def main():
-    out = Path(sys.argv[1])
-    out.mkdir(parents=True, exist_ok=True)
-    for name, svg in files().items():
-        (out / name).write_text(svg, encoding="utf-8", newline="\n")
-        print(name)
-
-
 if __name__ == "__main__":
-    main()
+    save(files())

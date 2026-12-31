@@ -14,18 +14,15 @@ It carries no text; the README's alt text says what it shows.
 24px tall, so `footer-compact.svg` is half as wide at the same height, and the README
 swaps it in with <picture>, as it does for the tiles.
 """
-import json
 import random
-import sys
-from pathlib import Path
 
 import star
+from panel import save, stored
 
 H = 84
 SCALE = 0.3
-OUT = Path(sys.argv[1])
 
-PROFILE = json.loads((Path(__file__).parent / "belt_profile.json").read_text(encoding="utf-8"))
+PROFILE = stored("belt_profile.json")
 LO, HI, STEP = PROFILE["au"]
 EARTH, MARS = 1.0, 1.524        # semimajor axes, au
 SMOOTH = 2                      # bins either side when reading the bright share
@@ -138,6 +135,9 @@ def render(w, seed):
     return "\n".join(out) + "\n"
 
 
-for name, w in (("footer.svg", 1200), ("footer-compact.svg", 600)):
-    (OUT / name).write_text(render(w, 7), encoding="utf-8", newline="\n")
-    print(name)
+def files():
+    return {"footer.svg": render(1200, 7), "footer-compact.svg": render(600, 7)}
+
+
+if __name__ == "__main__":
+    save(files())

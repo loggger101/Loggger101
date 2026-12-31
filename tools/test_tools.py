@@ -6,9 +6,12 @@ should give. Offline; CI runs it on every push (.github/workflows/check.yml).
 
     python tools/test_tools.py
 """
+import contextlib
 import datetime as dt
 import importlib.util
+import io
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -403,6 +406,31 @@ eq("one-word error", bd.problem_with("release-x", badge("release: inaccessible")
 eq("not SVG", bd.problem_with("python", "<html></html>") is None, False)
 eq("not XML", bd.problem_with("python", "Bad Gateway") is None, False)
 
+# shields' servers keep a bad answer for five minutes under the address it was asked for, so a
+# bad badge is asked for again under another address; one that stays bad still stops the refresh.
+def shields(*answers):
+    """A fetch that gives each of answers in turn, then the last again, noting each address."""
+    asked = []
+
+    def fetch(url):
+        asked.append(url)
+        answer = answers[min(len(asked), len(answers)) - 1]
+        if isinstance(answer, Exception):
+            raise answer
+        return answer
+    return fetch, asked
+
+
+good, bad, waited = badge("release: v2.6.7"), badge("release: invalid"), []
+for name, answers, want_asked in (("a good badge is asked for once", (good,), 1),
+                                  ("a bad answer is asked again", (bad, good), 2),
+                                  ("so is no answer", (TimeoutError("timed out"), good), 2)):
+    fetch, asked = shields(*answers)
+    eq(name, (bd.drawn_badge("release-x", "https://s/x?a=1", fetch, waited.append) == good, len(asked), len(set(asked))),
+       (True, want_asked, want_asked))
+eq("each after a wait", len(waited), 2)
+stops("a badge that stays bad", bd.drawn_badge, "release-x", "https://s/x?a=1", shields(bad)[0], waited.append)
+
 # Heading anchors (check.py), checked against the anchors GitHub gave the live profile.
 ck = load("check")
 eq("icon heading", ck.anchor('<picture><img src="docs/icons/x.svg" alt=""></picture> Space economics'), "-space-economics")
@@ -455,6 +483,47 @@ ck.problems.clear()
 ck.check_belt_pinned(None, binned="asteroid_catalog_data-2026-09-29c")
 eq("an unknown pin flagged", ["refresh_counts.py" in p for p in ck.problems], [True])
 ck.problems.clear()
+
+# The one list of the profile's scripts (refresh.py): every generator is on it, so a new chart
+# can't be drawn by hand once and then left out of the weekly refresh, or out of check.py.
+rp = load("refresh")
+SCRIPTS = {p.stem: p.read_text(encoding="utf-8") for p in TOOLS.glob("*.py")}
+defining = lambda name: {stem for stem, code in SCRIPTS.items() if re.search(rf"(?m)^def {name}\(", code)}
+eq("every generator is on the list", sorted(defining("files") ^ {d.script for d in rp.DRAWINGS}), [])
+eq("every chart with words has the script that writes them",
+   sorted(defining("update_readme") - {"loc", "refresh_counts"} ^ {d.script for d in rp.DRAWINGS if d.words}), [])
+eq("those scripts exist", sorted({d.words for d in rp.DRAWINGS if d.words} - set(SCRIPTS)), [])
+eq("every fetch exists", sorted({f.script for f in rp.FETCHES} - set(SCRIPTS)), [])
+eq("the weekly workflow runs it", "python tools/refresh.py --public-only" in
+   (TOOLS.parent / ".github/workflows/refresh-counts.yml").read_text(encoding="utf-8"), True)
+
+# What a run does: fetch, then draw; the private repos only when asked; nothing online to redraw.
+whole, public, redraw = rp.steps(), rp.steps(public_only=True), rp.steps(draw_only=True)
+names = [s.script for s in whole]
+eq("every fetch comes before any drawing", max(names.index(f.script) for f in rp.FETCHES) < min(names.index(s.script) for s in redraw), True)
+eq("a full run reads the private repos", [s.script for s in whole if "--public-only" in s.args], [])
+eq("a public one skips them", [s.script for s in public if "--public-only" in s.args], ["loc", "refresh_activity"])
+eq("a redraw fetches nothing", {s.script for s in redraw} & {f.script for f in rp.FETCHES}, set())
+eq("only the outside services may fail", [s.script for s in whole if s.optional], ["refresh_flybys", "badges"])
+
+# An outside service that is down is reported and passed over; anything else that fails stops the run.
+ran = []
+
+
+def failing(*scripts):
+    ran.clear()
+    return lambda step: ran.append(step.script) or int(step.script in scripts)
+
+
+def quietly(todo, call):
+    with contextlib.redirect_stdout(io.StringIO()):
+        return rp.run(todo, call)
+
+
+eq("a run with nothing wrong", quietly(whole, failing()), [])
+eq("JPL down: the rest still runs", (quietly(whole, failing("refresh_flybys")), ran), (["refresh_flybys"], names))
+stops("a source repo that can't be read", quietly, whole, failing("refresh_counts"))
+eq("and nothing is drawn after it", ran, ["refresh_counts"])
 
 # Quoted figures (check.py FACTS): the README holds each phrase; a source that drops its
 # figure, or can't be read, is reported.

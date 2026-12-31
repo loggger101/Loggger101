@@ -18,19 +18,15 @@ a row at a time; with reduced motion they are drawn finished.
 descriptions and uses larger text, for phones; the README swaps it in with <picture>.
 """
 import html
-import json
 import math
 import re
 import sys
-from pathlib import Path
 
 import panel
+from panel import DIM, FONT, GOLD, LABEL, RULE, SMALL, TEXT, save, stored
 
-FONT = "'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif"
-TEXT, DIM, GOLD, LABEL = "#dbe3f5", "#7d8fb3", "#e8c27a", "#b9c6e4"
-SMALL = panel.SMALL
 
-PROFILE = json.loads((Path(__file__).parent / "catalog_profile.json").read_text(encoding="utf-8"))
+PROFILE = stored("catalog_profile.json")
 RELEASE, ROWS = PROFILE["release"], PROFILE["rows"]
 # Each property's name on the chart, and on phones.
 NAMES = {
@@ -112,7 +108,7 @@ def render(w, seed, pad, big, size, row_gap, name_w, count_w, full):
     # The scale, with faint guides up through the rows, and the whole catalog dashed.
     for v, label in TICKS.items():
         x = at(v)
-        parts.append(f'<line x1="{x:.1f}" y1="{upper:.1f}" x2="{x:.1f}" y2="{bottom:.1f}" stroke="#2a3b63" '
+        parts.append(f'<line x1="{x:.1f}" y1="{upper:.1f}" x2="{x:.1f}" y2="{bottom:.1f}" stroke="{RULE}" '
                      f'stroke-width="1" stroke-dasharray="2 5"/>')
         parts.append(f'<text x="{x:.1f}" y="{bottom + size * 1.3:.1f}" text-anchor="middle" font-size="{small:.1f}" '
                      f'fill="{DIM}">{label}</text>')
@@ -175,13 +171,5 @@ def files():
     }
 
 
-def main():
-    out = Path(sys.argv[1])
-    out.mkdir(parents=True, exist_ok=True)
-    for file, svg in files().items():
-        (out / file).write_text(svg, encoding="utf-8", newline="\n")
-        print(file)
-
-
 if __name__ == "__main__":
-    main()
+    save(files())

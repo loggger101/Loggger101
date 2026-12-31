@@ -1,11 +1,11 @@
-# Fails a push or pull request that leaves the profile inconsistent (a generated image that
-# no longer matches its generator, a missing or unused docs/ file, README numbers that
-# disagree with tools/counts.json, a section link to no heading, or an OneDrive conflict
-# copy; see tools/check.py) or that breaks a test (test_loc.py, test_tools.py).
+# Fails a pull request, or a push to main, that leaves the profile inconsistent (a drawing
+# that no longer matches its generator, a number that disagrees with tools/counts.json, a
+# section link to no heading; tools/check.py lists them all) or that breaks a test.
 name: Check
 
 on:
   push:
+    branches: [main]      # a branch is checked by its pull request, so not twice
   pull_request:
 
 permissions:

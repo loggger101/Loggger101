@@ -22,6 +22,7 @@ from pathlib import Path
 import pyarrow.compute as pc
 import pyarrow.parquet as pq
 
+from refresh import write_words
 from safe_write import all_or_nothing, write
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -82,8 +83,7 @@ def main():
     readme_path = ROOT / "README.md"
     with all_or_nothing(OUT, readme_path):
         write(OUT, json.dumps({"release": release, "rows": table.num_rows, "properties": props}, indent=1) + "\n")
-        import coverage     # reads the counts just written
-        write(readme_path, coverage.update_readme(readme_path.read_text(encoding="utf-8")))
+        write(readme_path, write_words(readme_path.read_text(encoding="utf-8"), "catalog_profile"))
     print(f"{OUT.name}: {release}, {table.num_rows:,} rows; "
           + ", ".join(f"{k} {p['measured']:,}" for k, p in props.items()))
 

@@ -1,4 +1,5 @@
-"""Build the gallery cards for the profile README (docs/gallery/*.webp).
+"""Build the gallery cards for the profile README (docs/gallery/*.webp), and the figure grids
+under its sections (docs/figures/*.webp, listed in FIGURES).
 
 Each card is a project image inset in the stat tiles' dark starfield frame, with the
 repo name and a caption under it. `<name>.webp` is for desktop widths, where two cards
@@ -11,7 +12,11 @@ screens, and saved as WebP so the rounded corners can be transparent in both Git
 themes. Images come from the local clones beside this repo (GH); needs Pillow and numpy.
 
 The cards in MOTION also come animated, from the project's demo video (needs ffmpeg) or
-from the project itself running (sim_clip.py).
+from the project itself running (sim_clip.py, which needs pygame). The README gives those
+to everyone but people who ask for reduced motion, who get the still card.
+
+    python tools/gallery.py docs/gallery                    # all of them: about twelve minutes
+    python tools/gallery.py docs/gallery mars sim-launch    # only these cards and figures
 """
 import random
 import subprocess

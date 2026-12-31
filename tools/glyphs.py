@@ -1,8 +1,8 @@
 """The line-art glyphs and colours the link buttons (links.py) and section icons (icons.py)
 share. Each glyph is drawn in an 18 x 18 box at the origin."""
+from panel import BLUE, FONT
 
-FONT = "'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif"
-BLUE, TEXT, NAVY = "#5ba3dc", "#dbe3f5", "#0b1020"
+NAVY = "#0b1020"
 TILE, EDGE = "#13213f", "#2f4a7a"     # a button's or icon tile's fill and border
 
 # Icons are drawn in an 18 x 18 box at the origin.

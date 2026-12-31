@@ -18,18 +18,14 @@ loads, each U-Net dot slides out from the SVM's; with reduced motion it is drawn
 the long legend and uses larger text, for phones; the README swaps it in with <picture>.
 """
 import html
-import json
 import re
 import sys
-from pathlib import Path
 
 import panel
+from panel import BLUE, DIM, FONT, GOLD, LABEL, RULE, SMALL, SURFACE, TEXT, save, stored
 
-FONT = "'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif"
-BLUE, TEXT, DIM, GOLD, NAME = "#5ba3dc", "#dbe3f5", "#7d8fb3", "#e8c27a", "#b9c6e4"
-SMALL = panel.SMALL
 
-MARS = json.loads((Path(__file__).parent / "counts.json").read_text(encoding="utf-8"))["mars"]
+MARS = stored()["mars"]
 UNET, SVM = MARS["models"]["unet"], MARS["models"]["svm"]
 # The U-Net's best landform first.
 ROWS = sorted(MARS["classes"], key=lambda c: (-c["unet"], c["name"]))
@@ -124,7 +120,7 @@ def render(w, seed, pad, big, size, row_gap, name_w, track_w, full):
     upper = top - row_gap * 0.5
     for v in (0, 25, 50, 75, 100):
         x = at(v / 100)
-        parts.append(f'<line x1="{x:.1f}" y1="{upper:.1f}" x2="{x:.1f}" y2="{bottom:.1f}" stroke="#2a3b63" '
+        parts.append(f'<line x1="{x:.1f}" y1="{upper:.1f}" x2="{x:.1f}" y2="{bottom:.1f}" stroke="{RULE}" '
                      f'stroke-width="1" stroke-dasharray="2 5"/>')
         parts.append(f'<line x1="{x:.1f}" y1="{bottom:.1f}" x2="{x:.1f}" y2="{bottom + 6:.1f}" stroke="{DIM}" stroke-width="1.2"/>')
         parts.append(f'<text x="{x:.1f}" y="{bottom + 6 + size * 1.1:.1f}" text-anchor="middle" font-size="{small:.1f}" '
@@ -135,15 +131,15 @@ def render(w, seed, pad, big, size, row_gap, name_w, track_w, full):
         y = top + k * row_gap
         xu, xs = at(c["unet"]), at(c["svm"])
         delay = f"animation-delay:{0.2 + 0.1 * k:.2f}s"
-        parts.append(f'<text x="{pad}" y="{y + size * 0.35:.1f}" font-size="{size}" fill="{NAME}">{html.escape(name(c))}</text>')
-        parts.append(f'<line x1="{at(0):.1f}" y1="{y:.1f}" x2="{at(1):.1f}" y2="{y:.1f}" stroke="#2a3b63" stroke-width="1"/>')
+        parts.append(f'<text x="{pad}" y="{y + size * 0.35:.1f}" font-size="{size}" fill="{LABEL}">{html.escape(name(c))}</text>')
+        parts.append(f'<line x1="{at(0):.1f}" y1="{y:.1f}" x2="{at(1):.1f}" y2="{y:.1f}" stroke="{RULE}" stroke-width="1"/>')
         # The gap between the two maps, then the SVM's ring, then the U-Net's dot over it,
         # so a landform both score the same on still shows both.
         parts.append(f'<line class="fade" style="{delay}" x1="{min(xu, xs):.1f}" y1="{y:.1f}" x2="{max(xu, xs):.1f}" '
                      f'y2="{y:.1f}" stroke="{BLUE}" stroke-opacity="0.45" stroke-width="{size * 0.3:.1f}" stroke-linecap="round"/>')
-        parts.append(f'<circle cx="{xs:.1f}" cy="{y:.1f}" r="{ring:.1f}" fill="#0f1e3d" stroke="{GOLD}" stroke-width="2.2"/>')
+        parts.append(f'<circle cx="{xs:.1f}" cy="{y:.1f}" r="{ring:.1f}" fill="{SURFACE}" stroke="{GOLD}" stroke-width="2.2"/>')
         parts.append(f'<circle class="slide" style="--from:{xs - xu:.1f}px;{delay}" cx="{xu:.1f}" cy="{y:.1f}" '
-                     f'r="{dot:.1f}" fill="{BLUE}" stroke="#0f1e3d" stroke-width="2"/>')
+                     f'r="{dot:.1f}" fill="{BLUE}" stroke="{SURFACE}" stroke-width="2"/>')
         values = [(score(c["unet"]), TEXT), (score(c["svm"]), DIM)] + ([(pct(c["share"]), DIM)] if full else [])
         for x, (v, fill) in zip(cols, values):
             parts.append(f'<text x="{x:.1f}" y="{y + size * 0.35:.1f}" text-anchor="end" font-size="{size}" '
@@ -180,13 +176,5 @@ def files():
     }
 
 
-def main():
-    out = Path(sys.argv[1])
-    out.mkdir(parents=True, exist_ok=True)
-    for file, svg in files().items():
-        (out / file).write_text(svg, encoding="utf-8", newline="\n")
-        print(file)
-
-
 if __name__ == "__main__":
-    main()
+    save(files())

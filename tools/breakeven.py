@@ -17,19 +17,15 @@ drawn finished.
 larger text, for phones; the README swaps it in with <picture>.
 """
 import html
-import json
 import math
 import re
 import sys
-from pathlib import Path
 
 import panel
+from panel import BLUE, DIM, FONT, GOLD, GREEN, LABEL, RULE, SMALL, SURFACE, TEXT, listed, save, stored
 
-FONT = "'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif"
-BLUE, TEXT, DIM, GOLD, GREEN = "#5ba3dc", "#dbe3f5", "#7d8fb3", "#e8c27a", "#5fbf8f"
-SMALL = panel.SMALL
 
-ROWS = json.loads((Path(__file__).parent / "counts.json").read_text(encoding="utf-8"))["economics"]
+ROWS = stored()["economics"]
 NAMES = {"mars_surface": "Mars surface", "lunar_surface": "Lunar surface", "mars_orbit": "Mars orbit",
          "cislunar": "Cislunar", "geo": "GEO", "gto": "GTO", "leo": "LEO", "earth_surface": "Earth surface"}
 # Where each delivers to, as a sentence says it.
@@ -61,10 +57,6 @@ def ratio(x):
 def paying(rows):
     """The places whose best mission earns more than it costs, best first."""
     return [place(r["dest"]) for r in sorted(rows, key=lambda r: r["best"]) if r["best"] < 1]
-
-
-def listed(words):
-    return words[0] if len(words) == 1 else f"{', '.join(words[:-1])} and {words[-1]}"
 
 
 def verdict(rows):
@@ -138,23 +130,23 @@ def render(w, seed, pad, big, size, row_gap, name_w, track_w, with_winners):
         y = top + k * row_gap
         xb, xm = at(r["best"]), at(r["median"])
         delay = f"animation-delay:{0.2 + 0.1 * k:.2f}s"
-        parts.append(f'<text x="{pad}" y="{y + size * 0.35:.1f}" font-size="{size}" fill="#b9c6e4">{name(r["dest"])}</text>')
-        parts.append(f'<line x1="{at(LO):.1f}" y1="{y:.1f}" x2="{at(HI):.1f}" y2="{y:.1f}" stroke="#2a3b63" stroke-width="1"/>')
+        parts.append(f'<text x="{pad}" y="{y + size * 0.35:.1f}" font-size="{size}" fill="{LABEL}">{name(r["dest"])}</text>')
+        parts.append(f'<line x1="{at(LO):.1f}" y1="{y:.1f}" x2="{at(HI):.1f}" y2="{y:.1f}" stroke="{RULE}" stroke-width="1"/>')
         parts.append(f'<line class="fade" x1="{xb:.1f}" y1="{y:.1f}" x2="{xm:.1f}" y2="{y:.1f}" stroke="{BLUE}" '
                      f'stroke-opacity="0.45" stroke-width="{size * 0.25:.1f}" stroke-linecap="round" style="{delay}"/>')
-        parts.append(f'<circle cx="{xm:.1f}" cy="{y:.1f}" r="{size * 0.3:.1f}" fill="#0f1e3d" stroke="{DIM}" stroke-width="2"/>')
+        parts.append(f'<circle cx="{xm:.1f}" cy="{y:.1f}" r="{size * 0.3:.1f}" fill="{SURFACE}" stroke="{DIM}" stroke-width="2"/>')
         parts.append(f'<circle class="slide" cx="{xb:.1f}" cy="{y:.1f}" r="{size * 0.36:.1f}" fill="{BLUE}" '
                      f'style="--from:{xm - xb:.1f}px;{delay}"/>')
         parts.append(f'<text x="{x0 + track_w + size * 4.2:.1f}" y="{y + size * 0.35:.1f}" text-anchor="end" font-size="{size}" '
                      f'fill="{TEXT}">{ratio(r["best"])}</text>')
         if with_winners:
             parts.append(f'<text x="{x0 + track_w + size * 5:.1f}" y="{y + size * 0.35:.1f}" font-size="{size * 0.9:.1f}" '
-                         f'fill="#b9c6e4">{html.escape(r["winner"])}</text>')
+                         f'fill="{LABEL}">{html.escape(r["winner"])}</text>')
     # What the two dots are.
     ly = bottom + 6 + size * 2.7
     parts.append(f'<circle cx="{pad + size * 0.4:.1f}" cy="{ly - size * 0.3:.1f}" r="{size * 0.36:.1f}" fill="{BLUE}"/>')
     parts.append(f'<text x="{pad + size * 1.2:.1f}" y="{ly:.1f}" font-size="{size * SMALL:.1f}" fill="{DIM}">best mission</text>')
-    parts.append(f'<circle cx="{pad + size * 8.9:.1f}" cy="{ly - size * 0.3:.1f}" r="{size * 0.3:.1f}" fill="#0f1e3d" stroke="{DIM}" stroke-width="2"/>')
+    parts.append(f'<circle cx="{pad + size * 8.9:.1f}" cy="{ly - size * 0.3:.1f}" r="{size * 0.3:.1f}" fill="{SURFACE}" stroke="{DIM}" stroke-width="2"/>')
     parts.append(f'<text x="{pad + size * 9.7:.1f}" y="{ly:.1f}" font-size="{size * SMALL:.1f}" fill="{DIM}">median asteroid</text>')
     parts.append(f'<rect x="{pad + size * 18.2:.1f}" y="{ly - size * 0.75:.1f}" width="{size * 0.9:.1f}" height="{size * 0.9:.1f}" '
                  f'fill="{GREEN}" fill-opacity="0.25" stroke="{GREEN}" stroke-opacity="0.5"/>')
@@ -183,13 +175,5 @@ def files():
     }
 
 
-def main():
-    out = Path(sys.argv[1])
-    out.mkdir(parents=True, exist_ok=True)
-    for file, svg in files().items():
-        (out / file).write_text(svg, encoding="utf-8", newline="\n")
-        print(file)
-
-
 if __name__ == "__main__":
-    main()
+    save(files())
