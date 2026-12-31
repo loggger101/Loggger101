@@ -1,13 +1,10 @@
-# Keeps the research-sources and agent-skills tiles, each repo's lines of code, the
-# break-even, crossover, landform, sources, surveys, value and launch charts and the activity and languages panels in step with their repos, and the
-# flyby chart with NASA/JPL's close approaches for the week ahead, and the badges with shields.io's
-# drawing of each repo's latest release. The private repos' counts are
-# refreshed by running loc.py and refresh_activity.py locally. The activity panel runs to
-# the week of the run, so a run commits every week; it commits only if tools/check.py
-# passes on the result
-# (a push made with the workflow's token doesn't trigger check.yml, so it runs here).
-# A separate job checks every README link, and that last week's refresh happened, so a dead
-# link or a missed refresh fails the run without holding back the counts.
+# Every Monday, fetches the numbers the profile shows from their repos (and the week's
+# asteroids from NASA/JPL, and the badges from shields.io), redraws it, and commits what
+# changed if tools/check.py passes. tools/refresh.py holds the list of what runs. The two
+# private repos keep their stored counts here; run refresh.py locally to update those.
+#
+# A second job checks what the first can't fix: a dead link, data gone stale, or a figure
+# its own repo no longer states. It fails the run without holding back the counts.
 name: Refresh counts
 
 on:
@@ -36,35 +33,15 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.14"
-      - run: python tools/refresh_counts.py
+      # JPL and shields.io are outside our hands: if one is down, refresh.py warns, keeps last
+      # week's data and refreshes everything else.
+      - run: python tools/refresh.py --public-only
         env:
           GITHUB_TOKEN: ${{ github.token }}   # for spacevalue's release list, which GitHub's API rate-limits
-      - run: python tools/tiles.py docs/stats
-      - run: python tools/pipeline.py docs
-      - run: python tools/breakeven.py docs
-      - run: python tools/crossover.py docs
-      - run: python tools/landforms.py docs
-      - run: python tools/sources.py docs
-      - run: python tools/surveys.py docs
-      - run: python tools/value.py docs
-      - run: python tools/launch.py docs
-      - run: python tools/loc.py --public-only
-      - run: python tools/refresh_activity.py --public-only
-      - run: python tools/sparks.py docs/sparks
-      # JPL's API is outside our hands; if it's down, keep last week's flybys (the chart
-      # prints its dates) and refresh everything else.
-      - run: python tools/refresh_flybys.py
-        continue-on-error: true
-      - run: python tools/flybys.py docs
-      # shields.io is outside our hands too; if it's down, keep last week's badges.
-      - run: python tools/badges.py docs/badges
-        continue-on-error: true
-      - run: python tools/activity.py docs
-      - run: python tools/languages.py docs
+      # A push made with the workflow's token doesn't trigger check.yml, so it runs here.
       - run: python tools/check.py
-      # Commits only what a refresh is meant to change (the README, the drawings in docs/
-      # and counts.json, new files there included) and fails if anything else changed, so a
-      # script that wrote somewhere it shouldn't can't reach the profile.
+      # Commits only what a refresh is meant to change (new files there included) and fails if
+      # anything else did, so a script that wrote somewhere it shouldn't can't reach the profile.
       - name: Commit if anything changed
         run: |
           git add README.md docs tools/counts.json
@@ -91,8 +68,4 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.14"
-      # Also fails if the data the refresh keeps current is more than a week old, which is
-      # how a step allowed to fail (the flybys, the badges) can't fail every week unnoticed, or if a
-      # figure the profile quotes is gone from its repo's README, or an arrow in the repo diagram
-      # no longer holds.
       - run: python tools/check.py --links --fresh --facts

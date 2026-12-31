@@ -31,17 +31,13 @@ tools/counts.json, which also writes this picture's alt text into the README.
 
     python tools/pipeline.py docs
 """
-import json
 import re
-import sys
-from pathlib import Path
 
 import panel
+from panel import BLUE, DIM, FONT, GOLD, LABEL, TEXT, save, stored
 from refresh_counts import millions
 
-COUNTS = json.loads((Path(__file__).parent / "counts.json").read_text(encoding="utf-8"))
-FONT = "'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif"
-BLUE, TEXT, SOFT, DIM, GOLD = "#5ba3dc", "#dbe3f5", "#b9c6e4", "#7d8fb3", "#e8c27a"
+COUNTS = stored()
 # What the best mission the pipeline has found spends to earn $1, over all the places it can deliver to.
 BEST = min(COUNTS["economics"], key=lambda r: r["best"])["best"]
 
@@ -193,7 +189,7 @@ def texts(key, box, title_size, line_size):
     gap = line_size * 1.3
     top = y + (h - title_size - len(lines) * gap) / 2 + title_size * 0.85
     return ([(x + PAD, top, title_size, 700, BLUE if kind == "repo" else TEXT, title)] +
-            [(x + PAD, top + 4 + gap * (k + 1), line_size, 400, SOFT, line) for k, line in enumerate(lines)])
+            [(x + PAD, top + 4 + gap * (k + 1), line_size, 400, LABEL, line) for k, line in enumerate(lines)])
 
 
 MARK = 9        # the radius of samebytes' mark
@@ -228,7 +224,7 @@ KEYS = ("feeds data or code to", "is cited by", "a result, not a repo", "runs sa
 
 def legend(at, size):
     """What the arrows, the dashed frame and the mark mean, each at its place in at."""
-    parts = [f'<g font-size="{size}" fill="{SOFT}">']
+    parts = [f'<g font-size="{size}" fill="{LABEL}">']
     for k, ((x, y), words) in enumerate(zip(at, KEYS)):
         mid = y - size * 0.35
         parts.append((f'<path d="M{x} {mid:.1f} h36" stroke="{BLUE}" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>',
@@ -391,13 +387,5 @@ def update_readme(readme):
     return panel.write_alt(readme, "pipeline.svg", ALT)
 
 
-def main():
-    folder = Path(sys.argv[1])
-    folder.mkdir(parents=True, exist_ok=True)
-    for name, svg in files().items():
-        (folder / name).write_text(svg, encoding="utf-8", newline="\n")
-        print(name)
-
-
 if __name__ == "__main__":
-    main()
+    save(files())

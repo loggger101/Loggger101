@@ -19,27 +19,22 @@ corrected midpoint and the snow line; the sources' four tiers of authority, colo
 the sources chart; and one segment for each category of skills. Phones get no strip: at
 about 70px a tile has no room for one.
 """
-import json
 import random
-import sys
-from pathlib import Path
 
 import panel
+from panel import BLUE, DIM, FONT, GOLD, RULE, TEXT, save, stored
 from refresh_counts import millions
 
-OUT = Path(sys.argv[1])
-OUT.mkdir(parents=True, exist_ok=True)
 W, H = 270, 120
-FONT = "'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif"
 # Advance widths in Segoe UI Bold, in ems (measured with Pillow; its digits are all one width).
 ADVANCE = {**dict.fromkeys("0123456789", 0.575), ",": 0.271, ".": 0.271, "M": 0.957}
 ROLL = 1.8              # seconds a digit column spins
 
 # The numbers are in counts.json, which refresh_counts.py keeps current: the belt's from the
 # paper's results, the catalog's size from its latest release, and the two that grow.
-COUNTS = json.loads((Path(__file__).parent / "counts.json").read_text(encoding="utf-8"))
+COUNTS = stored()
 
-PROFILE = json.loads((Path(__file__).parent / "belt_profile.json").read_text(encoding="utf-8"))
+PROFILE = stored("belt_profile.json")
 
 # name: (number, label, short label for the compact tile, repo)
 TILES = {
@@ -72,7 +67,7 @@ def frame(i, label, body):
         for _ in range(3)
     )
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="{label}">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1020"/><stop offset="0.6" stop-color="#0f1e3d"/><stop offset="1" stop-color="#112650"/></linearGradient></defs>
+<defs>{panel.GRADIENT}</defs>
 <style>
   .tw {{ animation: tw 4s ease-in-out infinite; }}
   @keyframes tw {{ 0%, 100% {{ opacity: 0.15; }} 50% {{ opacity: 1; }} }}
@@ -82,7 +77,7 @@ def frame(i, label, body):
   {panel.GROW[1]}
   @media (prefers-reduced-motion: reduce) {{ .tw, .roll, .grow {{ animation: none; }} }}
 </style>
-<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="10" fill="url(#g)" stroke="#2a3b63"/>
+<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="10" fill="url(#g)" stroke="{RULE}"/>
 {stars}
 {twinkles}
 """
@@ -97,7 +92,7 @@ def odometer(num, x, y, size, centred=False):
     pitch = size * 1.3
     window = f'<clipPath id="window"><rect x="{left - 2:.1f}" y="{y - size * 0.95:.1f}" width="{width + 4:.1f}" height="{size * 1.2:.1f}"/></clipPath>'
     # text-anchor="start": each character sits at its own x, whatever the tile's anchor.
-    out = [window, f'<g clip-path="url(#window)" text-anchor="start" font-weight="700" fill="#5ba3dc" font-size="{size}">']
+    out = [window, f'<g clip-path="url(#window)" text-anchor="start" font-weight="700" fill="{BLUE}" font-size="{size}">']
     at, k = left, 0
     for c in num:
         if c.isdigit():
@@ -119,10 +114,9 @@ def odometer(num, x, y, size, centred=False):
 
 # The data strip under the label on desktop tiles.
 SX, SY, SW, SH = 20, 103, W - 40, 5
-BLUE, DIM, TRACK = "#5ba3dc", "#7d8fb3", "#1b2a4f"
+TRACK = "#1b2a4f"
 # sources.py's tier colours, T1 to T3; T4 (grey sources) is hollow, as there.
 TIER_FILL = ("#d2e9fb", "#6aaee6", "#3474b8", None)
-GOLD = "#e8c27a"            # crossover.py's S-type gold; its C-type blue is BLUE
 BELT_AU = (1.6, 3.6)        # the span of the paper's strip, au
 
 
@@ -197,22 +191,27 @@ def strip(name):
                       '<g class="grow" style="animation-delay:0.3s">', *STRIPS[name](), "</g>"])
 
 
-for i, (name, (num, label, short, repo)) in enumerate(TILES.items()):
-    body = f"""<g font-family="{FONT}">
+def files():
+    out = {}
+    for i, (name, (num, label, short, repo)) in enumerate(TILES.items()):
+        body = f"""<g font-family="{FONT}">
 {odometer(num, 20, 58, 44)}
-<text x="20" y="90" font-size="20" fill="#dbe3f5">{label}</text>
+<text x="20" y="90" font-size="20" fill="{TEXT}">{label}</text>
 </g>
 {strip(name)}
 </svg>
 """
-    full = frame(i, f"{num} {label}, {repo}", body) + body
-    body = f"""<g font-family="{FONT}" text-anchor="middle">
+        full = frame(i, f"{num} {label}, {repo}", body) + body
+        body = f"""<g font-family="{FONT}" text-anchor="middle">
 {odometer(num, W / 2, 66, 62, centred=True)}
-<text x="{W / 2}" y="107" font-size="34" fill="#dbe3f5">{short}</text>
+<text x="{W / 2}" y="107" font-size="34" fill="{TEXT}">{short}</text>
 </g>
 </svg>
 """
-    compact = frame(i, f"{num} {short}", body) + body
-    (OUT / f"{name}.svg").write_text(full, encoding="utf-8", newline="\n")
-    (OUT / f"{name}-compact.svg").write_text(compact, encoding="utf-8", newline="\n")
-    print(name)
+        compact = frame(i, f"{num} {short}", body) + body
+        out |= {f"{name}.svg": full, f"{name}-compact.svg": compact}
+    return out
+
+
+if __name__ == "__main__":
+    save(files())

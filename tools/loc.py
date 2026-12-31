@@ -33,9 +33,9 @@ Identical files count once.
 
 Writes tools/counts.json ("loc", "lines", and "languages": each repo's lines of code split
 by language, which languages.py draws) and the "N lines of code" and "N total lines" lines
-under each repo's name in the README, and the languages panel's alt text. The private repos (aspirecures,
-SistersHopeFoundation) need your own GitHub login to clone; with --public-only, which the
-weekly workflow uses, they keep the counts already in counts.json.
+under each repo's name in the README, and the languages panel's alt text. The private repos
+(aspirecures, SistersHopeFoundation) need your own GitHub login to clone; with --public-only,
+which the weekly workflow uses, they keep the counts already in counts.json.
 
     python tools/loc.py                 # every repo
     python tools/loc.py --public-only   # skip the private ones
@@ -51,6 +51,7 @@ import tokenize
 from fnmatch import fnmatch
 from pathlib import Path, PurePosixPath
 
+from refresh import write_words
 from safe_write import all_or_nothing, write
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -497,8 +498,7 @@ def main():
     data["languages"] = {name: languages[name] for name in REPOS}
     with all_or_nothing(COUNTS, readme_path):
         write(COUNTS, json.dumps(data, indent=2) + "\n")
-        import languages as panel     # reads the counts just written
-        write(readme_path, panel.update_readme(readme))
+        write(readme_path, write_words(readme, "loc"))
 
 
 if __name__ == "__main__":

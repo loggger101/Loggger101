@@ -9,14 +9,12 @@ with <picture>, as it does for the panels.
     python tools/banner.py docs
 """
 import random
-import sys
-from pathlib import Path
 
 import panel
 import star
+from panel import FONT, save
 
 H = 300
-FONT = "'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif"
 ALT = "Logan M Edwards, Astronomy and Astrophysics, Planetary Science"
 
 # A shooting star crosses the empty top right, clear of the name and the star, once per
@@ -109,25 +107,24 @@ def render(w, glow_x, system, lines, meteor):
     return panel.keep_clear("\n".join(out) + "\n", bright=10)
 
 
-FILES = {
-    # The star and its orbit at the banner's own layout (star.CX, star.CY), the name beside it.
-    "banner.svg": render(1200, 0.3, star.system(with_belt=True), [
-        (360, 138, 62, True, "#ffffff", "Logan M Edwards"),
-        (362, 186, 26, False, "#aab6d3", "Astronomy &amp; Astrophysics  •  Planetary Science"),
-        (362, 228, 20, False, "#93a0c4", "Florida Tech  •  loganmedwardsastrophy.com"),
-    ], meteor=True),
-    # Phones: the system at 0.6 scale on the left, and under the name each line its own.
-    "banner-compact.svg": render(680, 0.15, star.nested(108, 150, 0.6, with_belt=True), [
-        (214, 104, 50, True, "#ffffff", "Logan M Edwards"),
-        (216, 152, 28, False, "#aab6d3", "Astronomy &amp; Astrophysics"),
-        (216, 188, 28, False, "#aab6d3", "Planetary Science"),
-        (216, 236, 23, False, "#93a0c4", "Florida Tech"),
-        (216, 266, 23, False, "#93a0c4", "loganmedwardsastrophy.com"),
-    ], meteor=False),
-}
+def files():
+    return {
+        # The star and its orbit at the banner's own layout (star.CX, star.CY), the name beside it.
+        "banner.svg": render(1200, 0.3, star.system(with_belt=True), [
+            (360, 138, 62, True, "#ffffff", "Logan M Edwards"),
+            (362, 186, 26, False, "#aab6d3", "Astronomy &amp; Astrophysics  •  Planetary Science"),
+            (362, 228, 20, False, "#93a0c4", "Florida Tech  •  loganmedwardsastrophy.com"),
+        ], meteor=True),
+        # Phones: the system at 0.6 scale on the left, and under the name each line its own.
+        "banner-compact.svg": render(680, 0.15, star.nested(108, 150, 0.6, with_belt=True), [
+            (214, 104, 50, True, "#ffffff", "Logan M Edwards"),
+            (216, 152, 28, False, "#aab6d3", "Astronomy &amp; Astrophysics"),
+            (216, 188, 28, False, "#aab6d3", "Planetary Science"),
+            (216, 236, 23, False, "#93a0c4", "Florida Tech"),
+            (216, 266, 23, False, "#93a0c4", "loganmedwardsastrophy.com"),
+        ], meteor=False),
+    }
 
-out = Path(sys.argv[1])
-out.mkdir(parents=True, exist_ok=True)
-for name, svg in FILES.items():
-    (out / name).write_text(svg, encoding="utf-8", newline="\n")
-    print(name)
+
+if __name__ == "__main__":
+    save(files())

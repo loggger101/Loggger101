@@ -18,18 +18,14 @@ drawn finished.
 larger text, for phones; the README swaps it in with <picture>.
 """
 import html
-import json
 import re
 import sys
-from pathlib import Path
 
 import panel
+from panel import BLUE, DIM, FONT, GOLD, LABEL, SMALL, TEXT, save, stored
 
-FONT = "'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif"
-BLUE, TEXT, DIM, GOLD, LABEL = "#5ba3dc", "#dbe3f5", "#7d8fb3", "#e8c27a", "#b9c6e4"
-SMALL = panel.SMALL
 
-CATALOG = json.loads((Path(__file__).parent / "counts.json").read_text(encoding="utf-8"))["catalog"]
+CATALOG = stored()["catalog"]
 ROWS, RELEASE = CATALOG["rows"], CATALOG["release"]
 SOURCES = sorted(CATALOG["sources"], key=lambda s: (-s["bodies"], s["name"]))
 MEASURED = CATALOG["measured_diameters"]
@@ -163,13 +159,5 @@ def files():
     }
 
 
-def main():
-    out = Path(sys.argv[1])
-    out.mkdir(parents=True, exist_ok=True)
-    for file, svg in files().items():
-        (out / file).write_text(svg, encoding="utf-8", newline="\n")
-        print(file)
-
-
 if __name__ == "__main__":
-    main()
+    save(files())

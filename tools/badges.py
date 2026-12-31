@@ -7,10 +7,10 @@ each repo's latest version as of the last refresh. To add a badge, add it to BAD
 this and use docs/badges/<name>.svg in the README.
 
 Writes "badges" in tools/counts.json: the date it ran. Stops with an error, changing
-nothing, if a badge can't be read or a release badge came back with shields' error text
-(which it serves as an ordinary 200) in place of a version. The weekly workflow lets this
-step fail without holding back the other counts: last week's badges stay, and check.py
---fresh notices if that goes on.
+nothing, if after a few tries a badge still can't be read, or a release badge still has
+shields' error text (which it serves as an ordinary 200) in place of a version. refresh.py
+lets this step fail without holding back the other counts: last week's badges stay, and
+check.py --fresh notices if that goes on.
 
     python tools/badges.py docs/badges
 """
@@ -19,6 +19,7 @@ import datetime as dt
 import json
 import re
 import sys
+import time
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -119,17 +120,32 @@ def fetch(url):
         return r.read().decode("utf-8")
 
 
+# Seconds before asking again for a badge that came back bad or not at all.
+RETRY_WAITS = (2, 5, 15)
+
+
+def drawn_badge(name, url, fetch=fetch, wait=time.sleep):
+    """The badge at url, or an error if it stays bad. shields' servers keep whatever they
+    answered, one failed lookup included, for five minutes under the exact address, so each
+    new try is given an address of its own (cacheSeconds, a parameter shields documents, has
+    no effect on the drawing)."""
+    for attempt, delay in enumerate((*RETRY_WAITS, None)):
+        try:
+            svg = fetch(url if not attempt else f"{url}&cacheSeconds={300 + attempt}")
+            why = problem_with(name, svg)
+        except (OSError, ValueError) as e:
+            why = f"couldn't be read: {e}"
+        if why is None:
+            return svg
+        if delay is None:
+            sys.exit(f"shields.io's {name} badge {why}")
+        wait(delay)
+
+
 def main():
     out = Path(sys.argv[1])
     today = dt.datetime.now(dt.timezone.utc).date()
-    fetched = {}
-    for name, url in BADGES.items():
-        try:
-            fetched[name] = fetch(url)
-        except (OSError, ValueError) as e:
-            sys.exit(f"shields.io couldn't draw the {name} badge: {e}")
-        if why := problem_with(name, fetched[name]):
-            sys.exit(f"the {name} badge {why}")
+    fetched = {name: drawn_badge(name, url) for name, url in BADGES.items()}
     out.mkdir(parents=True, exist_ok=True)
     data = json.loads(COUNTS.read_text(encoding="utf-8"))
     data["badges"] = {"as_of": today.isoformat()}

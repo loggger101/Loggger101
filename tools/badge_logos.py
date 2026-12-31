@@ -4,11 +4,8 @@ Each logo is a white glyph on a 24x24 grid, written to docs/logos/<name>.svg. ba
 sends it to shields as a base64 data URI (shields' custom-logo form), because shields can't
 load an image from this repo. After changing a glyph, rerun this and then badges.py.
 """
-import sys
-from pathlib import Path
+from panel import save
 
-OUT = Path(sys.argv[1])
-OUT.mkdir(parents=True, exist_ok=True)
 
 # Ends of the ring's major axis (rx 11.2, tilted 22 degrees about the centre). Sweep flag 0
 # runs left to right under the planet, 1 over it.
@@ -32,6 +29,10 @@ M17.45 12.6a1.35 1.35 0 1 0 2.7 0a1.35 1.35 0 1 0-2.7 0Z"/>""",
     "matlab": """<path fill="#fff" d="M1.5 15.5 7.2 11l2.4 1.6L14.6 3.5c1.2 1.4 4.2 9 7.9 14.4-1.9-1.1-3.4-2.7-4.6-3.3-1.6 1.8-3.2 4.8-5.2 6.9-1.2-2.7-2.6-5.2-4.7-6.2Z"/>""",
 }
 
-for name, body in LOGOS.items():
-    svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">{body}</svg>'
-    (OUT / f"{name}.svg").write_text(svg + "\n", encoding="utf-8", newline="\n")
+def files():
+    return {f"{name}.svg": f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">{body}</svg>\n'
+            for name, body in LOGOS.items()}
+
+
+if __name__ == "__main__":
+    save(files())

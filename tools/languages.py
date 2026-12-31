@@ -10,18 +10,14 @@ stars twinkle; with reduced motion it is drawn finished and still.
 `languages.svg` is for desktop widths. `languages-compact.svg` drops the repo names and
 uses larger text, for phones; the README swaps it in with <picture>.
 """
-import json
-import sys
-from pathlib import Path
 
 from loc import README_NAMES
 import panel
+from panel import BLUE, DIM, FONT, LABEL, TEXT, save, stored
 
-FONT = "'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif"
-BLUE, TEXT, DIM = "#5ba3dc", "#dbe3f5", "#7d8fb3"
 ROWS = 6            # languages with a row of their own; the rest share one
 
-LANGUAGES = json.loads((Path(__file__).parent / "counts.json").read_text(encoding="utf-8"))["languages"]
+LANGUAGES = stored()["languages"]
 by_language = {}    # language: {repo: lines of code}
 for repo, langs in LANGUAGES.items():
     for lang, n in langs.items():
@@ -80,7 +76,7 @@ def render(w, seed, pad, big, size, row_gap, name_w, bar_w, num_w, with_repos):
     for k, (label, n, repos, langs) in enumerate(rows):
         y = top + k * row_gap
         shared = len(langs) > 1
-        parts.append(f'<text x="{pad}" y="{y:.1f}" font-size="{size}" fill="{DIM if shared else "#b9c6e4"}">{label}</text>')
+        parts.append(f'<text x="{pad}" y="{y:.1f}" font-size="{size}" fill="{DIM if shared else LABEL}">{label}</text>')
         parts.append(f'<rect x="{bar_x}" y="{y - size * 0.62:.1f}" width="{bar_w}" height="{size * 0.6:.1f}" rx="{size * 0.3:.1f}" fill="#13213f"/>')
         delay = f'style="animation-delay:{0.2 + 0.12 * k:.2f}s"'
         parts.append(f'<rect class="grow" x="{bar_x}" y="{y - size * 0.62:.1f}" width="{max(bar_w * n / most, size * 0.6):.1f}" '
@@ -90,7 +86,7 @@ def render(w, seed, pad, big, size, row_gap, name_w, bar_w, num_w, with_repos):
         parts.append(f'<text x="{num_x:.1f}" y="{y:.1f}" text-anchor="end" font-size="{size}" fill="{TEXT}">{n:,}</text>')
         parts.append(f'<text x="{num_x + size * 0.6:.1f}" y="{y:.1f}" font-size="{size}" fill="{DIM}">{pct(n)}</text>')
         if with_repos:
-            parts.append(f'<text x="{num_x + size * 4.6:.1f}" y="{y:.1f}" font-size="{size * 0.9:.1f}" fill="#b9c6e4">{where(repos, langs)}</text>')
+            parts.append(f'<text x="{num_x + size * 4.6:.1f}" y="{y:.1f}" font-size="{size * 0.9:.1f}" fill="{LABEL}">{where(repos, langs)}</text>')
         parts.append('</g>')
     parts.append("</g>\n</svg>\n")
     return panel.keep_clear("\n".join(parts))
@@ -110,13 +106,5 @@ def files():
     }
 
 
-def main():
-    out = Path(sys.argv[1])
-    out.mkdir(parents=True, exist_ok=True)
-    for name, svg in files().items():
-        (out / name).write_text(svg, encoding="utf-8", newline="\n")
-        print(name)
-
-
 if __name__ == "__main__":
-    main()
+    save(files())

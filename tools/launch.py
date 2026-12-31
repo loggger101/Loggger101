@@ -19,20 +19,15 @@ time; with reduced motion it is drawn finished.
 with larger text and counts the rest, for phones; the README swaps it in with <picture>.
 """
 import html
-import json
 import math
 import re
 import sys
-from pathlib import Path
 
 import panel
-from breakeven import listed
+from panel import BLUE, DIM, FONT, LABEL, SMALL, SURFACE, TEXT, listed, save, stored
 
-FONT = "'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif"
-BLUE, TEXT, DIM, LABEL, SURFACE = "#5ba3dc", "#dbe3f5", "#7d8fb3", "#b9c6e4", "#0f1e3d"
-SMALL = panel.SMALL
 # reusable: its colour and mark (gold against the value chart's blue, checked on the navy).
-KINDS = {True: ("#e0b04a", "diamond"), False: ("#5ba3dc", "circle")}
+KINDS = {True: ("#e0b04a", "diamond"), False: (BLUE, "circle")}
 # price_basis values that are a price someone has paid or been quoted; the rest
 # (estimate, target) are drawn open.
 FIRM = ("published", "contract", "reported")
@@ -45,7 +40,7 @@ WHY = {"restricted": ("is export-restricted", "are export-restricted"),
        "government_only": ("flies only for its government", "fly only for their governments"),
        "sold_out": ("is sold out", "are sold out")}
 
-LAUNCH = json.loads((Path(__file__).parent / "counts.json").read_text(encoding="utf-8"))["launch"]
+LAUNCH = stored()["launch"]
 ROWS, VERSION, CLOSED, CHEAPEST_CLOSED = LAUNCH["rows"], LAUNCH["version"], LAUNCH["closed"], LAUNCH["cheapest_closed"]
 # The log axis, in dollars a kilogram: from LO to the first tick at or past the dearest
 # rocket's high end, so the phone version, with the cheaper rows only, reads finer.
@@ -227,13 +222,5 @@ def files():
     }
 
 
-def main():
-    out = Path(sys.argv[1])
-    out.mkdir(parents=True, exist_ok=True)
-    for file, svg in files().items():
-        (out / file).write_text(svg, encoding="utf-8", newline="\n")
-        print(file)
-
-
 if __name__ == "__main__":
-    main()
+    save(files())

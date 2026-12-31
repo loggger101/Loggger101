@@ -4,8 +4,7 @@ Asks NASA/JPL's Small-Body Database close-approach API for every approach to Ear
 now to seven days on, within MAX_AU (20 lunar distances), nearest first. Writes "flybys"
 in tools/counts.json: the window, and for each approach the designation, time (TDB),
 nominal distance in au, speed relative to Earth in km/s, absolute magnitude H and, when
-JPL has one, a measured diameter in km. Then writes the chart's alt text into the README;
-run flybys.py afterwards to redraw it.
+JPL has one, a measured diameter in km. Then writes the chart's alt text into the README.
 
 Stops with an error, changing nothing, if the API can't be reached or answers in a form
 it doesn't expect. The weekly workflow lets this step fail without holding back the other
@@ -20,6 +19,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+from refresh import write_words
 from safe_write import all_or_nothing, write
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -65,8 +65,7 @@ def main():
     readme_path = ROOT / "README.md"
     with all_or_nothing(COUNTS, readme_path):
         write(COUNTS, json.dumps(data, indent=2) + "\n")
-        import flybys       # reads the counts just written
-        write(readme_path, flybys.update_readme(readme_path.read_text(encoding="utf-8")))
+        write(readme_path, write_words(readme_path.read_text(encoding="utf-8"), "refresh_flybys"))
     print(f"{len(rows)} approaches within {MAX_AU} au, {today} to {today + dt.timedelta(days=7)}")
 
 

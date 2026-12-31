@@ -6,11 +6,10 @@ banner's layout. The animations scale about that fixed point (CSS transform-orig
 so a page that wants the system somewhere else, or smaller, places it with a nested
 <svg> viewport (see `nested`) rather than a transform, which would move the origin.
 """
-
-import json
 import math
 import random
-from pathlib import Path
+
+from panel import stored
 
 CX, CY = 170, 150
 BOX_W, BOX_H = 340, 300
@@ -24,7 +23,7 @@ BOX_W, BOX_H = 340, 300
 # real one does. Seen at the orbit's tilt, so flattened to its 42/125. Inner lanes turn
 # faster (Kepler's third law: period goes as radius^1.5).
 TILT, FLAT = -18, 42 / 125
-PROFILE = json.loads((Path(__file__).parent / "belt_profile.json").read_text(encoding="utf-8"))
+PROFILE = stored("belt_profile.json")
 # The lanes' edges, au: the belt's inner edge, then the 3:1, 5:2, 7:3 and 2:1 resonances.
 EDGES = (2.1, 2.502, 2.825, 2.958, 3.279)
 RADII = (138, 168)                    # where 2.1 au and 3.279 au fall

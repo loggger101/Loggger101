@@ -21,22 +21,18 @@ above and below the row's line, so neither hides the other.
 larger text, for phones; the README swaps it in with <picture>.
 """
 import html
-import json
 import math
 import re
 import sys
-from pathlib import Path
 
 import panel
-from breakeven import listed, name
+from panel import BLUE, DIM, FONT, LABEL, RULE, SMALL, SURFACE, TEXT, listed, save, stored
+from breakeven import name
 
-FONT = "'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif"
-BLUE, TEXT, DIM, SURFACE = "#5ba3dc", "#dbe3f5", "#7d8fb3", "#0f1e3d"
-SMALL = panel.SMALL
 # material: its colour and mark.
 MARKS = {"water": ("#4892dc", "circle"), "iron": ("#d4743c", "square"), "platinum": ("#d45fb0", "diamond")}
 
-VALUE = json.loads((Path(__file__).parent / "counts.json").read_text(encoding="utf-8"))["value"]
+VALUE = stored()["value"]
 ROWS, RELEASE = VALUE["rows"], VALUE["release"]
 EARTH = ROWS[0]["prices"]
 # Where each is, as a sentence says it.
@@ -170,8 +166,8 @@ def render(w, seed, pad, big, size, row_gap, name_w, track_w, labels, full):
                      f'stroke="{DIM}" stroke-width="1.2"/>')
     for k, row in enumerate(ROWS):
         y = top + k * row_gap
-        parts.append(f'<text x="{pad}" y="{y + size * 0.35:.1f}" font-size="{size}" fill="#b9c6e4">{html.escape(name(row["dest"]))}</text>')
-        parts.append(f'<line x1="{start:.1f}" y1="{y:.1f}" x2="{end:.1f}" y2="{y:.1f}" stroke="#2a3b63" stroke-width="1"/>')
+        parts.append(f'<text x="{pad}" y="{y + size * 0.35:.1f}" font-size="{size}" fill="{LABEL}">{html.escape(name(row["dest"]))}</text>')
+        parts.append(f'<line x1="{start:.1f}" y1="{y:.1f}" x2="{end:.1f}" y2="{y:.1f}" stroke="{RULE}" stroke-width="1"/>')
         off = stagger({m: place(row["prices"][m]) for m in MARKS}, r)
         for material in ("iron", "water", "platinum"):
             x, home = place(row["prices"][material]), place(EARTH[material])
@@ -224,13 +220,5 @@ def files():
     }
 
 
-def main():
-    out = Path(sys.argv[1])
-    out.mkdir(parents=True, exist_ok=True)
-    for file, svg in files().items():
-        (out / file).write_text(svg, encoding="utf-8", newline="\n")
-        print(file)
-
-
 if __name__ == "__main__":
-    main()
+    save(files())

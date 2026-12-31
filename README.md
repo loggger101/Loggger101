@@ -41,6 +41,12 @@ The pipeline and its four stages, a repo each, estimate whether an uncrewed aste
   <picture><source media="(max-width: 600px)" srcset="docs/pipeline-compact.svg"><img src="docs/pipeline.svg" width="100%" alt="How the space economics repos relate. economicspace is the pipeline. It runs four stages, each a repo of its own at a pinned version: AsteroidCatalog, a catalog of 1.60M asteroids; spacevalue, mineral prices; spacecost, mission costs; and spacemission, which finds the best mission to each asteroid. spacevalue also takes delivery costs from spacecost. quietlaunch opens economicspace's dashboard, and spaceview is the dashboard's Results page. economicspace ranks the mining targets; the best so far spends $1.60 to earn $1. spaceruns runs it on the whole catalog, on quietqueue, and publishes the results, with small copies that spaceview makes and opens. spacesheet works one mission out by hand from economicspace's inputs and spaceruns' records. AsteroidCatalog also feeds asteroid-belt-gradient, which tests whether asteroids formed where they are now and builds the paper. General_Research's 2,061 sources are cited by the four stages, economicspace and spacesheet, and the starred-repos audit by AsteroidCatalog, spacemission and economicspace. samebytes checks that files and runs match, byte for byte; ten of the repos, the stages among them, run its checks."></picture>
 </p>
 
+**Where it stands.** One row for each place the pipeline can deliver to, from its latest full-catalog runs: what the best mission costs for each dollar its cargo earns (filled dot) and what the median asteroid's does (open dot). Left of the dashed line, a mission pays for itself; none does yet.
+
+<p align="center">
+  <picture><source media="(max-width: 600px)" srcset="docs/breakeven-compact.svg"><img src="docs/breakeven.svg" width="100%" alt="Where the asteroid-mining pipeline stands: no destination breaks even yet. Cost per dollar earned, best mission and median asteroid, from economicspace's latest full-catalog runs: Mars surface 1.60× (2005 QP87 (X)), median 3.75×; Lunar surface 2.79× (2018 DT (M)), median 21.5×; Mars orbit 4.61× (350751 (B)), median 16.9×; Cislunar 4.90× (2018 DT (M)), median 33.4×; GEO 6.97× (2021 CX5 (D)), median 162×; GTO 9.42× (2021 CX5 (D)), median 191×; LEO 17.5× (2018 DT (M)), median 99.8×; Earth surface 5,887× (2014 YN (M)), median 43,842×."></picture>
+</p>
+
 <table>
   <tr>
     <td width="24%" valign="top"><b><a href="https://github.com/loggger101/economicspace">economicspace</a></b><br/><sub>the pipeline</sub><br/><sub>5,660 lines of code</sub><br/><sub>15,849 total lines</sub><br/><picture><img src="docs/sparks/economicspace.svg" width="120" alt="My commits to economicspace each week since August 2026: 708 in all, 153 in the busiest week"></picture></td>
@@ -84,6 +90,10 @@ The pipeline and its four stages, a repo each, estimate whether an uncrewed aste
   </tr>
 </table>
 
+<details>
+<summary><b>The numbers behind it, in five charts</b>: what the catalog is built from and what it knows, what a kilogram is worth, what it costs to get there, and the sources it all rests on</summary>
+<br>
+
 **What the catalog is built from.** The bodies each survey supplies to AsteroidCatalog's latest release, data-2026-12-03b, out of its 1,596,882 asteroids. JPL SBDB knows every one of them; AKARI, the fewest, 5,119. Only 149,717 (9.4%) have a measured diameter; the rest are estimated from brightness and an assumed albedo.
 
 <p align="center">
@@ -108,17 +118,13 @@ The pipeline and its four stages, a repo each, estimate whether an uncrewed aste
   <picture><source media="(max-width: 600px)" srcset="docs/launch-compact.svg"><img src="docs/launch.svg" width="100%" alt="What a kilogram to low Earth orbit costs on each operational rocket any buyer can book, from spacecost 0.24.0's launch table, cheapest first, the center of each stated range: New Glenn $1,922 ($1,511 to $2,444, reusable); Falcon Heavy (expendable) $2,555 ($2,351 to $2,790); Falcon Heavy (reusable) $3,333 ($3,233 to $3,433, reusable); H3 (24L) $3,778 ($3,030 to $4,688, estimate); Falcon 9 (reusable) $4,253 ($4,229 to $4,253, reusable); Falcon 9 (expendable) $4,561 ($3,947 to $5,263, estimate); Vulcan Centaur VC6 $4,848 ($4,044 to $5,859, estimate); LVM3 $5,179 ($4,200 to $6,375); Vulcan Centaur VC4 $5,607 ($5,140 to $6,075, estimate); Ariane 6 (A64) $5,694 ($5,312 to $6,140, estimate); PSLV-XL $5,868 ($4,211 to $8,158); Vulcan Centaur VC2 $6,748 ($6,748 to $6,748); SSLV $7,480 ($7,000 to $8,000); GSLV Mk II $7,833 ($7,833 to $7,833); H3 (30) $9,075 ($8,250 to $10,000, estimate); Ariane 6 (A62) $9,311 ($7,729 to $11,165, estimate); Spectrum $11,500 ($11,500 to $11,500, estimate); Alpha $18,447 ($18,447 to $18,447); Vega C $20,044 ($16,444 to $24,444); Electron $27,100 ($23,667 to $31,000)."></picture>
 </p>
 
-**Where it stands.** One row for each place the pipeline can deliver to, from its latest full-catalog runs: what the best mission costs for each dollar its cargo earns (filled dot) and what the median asteroid's does (open dot). Left of the dashed line, a mission pays for itself; none does yet.
-
-<p align="center">
-  <picture><source media="(max-width: 600px)" srcset="docs/breakeven-compact.svg"><img src="docs/breakeven.svg" width="100%" alt="Where the asteroid-mining pipeline stands: no destination breaks even yet. Cost per dollar earned, best mission and median asteroid, from economicspace's latest full-catalog runs: Mars surface 1.60× (2005 QP87 (X)), median 3.75×; Lunar surface 2.79× (2018 DT (M)), median 21.5×; Mars orbit 4.61× (350751 (B)), median 16.9×; Cislunar 4.90× (2018 DT (M)), median 33.4×; GEO 6.97× (2021 CX5 (D)), median 162×; GTO 9.42× (2021 CX5 (D)), median 191×; LEO 17.5× (2018 DT (M)), median 99.8×; Earth surface 5,887× (2014 YN (M)), median 43,842×."></picture>
-</p>
-
 **What it rests on.** The 2,061 sources in General_Research, in 30 domains, one bar for each, split by authority: T1 peer-reviewed papers, T2 NASA, ESA and AIAA reports, T3 government data with a DOI, and T4 grey sources such as company documents, price pages and my own audit records of pinned code. 41% are T1 or T2. The biggest, launch economics with 358, is mostly grey sources (267).
 
 <p align="center">
   <picture><source media="(max-width: 600px)" srcset="docs/sources-compact.svg"><img src="docs/sources.svg" width="100%" alt="What the asteroid-mining pipeline's numbers rest on: 2,061 sources in General_Research, in 30 domains, by tier (T1 journal papers, T2 agency reports, T3 government data, T4 grey sources): Launch economics 358 (7 T1, 48 T2, 36 T3, 267 T4); Composition and value 245 (99 T1, 15 T2, 14 T3, 117 T4); Δv and propulsion 227 (19 T1, 84 T2, 10 T3, 114 T4); In-space demand 201 (33 T1, 43 T2, 14 T3, 111 T4); Density and population 140 (84 T1, 3 T2, 15 T3, 38 T4); Excavation, beneficiation 92 (21 T1, 25 T2, 1 T3, 45 T4); Destination environments 82 (25 T1, 9 T2, 21 T3, 27 T4); Commodity prices 78 (3 T1, 5 T2, 26 T3, 44 T4); Propellant prices 78 (5 T1, 11 T2, 14 T3, 48 T4); Storage and energy 71 (3 T1, 38 T2, 30 T4); Reliability, service life 70 (12 T1, 27 T2, 2 T3, 29 T4); Mass and cost estimates 61 (2 T1, 23 T2, 3 T3, 33 T4); In-space operations 40 (4 T1, 17 T2, 3 T3, 16 T4); Electric propulsion 40 (1 T1, 20 T2, 4 T3, 15 T4); Astrodynamics software 38 (1 T2, 5 T3, 32 T4); Volatiles and chemicals 30 (2 T1, 20 T2, 8 T4); Launch vehicles, engines 23 (4 T1, 17 T2, 2 T4); Aerocapture, aerobraking 23 (1 T1, 18 T2, 1 T3, 3 T4); Orbital debris 19 (2 T1, 16 T2, 1 T3); Capital and insurance 18 (2 T1, 3 T2, 6 T3, 7 T4); Operations and comms 17 (1 T1, 10 T2, 6 T4); Radiation shielding 17 (16 T2, 1 T4); Licensing and space law 15 (1 T1, 2 T2, 10 T3, 2 T4); In-space manufacturing 14 (2 T1, 5 T2, 1 T3, 6 T4); Delivery and EDL survival 13 (8 T2, 1 T3, 4 T4); Refining terms 12 (2 T1, 3 T2, 6 T3, 1 T4); Mission and program costs 11 (5 T2, 2 T3, 4 T4); Cost indices 11 (7 T3, 4 T4); Earlier economic studies 9 (3 T1, 6 T2); NEA accessibility 8 (1 T1, 5 T2, 2 T3)."></picture>
 </p>
+
+</details>
 
 ### <picture><img src="docs/icons/planetary.svg" width="24" height="24" align="top" alt=""></picture> Planetary science
 
@@ -211,7 +217,7 @@ Both repos are private, but the sites are public.
 
 <table>
   <tr>
-    <td width="24%" valign="top"><b><a href="https://www.aspirecures.com">AspireCURES</a></b><br/><sub>CTO</sub><br/><sub>14,261 lines of code</sub><br/><sub>26,492 total lines</sub><br/><picture><img src="docs/sparks/aspirecures.svg" width="120" alt="My commits to AspireCURES each week since June 2026: 620 in all, 137 in the busiest week"></picture></td>
+    <td width="24%" valign="top"><b><a href="https://www.aspirecures.com">AspireCURES</a></b><br/><sub>CTO</sub><br/><sub>14,542 lines of code</sub><br/><sub>27,080 total lines</sub><br/><picture><img src="docs/sparks/aspirecures.svg" width="120" alt="My commits to AspireCURES each week since June 2026: 651 in all, 168 in the busiest week"></picture></td>
     <td valign="top"><p>AspireCURES connects patients with rare brain diseases such as CSF1R-ALSP to clinical trials, studies and specialists. Its site runs on Cloudflare Pages with serverless registration, and I've built a weekly research feed for its nine disease pages.</p><picture><img src="docs/badges/cloudflare-pages.svg" alt="Cloudflare Pages"></picture> <a href="https://www.aspirecures.com"><img src="docs/badges/live-cloudflare.svg" alt="Live site"></a> <a href="https://www.loganmedwardsastrophy.com/aspire-cures.html"><img src="docs/badges/project-page.svg" alt="Project page"></a></td>
   </tr>
   <tr>
@@ -251,7 +257,7 @@ Both repos are private, but the sites are public.
 Every commit I've made to the repos above, from the first to this week. Each ring is one section of this page, the outermost the first; time runs clockwise from twelve o'clock, and a bigger dot is a busier week. Bots' commits aren't counted.
 
 <p align="center">
-  <picture><source media="(max-width: 600px)" srcset="docs/activity-compact.svg"><img src="docs/activity.svg" width="100%" alt="Every commit I've made to these repos, from the first on 23 Nov 2025 to 28 Dec 2026, drawn as one orbit per section of this page: 4,858 in all, Space economics 1,609, Planetary science 392, Deep learning 15, Simulation 185, Rare-disease work 708, Elsewhere 1,949. Busiest week: 543 commits, the week of 21 Dec 2026. Latest: economicspace, 27 Dec 2026."></picture>
+  <picture><source media="(max-width: 600px)" srcset="docs/activity-compact.svg"><img src="docs/activity.svg" width="100%" alt="Every commit I've made to these repos, from the first on 23 Nov 2025 to 31 Dec 2026, drawn as one orbit per section of this page: 4,889 in all, Space economics 1,609, Planetary science 392, Deep learning 15, Simulation 185, Rare-disease work 739, Elsewhere 1,949. Busiest week: 574 commits, the week of 21 Dec 2026. Latest: economicspace, 27 Dec 2026."></picture>
 </p>
 
 My latest commits:
@@ -270,7 +276,7 @@ My latest commits:
 The lines of code under each repo's name, added up by language.
 
 <p align="center">
-  <picture><source media="(max-width: 600px)" srcset="docs/languages-compact.svg"><img src="docs/languages.svg" width="100%" alt="197,622 lines of code in 12 languages: Python 152,308 (77.1%), JavaScript 10,197 (5.2%), Rust 8,795 (4.5%), MATLAB 8,572 (4.3%), Perl 8,012 (4.1%), HTML 5,190 (2.6%), CSS, Shell, PowerShell, Batchfile, VBScript and Dockerfile 4,548 (2.3%)."></picture>
+  <picture><source media="(max-width: 600px)" srcset="docs/languages-compact.svg"><img src="docs/languages.svg" width="100%" alt="197,903 lines of code in 12 languages: Python 152,308 (77.0%), JavaScript 10,459 (5.3%), Rust 8,795 (4.4%), MATLAB 8,572 (4.3%), Perl 8,031 (4.1%), HTML 5,190 (2.6%), CSS, Shell, PowerShell, Batchfile, VBScript and Dockerfile 4,548 (2.3%)."></picture>
 </p>
 
 ### <picture><img src="docs/icons/flybys.svg" width="24" height="24" align="top" alt=""></picture> Passing Earth this week
@@ -278,7 +284,7 @@ The lines of code under each repo's name, added up by language.
 The asteroids coming within 20 lunar distances of Earth in the week ahead, from NASA/JPL's close-approach data, refreshed every Monday. On the dial, each one sits at the day and distance of its closest approach. The sizes are estimates from each body's brightness, as almost none has been measured.
 
 <p align="center">
-  <picture><source media="(max-width: 600px)" srcset="docs/flybys-compact.svg"><img src="docs/flybys.svg" width="100%" alt="Asteroids passing Earth within 20 lunar distances, 28 Dec 2026 – 3 Jan 2027 (NASA/JPL close-approach data): 8 in all. 2026 YP2, 1.1 lunar distances on Tue 29 Dec, 10–22 m, 14.6 km/s; 2026 XP5, 2.2 lunar distances on Sun 3 Jan, 21–46 m, 7.2 km/s; 2026 XO9, 7.5 lunar distances on Wed 30 Dec, 31–69 m, 10.5 km/s; 2026 YS2, 13.1 lunar distances on Mon 28 Dec, 69–155 m, 12.5 km/s; 2026 XD5, 14.9 lunar distances on Mon 28 Dec, 17–39 m, 6.6 km/s; 2024 XH2, 16.1 lunar distances on Mon 28 Dec, 45–100 m, 8.4 km/s; 2026 XM6, 16.4 lunar distances on Sat 2 Jan, 41–93 m, 10.3 km/s; 2026 YS1, 19.1 lunar distances on Tue 29 Dec, 23–50 m, 11.9 km/s."></picture>
+  <picture><source media="(max-width: 600px)" srcset="docs/flybys-compact.svg"><img src="docs/flybys.svg" width="100%" alt="Asteroids passing Earth within 20 lunar distances, 31 Dec 2026 – 6 Jan 2027 (NASA/JPL close-approach data): 7 in all. 2026 YM3, 1.6 lunar distances on Sat 2 Jan, 6–12 m, 7.3 km/s; 2026 XP5, 2.2 lunar distances on Sun 3 Jan, 21–46 m, 7.2 km/s; 2026 YX2, 7.5 lunar distances on Sun 3 Jan, 8–19 m, 7.4 km/s; 2023 FP1, 10.4 lunar distances on Tue 5 Jan, 13–29 m, 2.7 km/s; 2026 XM6, 16.4 lunar distances on Sat 2 Jan, 41–93 m, 10.3 km/s; 2026 YM, 17.6 lunar distances on Mon 4 Jan, 21–47 m, 6.8 km/s; 2019 AY3, 19.9 lunar distances on Mon 4 Jan, 46–102 m, 20.0 km/s."></picture>
 </p>
 
 ### <picture><img src="docs/icons/contact.svg" width="24" height="24" align="top" alt=""></picture> Get in touch

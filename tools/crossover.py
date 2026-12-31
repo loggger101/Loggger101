@@ -17,18 +17,14 @@ reduced motion it is drawn finished.
 counts and uses larger text, for phones; the README swaps it in with <picture>.
 """
 import html
-import json
 import re
 import sys
-from pathlib import Path
 
 import panel
+from panel import BLUE, DIM, FONT, GOLD, LABEL, RULE, SMALL, SURFACE, TEXT, save, stored
 
-FONT = "'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif"
-BLUE, TEXT, DIM, GOLD = "#5ba3dc", "#dbe3f5", "#7d8fb3", "#e8c27a"
-SMALL = panel.SMALL
 
-BELT = json.loads((Path(__file__).parent / "counts.json").read_text(encoding="utf-8"))["belt"]
+BELT = stored()["belt"]
 ROWS, SNOW = BELT["crossover"], BELT["snow_line_au"]
 # The main belt as the paper bounds it (its zones run from 2.1 to 3.3 au).
 INNER, OUTER = 2.1, 3.3
@@ -137,13 +133,13 @@ def render(w, seed, pad, big, size, row_gap, name_w, track_w, full):
         x, x1, x2 = at(r["a50"]), at(r["a50"] - r["width"] / 2), at(r["a50"] + r["width"] / 2)
         delay = f"animation-delay:{0.2 + 0.1 * k:.2f}s"
         if full and about:
-            parts.append(f'<text x="{pad}" y="{y - size * 0.1:.1f}" font-size="{size}" fill="#b9c6e4">{html.escape(name)}</text>')
+            parts.append(f'<text x="{pad}" y="{y - size * 0.1:.1f}" font-size="{size}" fill="{LABEL}">{html.escape(name)}</text>')
             parts.append(f'<text x="{pad}" y="{y + size * 0.95:.1f}" font-size="{size * SMALL:.1f}" fill="{DIM}">'
                          f'{html.escape(about)}</text>')
         else:
-            parts.append(f'<text x="{pad}" y="{y + size * 0.35:.1f}" font-size="{size}" fill="#b9c6e4">'
+            parts.append(f'<text x="{pad}" y="{y + size * 0.35:.1f}" font-size="{size}" fill="{LABEL}">'
                          f'{html.escape(name if full else short)}</text>')
-        parts.append(f'<line x1="{at(LO):.1f}" y1="{y:.1f}" x2="{at(HI):.1f}" y2="{y:.1f}" stroke="#2a3b63" stroke-width="1"/>')
+        parts.append(f'<line x1="{at(LO):.1f}" y1="{y:.1f}" x2="{at(HI):.1f}" y2="{y:.1f}" stroke="{RULE}" stroke-width="1"/>')
         # A corrected row slides in from where the raw count put the turn.
         move = "" if raw else f' class="slide" style="--from:{at(RAW["a50"]) - x:.1f}px;{delay}"'
         parts.append(f'<g{move}>')
@@ -151,7 +147,7 @@ def render(w, seed, pad, big, size, row_gap, name_w, track_w, full):
                      f'fill="url(#sc)" fill-opacity="{0.45 if raw else 0.8}"/>')
         parts.append(f'<line x1="{at(r["lo"]):.1f}" y1="{y:.1f}" x2="{at(r["hi"]):.1f}" y2="{y:.1f}" stroke="#ffffff" '
                      f'stroke-width="{size * 0.9:.1f}" stroke-opacity="0.35" stroke-linecap="round"/>')
-        parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{size * 0.32:.1f}" fill="{"#0f1e3d" if raw else TEXT}" '
+        parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{size * 0.32:.1f}" fill="{SURFACE if raw else TEXT}" '
                      f'stroke="{TEXT}" stroke-width="2"/>')
         parts.append("</g>")
         right = x0 + track_w + size * 4.4
@@ -201,13 +197,5 @@ def files():
     }
 
 
-def main():
-    out = Path(sys.argv[1])
-    out.mkdir(parents=True, exist_ok=True)
-    for file, svg in files().items():
-        (out / file).write_text(svg, encoding="utf-8", newline="\n")
-        print(file)
-
-
 if __name__ == "__main__":
-    main()
+    save(files())
